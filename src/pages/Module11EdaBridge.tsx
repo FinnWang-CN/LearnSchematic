@@ -9,7 +9,7 @@ import { MiniErcSandbox } from '../components/diagrams/MiniErcSandbox';
 
 const MVP_STORAGE_KEY = 'learnschematic_mvp_checked_v1';
 
-export const Module7EdaBridge: React.FC = () => {
+export const Module11EdaBridge: React.FC = () => {
   const [selectedPainId, setSelectedPainId] = useState<string>('p-library');
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [checkedMvp, setCheckedMvp] = useState<string[]>(() => {
@@ -40,15 +40,15 @@ export const Module7EdaBridge: React.FC = () => {
   return (
     <div className="space-y-12">
       <SectionHeader
-        badge="MODULE 07 · 延伸专题：EDA 痛点、软件架构与综合自测"
-        title="用电路内功看懂 EDA 软件痛点，检验全部学习成果"
-        subtitle="学完前 6 章底层电路后，再回头看 Altium/KiCad/立创EDA 的痛点与 Mini-ERC 检查器，你会发现每条报错背后都有清晰的物理逻辑。"
-        sources={['四大 EDA 调研', 'KiCad / atopile / tscircuit', '10 题综合自测']}
+        badge="CHAPTER 11 · EDA 痛点、软件架构、15 题自测与资源宝库"
+        title="用电路物理内功看懂 EDA 软件，检验全书学习成果"
+        subtitle="打通 10 章电路与读图知识后，现在回看四大 EDA 的痛点、五层软件架构与 Mini-ERC 沙盒，并完成 15 道全书综合自测。"
+        sources={['四大 EDA 调研', 'KiCad / atopile / tscircuit', '15 题全书综合自测']}
       />
 
-      {/* 7.1 Big 4 EDA & Pain Point Quadrant */}
+      {/* 11.1 Big 4 EDA & Pain Point Quadrant */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">7.1 硬件工程师对主流原理图软件的真实痛点</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.1 硬件工程师对主流原理图软件的真实痛点</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {EDA_COMPARISONS.map((eda) => {
             const accentVar =
@@ -91,18 +91,14 @@ export const Module7EdaBridge: React.FC = () => {
         <PainPointMatrixChart selectedId={selectedPainId} onSelect={setSelectedPainId} />
       </section>
 
-      {/* 7.2 Architecture & Mini-ERC Sandbox */}
+      {/* 11.2 Architecture & Mini-ERC Sandbox */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">7.2 原理图软件 5 层架构与 Mini-ERC 实时检查沙盒</h2>
-        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          结合 MOD 05 学到的「双输出短接」「电源悬空」「5V→3.3V 倒灌」「漏掉 I²C 上拉」，现在再来玩下面这个沙盒，你能一眼看穿为什么传统 ERC 会放行致命错误：
-        </p>
-
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.2 原理图软件 5 层架构与 Mini-ERC 实时检查沙盒</h2>
         <MiniErcSandbox />
         <ArchitectureLayersDiagram />
       </section>
 
-      {/* 7.3 10-Question Comprehensive Quiz */}
+      {/* 11.3 15-Question Comprehensive Quiz */}
       <section className="space-y-4">
         <div className="technical-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -110,7 +106,7 @@ export const Module7EdaBridge: React.FC = () => {
               <Trophy className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-serif-display text-xl font-bold">7.3 全站知识综合自测（{QUIZ_QUESTIONS.length} 题 · 以电路物理为主）</h2>
+              <h2 className="font-serif-display text-xl font-bold">11.3 全书知识综合自测（{QUIZ_QUESTIONS.length} 题 · 涵盖全书 16 章）</h2>
               <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                 已作答 <span className="font-mono-tech font-bold">{answeredCount}/{QUIZ_QUESTIONS.length}</span> 题 · 当前答对{' '}
                 <span className="font-mono-tech font-bold" style={{ color: 'var(--accent-emerald)' }}>{correctCount}</span> 题
@@ -202,9 +198,9 @@ export const Module7EdaBridge: React.FC = () => {
         </div>
       </section>
 
-      {/* 7.4 Curated Web Learning Resources */}
+      {/* 11.4 Curated Web Learning Resources */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">7.4 国内外精选电路与原理图学习网站宝库</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.4 国内外精选电路与原理图学习网站宝库</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {CURATED_WEB_RESOURCES.map((res) => (
             <div key={res.title} className="technical-card p-4 flex flex-col justify-between gap-2">
@@ -234,10 +230,10 @@ export const Module7EdaBridge: React.FC = () => {
         </div>
       </section>
 
-      {/* 7.5 MVP Checklist */}
+      {/* 11.5 MVP Checklist */}
       <section className="space-y-4">
         <div>
-          <h2 className="font-serif-display text-xl sm:text-2xl font-bold">7.5 附：后续开发原理图软件的 3 阶段 MVP 路线图</h2>
+          <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.5 附：后续开发原理图软件的 3 阶段 MVP 路线图</h2>
           <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
             点击即可打卡记录（自动保存在浏览器本地）。已完成 {checkedMvp.length}/{MVP_TASKS.length} 项。
           </p>

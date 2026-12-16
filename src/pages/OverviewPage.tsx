@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) => {
-  const learningModules = MODULES.filter((m) => m.id !== 'overview');
+  const parts = Array.from(new Set(MODULES.filter((m) => m.id !== 'overview').map((m) => m.part)));
 
   return (
     <div className="space-y-10">
@@ -19,26 +19,26 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             className="font-mono-tech text-xs font-semibold px-2.5 py-1 rounded"
             style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
           >
-            电路物理优先 · ZERO-TO-SCHEMATIC HANDBOOK
+            全书百科精读 · 4 大篇章 · 11 章 · 21 组交互电路实验室
           </span>
           <span
             className="font-mono-tech text-xs px-2.5 py-1 rounded border"
             style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
           >
-            Scherz 第4版 × SparkFun × Falstad × 嘉立创/硬禾
+            Scherz 第4版 (Ch.1–Ch.16) × SparkFun × Falstad × 嘉立创/硬禾
           </span>
         </div>
 
         <h1 className="font-serif-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
-          从底层电路物理出发，
+          系统吃透《实用电子元器件与电路基础》，
           <br className="hidden sm:inline" />
-          真正读懂并画出规范的电子原理图
+          从底层物理到实战读图与 EDA 研发
         </h1>
 
         <p className="text-base sm:text-lg leading-relaxed max-w-3xl mb-6" style={{ color: 'var(--text-secondary)' }}>
-          想开发好用的原理图软件，前提是先真正理解电路本身！本站以电子圣经
-          <strong>《实用电子元器件与电路基础》</strong> 为骨架，融汇 SparkFun 读图指南、All About Circuits 与国内一线开源社区精华——
-          <strong>前 6 章从零讲透电阻分压、去耦电容、继电器续流、运放虚短虚断以及数字接口四大坑</strong>，第 7 章再带你把电路知识无缝连接到 EDA 软件架构。
+          全面提炼 Paul Scherz 千页经典教材全部 16 章精华，并融汇国内外一线开源硬件与仿真社区教程：
+          从<strong>基尔霍夫、交流 RMS、阻容感解码、光耦电桥、施密特迟滞、555 与开关电源</strong>，到
+          <strong>数字接口四大坑、三大通信总线、H 桥电机驱动与示波器 10X 探头排障</strong>，最后无缝对接 EDA 软件架构与 15 题综合检验。
         </p>
 
         <div className="flex flex-wrap gap-3">
@@ -47,7 +47,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white cursor-pointer transition-opacity hover:opacity-90"
             style={{ backgroundColor: 'var(--accent-cobalt)' }}
           >
-            <span>从 MOD 01 电路基础开始</span>
+            <span>从第 1 章直流理论开始</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
@@ -60,7 +60,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             }}
           >
             <Zap className="w-4 h-4" />
-            <span>直达四大数字电路坑图解</span>
+            <span>直达四大数字接口坑图解</span>
           </button>
           <a
             href="https://www.falstad.com/circuit/circuitjs.html"
@@ -84,11 +84,8 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
         <div className="mb-4">
           <h2 className="font-serif-display text-2xl font-bold flex items-center gap-2">
             <HelpCircle className="w-6 h-6" style={{ color: 'var(--accent-copper)' }} />
-            <span>零基础高频疑问直通车（点击直达图解原理）</span>
+            <span>高频工程疑问直通车（先懂底层物理，再看术语）</span>
           </h2>
-          <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            很多初学原理图的人看到这些工程术语会一头雾水——它们背后其实是非常朴素的物理电路问题：
-          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -128,7 +125,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
                 </p>
               </div>
               <div className="text-[11px] font-semibold mt-3 flex items-center gap-1" style={{ color: 'var(--accent-cobalt)' }}>
-                <span>去 MOD 05 亲手拨动开关演示</span>
+                <span>去第 8 章亲手拨动开关演示</span>
                 <ArrowRight className="w-3 h-3" />
               </div>
             </button>
@@ -136,68 +133,73 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
         </div>
       </section>
 
-      {/* 7 Learning Modules Roadmap */}
-      <section>
-        <div className="mb-4">
-          <h2 className="font-serif-display text-2xl font-bold flex items-center gap-2">
-            <BookOpen className="w-6 h-6" style={{ color: 'var(--accent-cobalt)' }} />
-            <span>7 步系统学习路线图（约 85% 电路基础 + 15% EDA 软件延伸）</span>
-          </h2>
-        </div>
+      {/* Grouped 4-Part 11-Chapter Curriculum */}
+      <section className="space-y-6">
+        <h2 className="font-serif-display text-2xl font-bold flex items-center gap-2">
+          <BookOpen className="w-6 h-6" style={{ color: 'var(--accent-cobalt)' }} />
+          <span>全书 4 大篇章 · 11 章学习地图</span>
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {learningModules.map((mod) => {
-            const done = completedModules.includes(mod.id);
-            return (
-              <button
-                key={mod.id}
-                onClick={() => onNavigate(mod.id)}
-                className="technical-card p-5 text-left cursor-pointer hover:border-blue-500/60 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span
-                      className="font-mono-tech text-xs font-bold px-2 py-0.5 rounded"
-                      style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
-                    >
-                      {mod.code} · {mod.readTime}
-                    </span>
-                    {done && (
-                      <span className="flex items-center gap-1 text-xs font-medium" style={{ color: 'var(--accent-emerald)' }}>
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>已掌握</span>
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-bold text-base mb-1">{mod.title}</h3>
-                  <p className="text-xs leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
-                    {mod.subtitle}
-                  </p>
-                </div>
+        {parts.map((part) => (
+          <div key={part} className="space-y-3">
+            <h3 className="font-mono-tech text-xs font-bold tracking-wider px-3 py-1 rounded inline-block" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--accent-cobalt)' }}>
+              {part}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {MODULES.filter((m) => m.part === part).map((mod) => {
+                const done = completedModules.includes(mod.id);
+                return (
+                  <button
+                    key={mod.id}
+                    onClick={() => onNavigate(mod.id)}
+                    className="technical-card p-5 text-left cursor-pointer hover:border-blue-500/60 transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span
+                          className="font-mono-tech text-xs font-bold px-2 py-0.5 rounded"
+                          style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
+                        >
+                          {mod.code} · {mod.readTime}
+                        </span>
+                        {done && (
+                          <span className="flex items-center gap-1 text-xs font-medium" style={{ color: 'var(--accent-emerald)' }}>
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>已掌握</span>
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="font-bold text-base mb-1">{mod.title}</h4>
+                      <p className="text-xs leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
+                        {mod.subtitle}
+                      </p>
+                    </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-                  {mod.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="text-[11px] px-2 py-0.5 rounded"
-                      style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                      {mod.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="text-[11px] px-2 py-0.5 rounded"
+                          style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+                        >
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </section>
 
-      {/* Compact Software <-> Hardware Mental Map */}
+      {/* Software <-> Hardware Mental Map */}
       <section>
         <div className="mb-3">
           <h2 className="font-serif-display text-xl font-bold flex items-center gap-2">
             <Cpu className="w-5 h-5" style={{ color: 'var(--accent-emerald)' }} />
-            <span>附：如果你有编程背景，这样快速对应原理图概念</span>
+            <span>附：如果你有软件工程背景，这样对照原理图概念</span>
           </h2>
         </div>
 

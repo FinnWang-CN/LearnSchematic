@@ -61,6 +61,14 @@ export const Layout: React.FC<LayoutProps> = ({
     );
   }, [query]);
 
+  const parts = useMemo(() => {
+    const seen: string[] = [];
+    MODULES.forEach((m) => {
+      if (!seen.includes(m.part)) seen.push(m.part);
+    });
+    return seen;
+  }, []);
+
   const currentIndex = MODULES.findIndex((m) => m.id === currentRoute);
   const currentMeta = MODULES[currentIndex] || MODULES[0];
   const prevModule = currentIndex > 0 ? MODULES[currentIndex - 1] : null;
@@ -80,7 +88,6 @@ export const Layout: React.FC<LayoutProps> = ({
 
   const SidebarContent = (
     <div className="flex flex-col h-full">
-      {/* Brand */}
       <div
         className="px-5 py-4 border-b flex items-center justify-between"
         style={{ borderColor: 'var(--border-hairline)' }}
@@ -102,7 +109,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div>
             <div className="font-mono-tech font-bold text-sm tracking-tight">LearnSchematic</div>
             <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              电路物理 × 原理图实战 × EDA
+              全书电路百科 × 原理图实战
             </div>
           </div>
         </button>
@@ -116,17 +123,14 @@ export const Layout: React.FC<LayoutProps> = ({
       </div>
 
       {/* Progress */}
-      <div className="px-5 py-3.5 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+      <div className="px-5 py-3 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         <div className="flex items-center justify-between text-xs mb-1.5">
-          <span style={{ color: 'var(--text-secondary)' }}>学习进度</span>
+          <span style={{ color: 'var(--text-secondary)' }}>全书学习进度</span>
           <span className="font-mono-tech font-semibold" style={{ color: 'var(--accent-emerald)' }}>
             {completedCount}/{trackableModules.length} ({progressPct}%)
           </span>
         </div>
-        <div
-          className="w-full h-1.5 rounded-full overflow-hidden"
-          style={{ backgroundColor: 'var(--bg-elevated)' }}
-        >
+        <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-elevated)' }}>
           <div
             className="h-full transition-all duration-300 rounded-full"
             style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent-emerald)' }}
@@ -134,51 +138,62 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
       </div>
 
-      {/* Nav Links */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
-        {MODULES.map((mod) => {
-          const active = mod.id === currentRoute;
-          const done = completedModules.includes(mod.id);
-          return (
-            <button
-              key={mod.id}
-              onClick={() => handleSelectRoute(mod.id)}
-              className="w-full text-left px-3 py-2.5 rounded-lg flex items-start gap-2.5 transition-all cursor-pointer border"
-              style={{
-                backgroundColor: active ? 'var(--accent-cobalt-soft)' : 'transparent',
-                borderColor: active ? 'var(--accent-cobalt)' : 'transparent',
-                color: active ? 'var(--accent-cobalt)' : 'var(--text-primary)',
-              }}
+      {/* Grouped Nav Links */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+        {parts.map((part) => (
+          <div key={part}>
+            <div
+              className="px-2.5 mb-1.5 text-[10.5px] font-bold tracking-wider uppercase"
+              style={{ color: 'var(--text-muted)' }}
             >
-              <span className="mt-0.5 shrink-0">
-                {mod.id === 'overview' ? (
-                  <span
-                    className="inline-block w-2 h-2 rounded-full mt-1.5 ml-1 mr-1"
-                    style={{ backgroundColor: active ? 'var(--accent-cobalt)' : 'var(--text-muted)' }}
-                  />
-                ) : done ? (
-                  <CheckCircle2 className="w-4 h-4" style={{ color: 'var(--accent-emerald)' }} />
-                ) : (
-                  <Circle className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
-                )}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium leading-snug truncate">{mod.shortTitle}</span>
-                <span className="block text-[11px] font-mono-tech mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                  {mod.code} · {mod.readTime}
-                </span>
-              </span>
-            </button>
-          );
-        })}
+              {part}
+            </div>
+            <div className="space-y-1">
+              {MODULES.filter((m) => m.part === part).map((mod) => {
+                const active = mod.id === currentRoute;
+                const done = completedModules.includes(mod.id);
+                return (
+                  <button
+                    key={mod.id}
+                    onClick={() => handleSelectRoute(mod.id)}
+                    className="w-full text-left px-2.5 py-2 rounded-lg flex items-start gap-2 transition-all cursor-pointer border"
+                    style={{
+                      backgroundColor: active ? 'var(--accent-cobalt-soft)' : 'transparent',
+                      borderColor: active ? 'var(--accent-cobalt)' : 'transparent',
+                      color: active ? 'var(--accent-cobalt)' : 'var(--text-primary)',
+                    }}
+                  >
+                    <span className="mt-0.5 shrink-0">
+                      {mod.id === 'overview' ? (
+                        <span
+                          className="inline-block w-2 h-2 rounded-full mt-1.5 ml-0.5 mr-0.5"
+                          style={{ backgroundColor: active ? 'var(--accent-cobalt)' : 'var(--text-muted)' }}
+                        />
+                      ) : done ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 mt-0.5" style={{ color: 'var(--accent-emerald)' }} />
+                      ) : (
+                        <Circle className="w-3.5 h-3.5 mt-0.5" style={{ color: 'var(--text-muted)' }} />
+                      )}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-semibold leading-snug truncate">{mod.shortTitle}</span>
+                      <span className="block text-[10px] font-mono-tech mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                        {mod.code} · {mod.readTime}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
-      {/* Footer note */}
       <div
         className="px-5 py-3 border-t text-[11px] leading-relaxed"
         style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
       >
-        <div>《实用电子元器件与电路基础》× 网络开源精读</div>
+        <div>《实用电子元器件与电路基础》全16章</div>
         <div className="font-mono-tech mt-0.5">LearnSchematic.onepeak.cn</div>
       </div>
     </div>
@@ -186,39 +201,26 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div className="min-h-screen drafting-grid flex flex-col lg:flex-row">
-      {/* Desktop Sidebar */}
       <aside
         className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r z-30"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
-        }}
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
       >
         {SidebarContent}
       </aside>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
-          />
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
           <div
             className="relative w-72 max-w-[85vw] h-full border-r z-10"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-hairline)',
-            }}
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
           >
             {SidebarContent}
           </div>
         </div>
       )}
 
-      {/* Main Content Wrapper */}
       <div className="flex-1 lg:pl-72 flex flex-col min-h-screen">
-        {/* Top Bar */}
         <header
           className="sticky top-0 z-20 backdrop-blur-md border-b px-4 sm:px-8 h-14 flex items-center justify-between gap-3"
           style={{
@@ -261,7 +263,7 @@ export const Layout: React.FC<LayoutProps> = ({
               }}
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">搜索知识点 / 痛点</span>
+              <span className="hidden sm:inline">搜全书知识点</span>
               <kbd
                 className="hidden md:inline font-mono-tech text-[10px] px-1.5 py-0.5 rounded"
                 style={{ backgroundColor: 'var(--bg-elevated)' }}
@@ -278,7 +280,6 @@ export const Layout: React.FC<LayoutProps> = ({
                 borderColor: 'var(--border-hairline)',
                 color: 'var(--text-primary)',
               }}
-              title={theme === 'light' ? '切换至暗夜蓝图模式' : '切换至工程绘图纸模式'}
             >
               {theme === 'light' ? (
                 <>
@@ -295,11 +296,9 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         </header>
 
-        {/* Page Body */}
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 animate-reveal" key={currentRoute}>
           {children}
 
-          {/* Bottom Navigation Bar */}
           <footer
             className="mt-14 pt-6 border-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
             style={{ borderColor: 'var(--border-hairline)' }}
@@ -309,10 +308,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <button
                   onClick={() => handleSelectRoute(prevModule.id)}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium cursor-pointer transition-colors"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-hairline)',
-                  }}
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>上一章：{prevModule.shortTitle}</span>
@@ -351,43 +347,32 @@ export const Layout: React.FC<LayoutProps> = ({
         </main>
       </div>
 
-      {/* Quick Search Modal */}
       {searchOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4">
           <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={() => setSearchOpen(false)} />
           <div
             className="relative w-full max-w-xl rounded-xl border shadow-2xl overflow-hidden z-10"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-strong)',
-            }}
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
           >
-            <div
-              className="flex items-center gap-3 px-4 py-3 border-b"
-              style={{ borderColor: 'var(--border-hairline)' }}
-            >
+            <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
               <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
               <input
                 autoFocus
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="输入关键词，例如：分压、去耦电容、I2C上拉、5V直连、运放..."
+                placeholder="搜全书知识点：戴维南、555、光耦、惠斯通、H桥、示波器、I2C上拉..."
                 className="w-full bg-transparent outline-none text-sm"
                 style={{ color: 'var(--text-primary)' }}
               />
-              <button
-                onClick={() => setSearchOpen(false)}
-                className="p-1 rounded cursor-pointer"
-                style={{ color: 'var(--text-muted)' }}
-              >
+              <button onClick={() => setSearchOpen(false)} className="p-1 rounded cursor-pointer" style={{ color: 'var(--text-muted)' }}>
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="max-h-96 overflow-y-auto p-2 space-y-1">
               {searchResults.length === 0 ? (
                 <div className="py-10 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
-                  未找到匹配知识点，试试搜索“封装”、“网表”、“Altium”或“ERC”
+                  未找到匹配词条，试试搜索“分压”、“555”、“光耦”、“H桥”或“10X探头”
                 </div>
               ) : (
                 searchResults.map((item) => (
@@ -401,10 +386,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       <span className="font-medium text-sm">{item.title}</span>
                       <span
                         className="font-mono-tech text-[11px] px-2 py-0.5 rounded shrink-0"
-                        style={{
-                          backgroundColor: 'var(--accent-cobalt-soft)',
-                          color: 'var(--accent-cobalt)',
-                        }}
+                        style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
                       >
                         {item.category}
                       </span>

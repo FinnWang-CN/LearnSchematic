@@ -9,144 +9,138 @@ export const Module1Basics: React.FC = () => {
   return (
     <div className="space-y-8">
       <SectionHeader
-        badge="MODULE 01 · 电路直觉、分压与读图语法"
-        title="从水流类比出发：欧姆定律、分压器与原理图语法"
-        subtitle="打通零基础的第一道关：弄明白电压/电流/电阻的物理直觉、为什么分压器带不动负载，以及看懂原理图的节点与接地。"
-        sources={['Scherz Ch.2.2 - 2.17', 'Scherz 7.2.1', 'SparkFun 读图三步法']}
+        badge="CHAPTER 01 · 直流理论、基尔霍夫与读图规范"
+        title="直流核心理论、戴维南等效与原理图语法"
+        subtitle="打通零基础的第一道关：掌握水流类比、欧姆定律、分压带载塌陷、KVL/KCL、戴维南化简、热阻散热与导线线径。"
+        sources={['Scherz Ch.2.1 - 2.19', 'Scherz 7.2.1', 'SparkFun 读图三步法']}
       />
 
       {/* 1.1 Three Views & Water Analogy */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.1 先建立直觉：电路就像闭环水管网</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.1 建立直觉：电路就是闭环水管网（Scherz 2.3.5 & 2.16）</h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          SparkFun 在经典教程《How to Read a Schematic》里把读懂原理图比喻成学一门外语：<strong>元器件符号是字母表，连线与节点是语法，按功能分块则是读段落</strong>。
-          而 Paul Scherz 在第 2.3.5 节给了零基础最强大的物理武器——<strong>水流类比</strong>：把电压想象成水压、电流想象成水流量、电阻想象成管道变窄的地方。
+          SparkFun 教程《How to Read a Schematic》指出：读原理图就像学外语，<strong>符号是字母、节点标号是语法、分块阅读是读段落</strong>。
+          而 Scherz 在第 2.3.5 节给出了最传神的物理直觉：<strong>电压（V）</strong>就是水泵制造的水压差，<strong>电流（I）</strong>是管道水流量，<strong>电阻（Ω）</strong>是管道变窄段，<strong>GND 地</strong>则是统一蓄水池。
         </p>
 
         <ThreeViewCircuitDemo />
 
-        <BookCallout source="Scherz 2.3.5 & 2.16 · Open & Short Circuits">
+        <BookCallout source="Scherz 2.16 · Open & Short Circuits">
           <p>
-            <strong>开路（Open Circuit）</strong>就像水管中间阀门拧死或管子断裂，水压还在但水流为零；
-            <strong>短路（Short Circuit）</strong>就像水泵出口不经任何负载直接粗管捅回入口，在理想模型下电流会冲向无穷大——在现实中会瞬间烧断保险丝或把电池和导线烧得滚烫（Scherz 2.16）。
+            <strong>开路（Open Circuit）</strong>：管道阀门拧死或电线断开，电压还在但电流为零；
+            <strong>短路（Short Circuit）</strong>：水泵出口不经负载直接捅回入口，理想电流冲向无穷大——现实中会瞬间烧断保险丝或引燃细导线。
           </p>
         </BookCallout>
       </section>
 
-      {/* 1.2 Ohm's Law & Voltage Divider Lab */}
+      {/* 1.2 Voltage Divider Lab */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.2 原理图里最常算的电路：欧姆定律、发热功率与分压器</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.2 欧姆定律、发热功率与分压带载塌陷（Scherz 2.12）</h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          在任意一份原理图里，至少一半的电阻不是在<strong>限流</strong>，就是在组成<strong>分压器（Voltage Divider）</strong>。
-          Scherz 2.12 特别提醒两个新手最容易忽视的工程现实：① 电阻除了欧姆值，还有<strong>额定功率</strong>（常规贴片或直插色环电阻只有 1/8W 或 1/4W，算错功率会冒烟）；② 分压器只适合接高阻抗检测口，一旦带重负载，输出电压立刻暴跌！
+          公式 <span className="font-mono-tech">V = I × R</span> 与功率 <span className="font-mono-tech">P = I·V = I²R = V²/R</span> 是原理图计算每天都要用的基础。千万别忘了核对电阻功率（常见 0805 贴片仅 <code>1/8W</code>，色环直插仅 <code>1/4W</code>），更别用电阻分压直接给大电流芯片供电！
         </p>
 
         <VoltageDividerLab />
       </section>
 
-      {/* 1.3 Wire syntax & Grounds */}
+      {/* 1.3 Kirchhoff & Thevenin */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.3 导线语法与“接地 (GND)”的深水区</h2>
-        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          原理图上两根线交叉时，只有交叉处画了实心黑点（T 型节点）才代表电气连通；而用相同名字的 <strong>网络标号（Net Label）</strong> 就像代码里的同名变量，不需要画满屏长线也能暗中相连。至于“接地”，Scherz 第 2.10 节专门辟出大片篇幅提醒大家区分 4 种完全不同的地符号：
-        </p>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.3 分析复杂电路的两把手术刀：基尔霍夫定律与戴维南定理（Scherz 2.17–2.19）</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="technical-card p-5 space-y-2.5">
+            <div className="font-mono-tech text-xs font-bold" style={{ color: 'var(--accent-cobalt)' }}>
+              KIRCHHOFF'S LAWS · 基尔霍夫定律 (2.17)
+            </div>
+            <h3 className="font-bold text-base">KCL 节点电流守恒 & KVL 回路电压守恒</h3>
+            <ul className="text-xs space-y-2 list-disc list-inside leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <li>
+                <strong>KCL（水流分叉不漏水）：</strong> 任何节点上，所有流入电流之和严格等于流出电流之和（<code>∑I_in = ∑I_out</code>）。这是 SPICE 仿真列矩阵方程的核心基础！
+              </li>
+              <li>
+                <strong>KVL（爬山绕一圈回到原点海拔差为 0）：</strong> 沿着电路任意闭合回路走一圈，电源升高的电压加上所有电阻消耗的压降，代数和恒等于 <code>0</code>。
+              </li>
+            </ul>
+          </div>
 
+          <div className="technical-card p-5 space-y-2.5">
+            <div className="font-mono-tech text-xs font-bold" style={{ color: 'var(--accent-copper)' }}>
+              THEVENIN'S THEOREM · 戴维南等效定理 (2.19)
+            </div>
+            <h3 className="font-bold text-base">再复杂的前级电路，也能化简成“1 个电池 + 1 个电阻”</h3>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              把黑盒外负载拆掉：① 测出两个输出端子之间的空载电压即为等效电压 <code>Vth</code>；② 把内部独立电压源短接（电流源断开），算出从输出端往里看的总电阻即为等效内阻 <code>Rth</code>。
+            </p>
+            <div className="p-2.5 rounded border text-xs font-mono-tech" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}>
+              实战例题：10V 经 1kΩ+1kΩ 分压 ⇒ Vth = 5.0V，Rth = 1k//1k = 500Ω！这立刻解释了为什么它带不动 500Ω 负载（会再分压掉一半到 2.5V）！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.4 Thermal Resistance & Wire Gauges */}
+      <section className="space-y-4">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.4 硬件工程师的隐形杀手：热阻散热与导线载流规格（Scherz 2.8–2.9）</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="technical-card p-4 space-y-2 text-xs leading-relaxed">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>热传导与热阻公式（Scherz 2.8）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              芯片散热和欧姆定律一模一样！温差就像电压，发热功率 <code>P (W)</code> 就像电流，封装热阻 <code>RθJA (°C/W)</code> 就像电阻：
+            </p>
+            <div className="p-2 rounded font-mono-tech font-bold" style={{ backgroundColor: 'var(--bg-code)' }}>
+              芯片内部结温 TJ = 环境温度 TA + P × RθJA
+            </div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              例：环境 25°C 下芯片发热 1.5W，小封装 RθJA = 80°C/W，则结温 = 25 + 120 = <strong>145°C</strong>（超过 125°C 安全红线，必须贴散热片或扩大 PCB 铺铜！）。
+            </p>
+          </div>
+
+          <div className="technical-card p-4 overflow-x-auto">
+            <h3 className="font-semibold text-sm mb-2">美标线规 AWG 与铜线安全载流参考（Scherz 2.9）</h3>
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                  <th className="py-1">AWG 规格</th>
+                  <th className="py-1">直径 (mm)</th>
+                  <th className="py-1">典型安全载流</th>
+                  <th className="py-1">常见用途</th>
+                </tr>
+              </thead>
+              <tbody className="font-mono-tech">
+                {[
+                  ['28 AWG', '0.32 mm', '~0.2 A', '杜邦信号线 / 排线'],
+                  ['24 AWG', '0.51 mm', '~0.58 A', '网线 / 传感器细线'],
+                  ['20 AWG', '0.81 mm', '~1.5 A', '一般小功率 5V/12V 供电'],
+                  ['16 AWG', '1.29 mm', '~3.7 A', '电源适配器主线 / 电机'],
+                  ['12 AWG', '2.05 mm', '~9.3 A', '大功率电池航模线'],
+                ].map(([awg, dia, amp, use]) => (
+                  <tr key={awg} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="py-1 font-bold" style={{ color: 'var(--accent-cobalt)' }}>{awg}</td>
+                    <td className="py-1">{dia}</td>
+                    <td className="py-1" style={{ color: 'var(--accent-emerald)' }}>{amp}</td>
+                    <td className="py-1 font-sans" style={{ color: 'var(--text-secondary)' }}>{use}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.5 Wire syntax & Grounds */}
+      <section className="space-y-4">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.5 导线节点语法与 4 种接地符号（Scherz 2.10）</h2>
         <WireAndGroundDemo />
       </section>
 
-      {/* 1.4 Golden 7 Rules & Bad vs Good */}
+      {/* 1.6 Golden 7 Rules & Bad vs Good */}
       <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.4 优雅原理图黄金 7 法则（Scherz 7.2.1 & All About Circuits）</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { n: '01', t: '信号左进右出，电源上正下负', d: '输入源放左侧，输出负载放右侧；正电源轨在上方，参考地 GND 在下方，顺眼不绕脑。' },
-            { n: '02', t: '按功能模块分块留白', d: '把电源稳压、传感采集、主控 MCU、驱动输出各自圈成小区域，读图与排障效率翻倍。' },
-            { n: '03', t: '位号、数值、精度/功率标全', d: '写清 R1 / 10kΩ / 1% / 1/4W，电解电容和二极管务必清晰标出正负极性。' },
-            { n: '04', t: '用 4k7 代替 4.7k 防打印丢小数点', d: '老工程习惯把小数点换成单位字母（如 4k7 = 4.7kΩ，0R1 = 0.1Ω），低分辨率打印也不看错。' },
-          ].map((rule) => (
-            <div key={rule.n} className="technical-card p-4 flex items-start gap-3">
-              <span className="font-mono-tech text-xs font-bold px-2 py-1 rounded shrink-0" style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}>
-                #{rule.n}
-              </span>
-              <div>
-                <div className="font-semibold text-sm">{rule.t}</div>
-                <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{rule.d}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.6 优雅原理图黄金法则（Scherz 7.2.1）</h2>
         <GoodVsBadSchematic />
-      </section>
-
-      {/* 1.5 Reference tables */}
-      <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">1.5 常见位号与单位前缀速查表</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="technical-card p-4 overflow-x-auto">
-            <h3 className="font-semibold text-sm mb-2">常见位号前缀 (RefDes)</h3>
-            <table className="w-full text-xs text-left">
-              <thead>
-                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
-                  <th className="py-1.5">前缀</th>
-                  <th className="py-1.5">器件类型</th>
-                  <th className="py-1.5">示例</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono-tech">
-                {[
-                  ['R / RV', '电阻 / 电位器', 'R1, RV1'],
-                  ['C', '电容器 (无极/电解)', 'C1 (100nF), C2 (10µF)'],
-                  ['L / FB', '电感 / 磁珠', 'L1 (4.7µH), FB1'],
-                  ['D / ZD', '二极管 / 稳压管 / LED', 'D1 (1N4148), D2 (LED)'],
-                  ['Q', '三极管 / MOSFET', 'Q1 (AO3400)'],
-                  ['U / IC', '集成芯片 (LDO/运放/MCU)', 'U1 (AMS1117), U2 (STM32)'],
-                  ['SW / K / F', '开关 / 继电器 / 保险丝', 'SW1, K1, F1'],
-                ].map(([prefix, name, ex]) => (
-                  <tr key={prefix} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-                    <td className="py-1.5 font-bold" style={{ color: 'var(--accent-cobalt)' }}>{prefix}</td>
-                    <td className="py-1.5 font-sans">{name}</td>
-                    <td className="py-1.5" style={{ color: 'var(--text-secondary)' }}>{ex}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="technical-card p-4 overflow-x-auto">
-            <h3 className="font-semibold text-sm mb-2">工程单位数量级（Scherz 2.12 & Appendix C）</h3>
-            <table className="w-full text-xs text-left">
-              <thead>
-                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
-                  <th className="py-1.5">前缀</th>
-                  <th className="py-1.5">乘数</th>
-                  <th className="py-1.5">高频使用场景</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono-tech">
-                {[
-                  ['p (皮)', '10⁻¹²', '22pF（晶振起振匹配电容）'],
-                  ['n (纳)', '10⁻⁹', '100nF = 0.1µF（去耦标配）'],
-                  ['µ (微)', '10⁻⁶', '10µF（稳压储能大电容）'],
-                  ['m (毫)', '10⁻³', '50mΩ（电流采样电阻）'],
-                  ['k (千)', '10³', '4.7kΩ（I²C 上拉常用值）'],
-                  ['M (兆)', '10⁶', '1MΩ（SPICE 需写 MEG!）'],
-                ].map(([pre, mult, note]) => (
-                  <tr key={pre} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-                    <td className="py-1.5 font-bold" style={{ color: 'var(--accent-copper)' }}>{pre}</td>
-                    <td className="py-1.5">{mult}</td>
-                    <td className="py-1.5 font-sans" style={{ color: 'var(--text-secondary)' }}>{note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
       <DevInsightCallout>
         <p>
-          从软件开发视角看：画布应开启网格吸附并自动在三线交汇处生成 T 型圆点；同时导出 SPICE 网表时要自动把 `1M` 转义为 `1MEG`，替用户避开大小写单位坑。
+          原理图软件中，在用户放置负载电阻或电源走线时，若能基于戴维南等效与 AWG/PCB 线宽公式自动给出“分压带载警告”或“大电流线宽建议”，体验将远超传统纯静态画图工具。
         </p>
       </DevInsightCallout>
     </div>
