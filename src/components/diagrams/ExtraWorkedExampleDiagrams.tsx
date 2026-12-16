@@ -64,7 +64,7 @@ export const Ex33HighSidePmosSvg: React.FC = () => (
       VGS = 3.3 - 12 = -8.7V
     </text>
     <text x="126" y="130" textAnchor="middle" fontSize="8.5" fill="var(--text-secondary)">
-      灯带永远关不断，还可能倒灌烧 MCU!
+      灯带永远关不断！(加 12V 上拉又会倒灌 MCU)
     </text>
 
     {/* Right: Fixed with NPN */}

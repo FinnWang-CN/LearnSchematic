@@ -89,8 +89,8 @@ export const OpAmpLab: React.FC = () => {
             </text>
 
             {/* Power rails */}
-            <line x1="245" y1="50" x2="245" y2="92" stroke="var(--accent-red)" strokeWidth="2" />
-            <text x="245" y="42" textAnchor="middle" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">+5V</text>
+            <line x1="245" y1="66" x2="245" y2="92" stroke="var(--accent-red)" strokeWidth="2" />
+            <text x="252" y="76" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">+5V</text>
             <line x1="245" y1="142" x2="245" y2="185" stroke="var(--accent-cobalt)" strokeWidth="2" />
             <text x="245" y="198" textAnchor="middle" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-cobalt)">-5V</text>
 

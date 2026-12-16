@@ -44,7 +44,7 @@ export const AcSineAndPowerBeerSvg: React.FC = () => (
           <text x="145" y="160" textAnchor="middle" fontSize="9.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-emerald)">
             1 个完整周期 T = 20ms (f = 50Hz)
           </text>
-          <text x="278" y="138" fontSize="9.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">
+          <text x="374" y="138" textAnchor="end" fontSize="9.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">
             谷底 -311V (Vpp=622V)
           </text>
         </svg>
@@ -87,7 +87,7 @@ export const AcSineAndPowerBeerSvg: React.FC = () => (
             3. 视在功率 S（整杯容量 VA）：
           </text>
           <text x="172" y="142" fontSize="9.5" className="font-mono-tech" fill="var(--accent-emerald)">
-            功率因数 PF = P / S (泡沫越少杯子利用越高)
+            PF = P / S（泡沫越少越划算）
           </text>
         </svg>
       </div>
@@ -203,7 +203,10 @@ export const PmosReverseProtectSvg: React.FC = () => (
           S (源极)
         </text>
         <text x="436" y="54" fontSize="11" fontWeight="700" className="font-mono-tech" fill="var(--accent-emerald)">
-          VCC_SAFE (去后级)
+          VCC_SAFE
+        </text>
+        <text x="436" y="68" fontSize="9" fill="var(--text-muted)">
+          (去后级电路)
         </text>
 
         {/* Gate to GND */}
@@ -322,7 +325,7 @@ export const ShiftReg74hc595Svg: React.FC = () => (
         <text x="178" y="88" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">SRCLK (11)</text>
         <text x="178" y="110" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">RCLK (12)</text>
         <text x="292" y="66" textAnchor="end" fontSize="8.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-copper)">QH&apos; (9)</text>
-        <text x="234" y="116" textAnchor="middle" fontSize="8" fill="var(--accent-emerald)">输出 QA~QH → 8颗LED</text>
+        <text x="234" y="52" textAnchor="middle" fontSize="8" fill="var(--accent-emerald)">输出 QA~QH → 8颗LED</text>
 
         {/* Chip 2 */}
         <rect x="372" y="20" width="128" height="104" rx="6" fill="var(--bg-surface)" stroke="var(--accent-copper)" strokeWidth="2" />
@@ -330,7 +333,7 @@ export const ShiftReg74hc595Svg: React.FC = () => (
         <text x="380" y="66" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">SER (14)</text>
         <text x="380" y="88" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">SRCLK (11)</text>
         <text x="380" y="110" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">RCLK (12)</text>
-        <text x="436" y="116" textAnchor="middle" fontSize="8" fill="var(--accent-copper)">输出 QA~QH → 再8颗LED</text>
+        <text x="436" y="52" textAnchor="middle" fontSize="8" fill="var(--accent-copper)">输出 QA~QH → 再8颗LED</text>
 
         {/* Wires */}
         <line x1="102" y1="62" x2="170" y2="62" stroke="var(--accent-cobalt)" strokeWidth="2" />

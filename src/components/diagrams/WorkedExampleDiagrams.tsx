@@ -245,8 +245,11 @@ export const Ex14AdcDividerSvg: React.FC = () => (
     <text x="372" y="102" textAnchor="middle" fontSize="9.5" fontWeight="700" className="font-mono-tech" fill="var(--text-primary)">100kΩ</text>
     <line x1="372" y1="110" x2="372" y2="128" stroke="var(--text-muted)" strokeWidth="1.6" />
     <line x1="362" y1="128" x2="382" y2="128" stroke="var(--text-muted)" strokeWidth="1.6" />
-    <text x="412" y="128" fontSize="9" fontWeight="700" fill="var(--accent-emerald)">
-      1k≪100k 误差&lt;1%
+    <text x="430" y="96" textAnchor="middle" fontSize="9" fontWeight="700" className="font-mono-tech" fill="var(--accent-emerald)">
+      1k ≪ 100k
+    </text>
+    <text x="430" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--accent-emerald)">
+      误差&lt;1%
     </text>
   </svg>
 );

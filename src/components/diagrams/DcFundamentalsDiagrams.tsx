@@ -178,7 +178,7 @@ export const OhmsLawTriangleDiagram: React.FC = () => {
           className="lg:col-span-6 rounded-lg border p-4 space-y-3"
           style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
         >
-          <svg viewBox="0 0 380 215" className="w-full max-w-[380px] mx-auto h-auto">
+          <svg viewBox="0 0 400 215" className="w-full max-w-[400px] mx-auto h-auto">
             {/* Subtle grid */}
             {[60, 100, 140].map((y) => (
               <line
@@ -696,8 +696,11 @@ export const KirchhoffAndTheveninDiagram: React.FC = () => {
             <line x1="47" y1="94" x2="63" y2="94" stroke="var(--svg-wire)" strokeWidth="2" />
             <line x1="40" y1="108" x2="70" y2="108" stroke="var(--svg-wire)" strokeWidth="3" />
             <line x1="47" y1="120" x2="63" y2="120" stroke="var(--svg-wire)" strokeWidth="2" />
-            <text x="34" y="102" textAnchor="end" fontSize="10.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">
-              V1=12V
+            <text x="36" y="76" textAnchor="middle" fontSize="10.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">
+              V1
+            </text>
+            <text x="36" y="140" textAnchor="middle" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-red)">
+              12V
             </text>
 
             {/* R1 */}
@@ -712,8 +715,8 @@ export const KirchhoffAndTheveninDiagram: React.FC = () => {
 
             {/* Node A */}
             <circle cx="210" cy="42" r="5.5" fill="var(--accent-cobalt)" />
-            <text x="210" y="21" textAnchor="middle" fontSize="11" fontWeight="700" className="font-mono-tech" fill="var(--accent-cobalt)">
-              节点 A (VA)
+            <text x="217" y="68" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-cobalt)">
+              节点 A
             </text>
 
             {/* Right source V2 & R2 */}
@@ -853,8 +856,8 @@ export const KirchhoffAndTheveninDiagram: React.FC = () => {
             </text>
             <path d="M 378 129 L 378 158 L 278 158 L 278 122" fill="none" stroke="var(--svg-wire)" strokeWidth="2" />
 
-            <text x="327" y="175" textAnchor="middle" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-emerald)">
-              实得 V_load = 6V × 3k/(3k+3k) = 3.0V
+            <text x="327" y="175" textAnchor="middle" fontSize="9.5" fontWeight="700" className="font-mono-tech" fill="var(--accent-emerald)">
+              V_load = 6V×3k/6k = 3.0V
             </text>
           </svg>
         </div>

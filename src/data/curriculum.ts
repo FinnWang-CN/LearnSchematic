@@ -32,7 +32,7 @@ export const MODULES: ModuleMeta[] = [
     code: 'INDEX',
     title: '全书学习地图与高频疑问直通车',
     shortTitle: '总览与全书地图',
-    subtitle: '4 大篇章 · 11 章系统百科 · 21 组交互实验，全面覆盖《实用电子元器件与电路基础》16 章精髓',
+    subtitle: '4 大篇章 · 11 章系统百科 · 39 道手算例题 · 21 组交互实验，全面覆盖《实用电子元器件与电路基础》16 章精髓',
     readTime: '3 分钟',
     sources: ['Scherz 第4版 (Ch.1-16)', 'SparkFun / Falstad', '嘉立创 / 硬禾学堂'],
     highlights: ['4大高频坑直通车', '4篇11章全书地图', '21组交互电路实验'],

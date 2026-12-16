@@ -75,7 +75,8 @@ export const WireAndGroundDemo: React.FC = () => {
               <line x1="80" y1="15" x2="80" y2="39" stroke="var(--svg-wire)" strokeWidth="2.5" />
               <path d="M 80 39 A 9 9 0 0 1 80 57" fill="none" stroke="var(--svg-wire)" strokeWidth="2.5" />
               <line x1="80" y1="57" x2="80" y2="85" stroke="var(--svg-wire)" strokeWidth="2.5" />
-              <text x="118" y="34" fontSize="9.5" fill="var(--text-muted)">现代可省略拱桥</text>
+              <text x="100" y="28" fontSize="9.5" fill="var(--text-muted)">可省略</text>
+              <text x="100" y="41" fontSize="9.5" fill="var(--text-muted)">拱桥</text>
             </svg>
             <p className="text-[11px] mt-1" style={{ color: 'var(--text-secondary)' }}>
               只要没画节点圆点即不相连；用拱桥符号表达更老派但绝对清晰。

@@ -198,7 +198,7 @@ export const RealSchematicWalkthrough: React.FC = () => {
           <g onClick={() => setSelectedId('z-i2c')} className="cursor-pointer">
             <rect x="562" y="18" width="206" height="125" rx="8" strokeDasharray="5 3" {...boxStyle('z-i2c')} />
             <text x="570" y="34" fontSize="10" fontWeight="700" fill="var(--accent-copper)">⑤ I²C 总线与上拉电阻</text>
-            <text x="595" y="55" fontSize="9.5" className="font-mono-tech" fill="var(--accent-red)">+3.3V</text>
+            <text x="586" y="55" textAnchor="end" fontSize="9.5" className="font-mono-tech" fill="var(--accent-red)">+3.3V</text>
             <rect x="590" y="60" width="16" height="24" rx="2" fill="var(--bg-surface)" stroke="var(--accent-emerald)" strokeWidth="1.8" />
             <rect x="625" y="60" width="16" height="24" rx="2" fill="var(--bg-surface)" stroke="var(--accent-emerald)" strokeWidth="1.8" />
             <text x="615" y="53" fontSize="8.5" className="font-mono-tech" fill="var(--accent-emerald)">R2/R3 4.7k</text>

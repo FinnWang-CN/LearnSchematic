@@ -80,7 +80,7 @@ export const VoltageDividerLab: React.FC = () => {
           className="lg:col-span-7 rounded-lg border p-3"
           style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
         >
-          <svg viewBox="0 0 500 245" className="w-full h-auto">
+          <svg viewBox="-40 0 540 245" className="w-full h-auto">
             {/* Vin Battery */}
             <path d="M 75 95 L 75 40 L 220 40 L 220 62" fill="none" stroke="var(--accent-red)" strokeWidth="2.4" />
             <path d="M 220 198 L 220 212 L 75 212 L 75 138" fill="none" stroke="var(--svg-wire)" strokeWidth="2.4" />

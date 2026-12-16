@@ -97,16 +97,32 @@ export const Layout: React.FC<LayoutProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const sectionSearchEntries = useMemo(
+    () =>
+      MODULES.flatMap((m) =>
+        (m.sections ?? []).map((sec) => ({
+          id: `${m.id}-${sec.id}`,
+          title: sec.label,
+          category: `${m.code} · 小节直达`,
+          route: m.id,
+          sectionId: sec.id as string | undefined,
+          keywords: `${sec.label} ${m.title}`,
+          summary: `所属章节：${m.title}`,
+        }))
+      ),
+    []
+  );
+
   const searchResults = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return SEARCH_ENTRIES;
-    return SEARCH_ENTRIES.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.keywords.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q)
-    );
-  }, [query]);
+    const chapterEntries = SEARCH_ENTRIES.map((e) => ({ ...e, sectionId: undefined as string | undefined }));
+    if (!q) return chapterEntries;
+    const match = (item: { title: string; keywords: string; summary: string }) =>
+      item.title.toLowerCase().includes(q) ||
+      item.keywords.toLowerCase().includes(q) ||
+      item.summary.toLowerCase().includes(q);
+    return [...sectionSearchEntries.filter(match), ...chapterEntries.filter(match)];
+  }, [query, sectionSearchEntries]);
 
   const parts = useMemo(() => {
     const seen: string[] = [];
@@ -500,7 +516,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 searchResults.map((item) => (
                   <button
                     key={item.id}
-                    onClick={() => handleSelectRoute(item.route)}
+                    onClick={() =>
+                      item.sectionId ? handleSelectSection(item.route, item.sectionId) : handleSelectRoute(item.route)
+                    }
                     className="w-full text-left px-3.5 py-2.5 rounded-lg transition-colors cursor-pointer hover:opacity-90"
                     style={{ backgroundColor: 'var(--bg-canvas)' }}
                   >

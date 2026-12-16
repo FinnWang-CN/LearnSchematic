@@ -264,7 +264,7 @@ export const Module5AnalogFilters: React.FC = () => {
               <line x1="172" y1="92" x2="192" y2="92" stroke="var(--svg-wire)" strokeWidth="2" />
               <line x1="182" y1="92" x2="182" y2="110" stroke="var(--svg-wire)" strokeWidth="1.8" />
               <line x1="170" y1="110" x2="194" y2="110" stroke="var(--svg-wire)" strokeWidth="2" />
-              <text x="198" y="94" fontSize="8.5" className="font-mono-tech" fill="var(--text-muted)">C2 = C</text>
+              <text x="168" y="94" textAnchor="end" fontSize="8.5" className="font-mono-tech" fill="var(--text-muted)">C2 = C</text>
 
               <polygon points="210,48 210,100 268,74" fill="var(--bg-surface)" stroke="var(--svg-wire)" strokeWidth="2" />
               <text x="216" y="64" fontSize="10" fontWeight="700" fill="var(--svg-wire)">+</text>
