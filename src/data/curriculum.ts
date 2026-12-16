@@ -22,6 +22,7 @@ export interface ModuleMeta {
   readTime: string;
   sources: string[];
   highlights: string[];
+  sections?: { id: string; label: string }[];
 }
 
 export const MODULES: ModuleMeta[] = [
@@ -46,6 +47,15 @@ export const MODULES: ModuleMeta[] = [
     readTime: '25 分钟',
     sources: ['Scherz Ch.2.1-2.19', 'Scherz 7.2.1', 'SparkFun'],
     highlights: ['欧姆定律与功率', '串并联与分流', '分压推导与塌陷', 'KVL/KCL与戴维南', '热阻与4种接地'],
+    sections: [
+      { id: 'sec-1', label: '1.1 电流、电压与电池内阻' },
+      { id: 'sec-2', label: '1.2 欧姆定律与功率选型' },
+      { id: 'sec-3', label: '1.3 串联、并联与分流' },
+      { id: 'sec-4', label: '1.4 分压器原理与带载塌陷' },
+      { id: 'sec-5', label: '1.5 基尔霍夫与戴维南' },
+      { id: 'sec-6', label: '1.6 热阻散热与 AWG 线规' },
+      { id: 'sec-7', label: '1.7 导线语法、接地与制图规范' },
+    ],
   },
   {
     id: 'ac-passive',
@@ -57,6 +67,14 @@ export const MODULES: ModuleMeta[] = [
     readTime: '18 分钟',
     sources: ['Scherz Ch.2.20-2.33', 'Scherz Ch.3 & 4.6'],
     highlights: ['RMS/分贝/RLC谐振', 'RC充放与波特图', '色环/贴片码解码器', '100nF去耦与ESL', '18种符号与封装'],
+    sections: [
+      { id: 'sec-1', label: '2.1 交流 RMS 与有功/无功功率' },
+      { id: 'sec-2', label: '2.2 分贝 dB 与阻抗匹配法则' },
+      { id: 'sec-3', label: '2.3 电容物理、串并联与 RC 例题' },
+      { id: 'sec-4', label: '2.4 电感储能、谐振与趋肤效应' },
+      { id: 'sec-5', label: '2.5 去耦、介质选型与丝印解码' },
+      { id: 'sec-6', label: '2.6 18种符号图鉴与封装映射' },
+    ],
   },
   {
     id: 'semiconductors',
@@ -68,6 +86,13 @@ export const MODULES: ModuleMeta[] = [
     readTime: '16 分钟',
     sources: ['Scherz Ch.4', 'Electronics-Tutorials'],
     highlights: ['PN结与TVS保护', '二极管4大套路', 'BJT三种组态', 'MOSFET与续流实验', 'SCR/TRIAC调光'],
+    sections: [
+      { id: 'sec-1', label: '3.1 PN 结与 TVS 浪涌保护' },
+      { id: 'sec-2', label: '3.2 二极管四大电路与齐纳例题' },
+      { id: 'sec-3', label: '3.3 BJT 三区组态与饱和计算' },
+      { id: 'sec-4', label: '3.4 MOSFET 陷阱、高低边与实验室' },
+      { id: 'sec-5', label: '3.5 晶闸管 SCR / TRIAC 调光' },
+    ],
   },
   {
     id: 'opto-sensors',
@@ -79,6 +104,12 @@ export const MODULES: ModuleMeta[] = [
     readTime: '14 分钟',
     sources: ['Scherz Ch.5 光电子', 'Scherz Ch.6 传感器'],
     highlights: ['LED压降与限流', 'PC817光耦隔离图', '精度/精密度/分辨率', '惠斯通电桥实验室'],
+    sections: [
+      { id: 'sec-1', label: '4.1 LED 伏安特性与串并联禁忌' },
+      { id: 'sec-2', label: '4.2 光敏传感器家族对比' },
+      { id: 'sec-3', label: '4.3 PC817 光耦与 CTR 计算例题' },
+      { id: 'sec-4', label: '4.4 传感器指标与惠斯通电桥' },
+    ],
   },
   {
     id: 'analog-filters',
@@ -90,6 +121,13 @@ export const MODULES: ModuleMeta[] = [
     readTime: '18 分钟',
     sources: ['Scherz Ch.8 运放', 'Scherz Ch.9 滤波器'],
     highlights: ['同相/反相/跟随器实验', '仪表放大器与非理想坑', '施密特迟滞防抖实验', '巴特沃斯/切比雪夫/贝塞尔'],
+    sections: [
+      { id: 'sec-1', label: '5.1 运放杠杆类比与公式推导' },
+      { id: 'sec-2', label: '5.2 五大运放电路公式与例题' },
+      { id: 'sec-3', label: '5.3 非理想参数避坑与虚拟地' },
+      { id: 'sec-4', label: '5.4 比较器与施密特迟滞例题' },
+      { id: 'sec-5', label: '5.5 滤波器图谱与 Sallen-Key' },
+    ],
   },
   {
     id: 'oscillators-power',
@@ -101,6 +139,13 @@ export const MODULES: ModuleMeta[] = [
     readTime: '18 分钟',
     sources: ['Scherz Ch.10 振荡器', 'Scherz Ch.11 电源'],
     highlights: ['555方波交互实验', '晶振22pF计算公式', 'LDO结温与纹波计算', 'Buck/Boost/Buck-Boost'],
+    sections: [
+      { id: 'sec-1', label: '6.1 自激振荡与巴克豪森准则' },
+      { id: 'sec-2', label: '6.2 NE555 全引脚与实验' },
+      { id: 'sec-3', label: '6.3 皮尔斯晶振电路详析' },
+      { id: 'sec-4', label: '6.4 线性电源全链设计例题' },
+      { id: 'sec-5', label: '6.5 Buck/Boost 开关电源拓扑' },
+    ],
   },
   {
     id: 'digital-logic',
@@ -112,6 +157,13 @@ export const MODULES: ModuleMeta[] = [
     readTime: '16 分钟',
     sources: ['Scherz Ch.12.1-12.12', 'All About Circuits'],
     highlights: ['逻辑门交互真值表', '74HC595串转并原理图', 'ADC量化阶梯实验', '奈奎斯特采样与R-2R DAC'],
+    sections: [
+      { id: 'sec-1', label: '7.1 进制补码、布尔代数与逻辑门' },
+      { id: 'sec-2', label: '7.2 组合逻辑高频芯片' },
+      { id: 'sec-3', label: '7.3 时序触发器与 74HC595' },
+      { id: 'sec-4', label: '7.4 ADC/DAC 架构与计算例题' },
+      { id: 'sec-5', label: '7.5 存储器 SRAM/DRAM/Flash' },
+    ],
   },
   {
     id: 'digital-pitfalls',
@@ -123,6 +175,12 @@ export const MODULES: ModuleMeta[] = [
     readTime: '16 分钟',
     sources: ['Scherz Ch.12.4-12.9', 'Ch.2.10 & 2.16'],
     highlights: ['VIH/VIL噪声容限图', '双输出短接内部流向', '开漏与I²C上拉实验', 'ESD二极管倒灌烧片'],
+    sections: [
+      { id: 'sec-1', label: '8.1 逻辑家族电平、拉灌电流与扇出' },
+      { id: 'sec-2', label: '8.2 四大数字坑交互实验室' },
+      { id: 'sec-3', label: '8.3 I²C 上拉范围推导与 BSS138 转换' },
+      { id: 'sec-4', label: '8.4 排雷速查与 FAQ' },
+    ],
   },
   {
     id: 'mcu-motors-audio',
@@ -134,6 +192,12 @@ export const MODULES: ModuleMeta[] = [
     readTime: '16 分钟',
     sources: ['Scherz Ch.13 微控制器接口', 'Ch.14 电机', 'Ch.15 音频'],
     highlights: ['UART/SPI/I²C连线对比', '按键硬件消抖与防鬼键', 'H桥电机与防直通实验', '麦克风偏置与分频器'],
+    sections: [
+      { id: 'sec-1', label: '9.1 UART/SPI/I²C 与 RS-485/CAN' },
+      { id: 'sec-2', label: '9.2 按键、编码器与端口过压保护' },
+      { id: 'sec-3', label: '9.3 H 桥、舵机与步进电机' },
+      { id: 'sec-4', label: '9.4 麦克风、功放类型与分频例题' },
+    ],
   },
   {
     id: 'lab-troubleshooting',
@@ -145,6 +209,13 @@ export const MODULES: ModuleMeta[] = [
     readTime: '18 分钟',
     sources: ['Scherz Ch.7 实验室与排障', 'Scherz Ch.2.37 SPICE', 'OSHWHub'],
     highlights: ['万用表与10X探头秘诀', '上电排障黄金6步', '6区块完整原理图拆解', 'SPICE矩阵仿真实验'],
+    sections: [
+      { id: 'sec-1', label: '10.1 电气安全阈、ESD 与面包板' },
+      { id: 'sec-2', label: '10.2 万用表与示波器 10X 探头' },
+      { id: 'sec-3', label: '10.3 上电 6 步与五大故障排查表' },
+      { id: 'sec-4', label: '10.4 完整 MCU 原理图交互拆解' },
+      { id: 'sec-5', label: '10.5 SPICE 矩阵与网表语句表' },
+    ],
   },
   {
     id: 'eda-bridge',
@@ -156,6 +227,13 @@ export const MODULES: ModuleMeta[] = [
     readTime: '15 分钟',
     sources: ['四大 EDA 调研', 'KiCad / atopile / tscircuit', '15题全书自测'],
     highlights: ['四大EDA痛点象限', '5层架构与Mini-ERC', '15题全书综合自测', '精选学习网站宝库'],
+    sections: [
+      { id: 'sec-1', label: '11.1 主流原理图软件真实痛点' },
+      { id: 'sec-2', label: '11.2 五层架构与 Mini-ERC 沙盒' },
+      { id: 'sec-3', label: '11.3 全书 15 题综合自测' },
+      { id: 'sec-4', label: '11.4 精选电路学习网站宝库' },
+      { id: 'sec-5', label: '11.5 软件开发 3 阶段 MVP 清单' },
+    ],
   },
 ];
 

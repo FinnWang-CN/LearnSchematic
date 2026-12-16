@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Circle,
   Cpu,
   Menu,
@@ -35,6 +37,51 @@ export const Layout: React.FC<LayoutProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>(() => ({
+    [currentRoute]: true,
+  }));
+  const [activeSectionId, setActiveSectionId] = useState<string>('sec-1');
+  const [pendingScroll, setPendingScroll] = useState<{ route: RouteId; sectionId: string } | null>(null);
+
+  useEffect(() => {
+    setExpandedChapters((prev) => ({ ...prev, [currentRoute]: true }));
+    setActiveSectionId('sec-1');
+  }, [currentRoute]);
+
+  useEffect(() => {
+    if (!pendingScroll || pendingScroll.route !== currentRoute) return;
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      attempts += 1;
+      const el = document.getElementById(pendingScroll.sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveSectionId(pendingScroll.sectionId);
+        setPendingScroll(null);
+        window.clearInterval(timer);
+      } else if (attempts >= 30) {
+        setPendingScroll(null);
+        window.clearInterval(timer);
+      }
+    }, 60);
+    return () => window.clearInterval(timer);
+  }, [pendingScroll, currentRoute]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const sectionEls = Array.from(document.querySelectorAll<HTMLElement>('section[id^="sec-"]'));
+      if (sectionEls.length === 0) return;
+      let current = sectionEls[0].id;
+      for (const el of sectionEls) {
+        if (el.getBoundingClientRect().top <= 130) {
+          current = el.id;
+        }
+      }
+      setActiveSectionId(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [currentRoute]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -80,10 +127,33 @@ export const Layout: React.FC<LayoutProps> = ({
   const isCurrentCompleted = completedModules.includes(currentRoute);
 
   const handleSelectRoute = (route: RouteId) => {
+    setPendingScroll(null);
+    setExpandedChapters((prev) => ({ ...prev, [route]: true }));
     onNavigate(route);
     setMobileMenuOpen(false);
     setSearchOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectSection = (route: RouteId, sectionId: string) => {
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    setExpandedChapters((prev) => ({ ...prev, [route]: true }));
+    if (route === currentRoute) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveSectionId(sectionId);
+      }
+    } else {
+      onNavigate(route);
+      setPendingScroll({ route, sectionId });
+    }
+  };
+
+  const toggleExpandChapter = (route: RouteId, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setExpandedChapters((prev) => ({ ...prev, [route]: !prev[route] }));
   };
 
   const SidebarContent = (
@@ -152,36 +222,88 @@ export const Layout: React.FC<LayoutProps> = ({
               {MODULES.filter((m) => m.part === part).map((mod) => {
                 const active = mod.id === currentRoute;
                 const done = completedModules.includes(mod.id);
+                const hasSections = Boolean(mod.sections && mod.sections.length > 0);
+                const expanded = Boolean(expandedChapters[mod.id]);
                 return (
-                  <button
-                    key={mod.id}
-                    onClick={() => handleSelectRoute(mod.id)}
-                    className="w-full text-left px-2.5 py-2 rounded-lg flex items-start gap-2 transition-all cursor-pointer border"
-                    style={{
-                      backgroundColor: active ? 'var(--accent-cobalt-soft)' : 'transparent',
-                      borderColor: active ? 'var(--accent-cobalt)' : 'transparent',
-                      color: active ? 'var(--accent-cobalt)' : 'var(--text-primary)',
-                    }}
-                  >
-                    <span className="mt-0.5 shrink-0">
-                      {mod.id === 'overview' ? (
-                        <span
-                          className="inline-block w-2 h-2 rounded-full mt-1.5 ml-0.5 mr-0.5"
-                          style={{ backgroundColor: active ? 'var(--accent-cobalt)' : 'var(--text-muted)' }}
-                        />
-                      ) : done ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 mt-0.5" style={{ color: 'var(--accent-emerald)' }} />
-                      ) : (
-                        <Circle className="w-3.5 h-3.5 mt-0.5" style={{ color: 'var(--text-muted)' }} />
+                  <div key={mod.id}>
+                    <div
+                      className="w-full rounded-lg flex items-center gap-1 transition-all border"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-cobalt-soft)' : 'transparent',
+                        borderColor: active ? 'var(--accent-cobalt)' : 'transparent',
+                      }}
+                    >
+                      <button
+                        onClick={() => handleSelectRoute(mod.id)}
+                        className="flex-1 min-w-0 text-left px-2.5 py-2 flex items-start gap-2 cursor-pointer"
+                        style={{
+                          color: active ? 'var(--accent-cobalt)' : 'var(--text-primary)',
+                        }}
+                      >
+                        <span className="mt-0.5 shrink-0">
+                          {mod.id === 'overview' ? (
+                            <span
+                              className="inline-block w-2 h-2 rounded-full mt-1.5 ml-0.5 mr-0.5"
+                              style={{ backgroundColor: active ? 'var(--accent-cobalt)' : 'var(--text-muted)' }}
+                            />
+                          ) : done ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 mt-0.5" style={{ color: 'var(--accent-emerald)' }} />
+                          ) : (
+                            <Circle className="w-3.5 h-3.5 mt-0.5" style={{ color: 'var(--text-muted)' }} />
+                          )}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xs font-semibold leading-snug truncate">{mod.shortTitle}</span>
+                          <span className="block text-[10px] font-mono-tech mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                            {mod.code} · {mod.readTime}
+                          </span>
+                        </span>
+                      </button>
+
+                      {hasSections && (
+                        <button
+                          onClick={(e) => toggleExpandChapter(mod.id, e)}
+                          className="p-1.5 mr-1 rounded-md cursor-pointer hover:opacity-80 shrink-0"
+                          style={{ color: active ? 'var(--accent-cobalt)' : 'var(--text-muted)' }}
+                          aria-label={expanded ? `收起 ${mod.code} 小节目录` : `展开 ${mod.code} 小节目录`}
+                          title={expanded ? '收起小节' : '展开小节'}
+                        >
+                          {expanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                        </button>
                       )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-semibold leading-snug truncate">{mod.shortTitle}</span>
-                      <span className="block text-[10px] font-mono-tech mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                        {mod.code} · {mod.readTime}
-                      </span>
-                    </span>
-                  </button>
+                    </div>
+
+                    {hasSections && expanded && (
+                      <div
+                        className="ml-4 pl-2.5 border-l-2 space-y-0.5 mt-1 mb-1.5"
+                        style={{ borderColor: active ? 'var(--accent-cobalt)' : 'var(--border-hairline)' }}
+                      >
+                        {mod.sections!.map((sec) => {
+                          const isSecActive = active && activeSectionId === sec.id;
+                          return (
+                            <button
+                              key={sec.id}
+                              onClick={() => handleSelectSection(mod.id, sec.id)}
+                              className="w-full text-left px-2 py-1 rounded-md text-[11.5px] leading-snug flex items-center gap-1.5 cursor-pointer transition-colors"
+                              style={{
+                                backgroundColor: isSecActive ? 'var(--accent-cobalt-soft)' : 'transparent',
+                                color: isSecActive ? 'var(--accent-cobalt)' : 'var(--text-secondary)',
+                                fontWeight: isSecActive ? 600 : 400,
+                              }}
+                            >
+                              <span
+                                className="w-1.5 h-1.5 rounded-full shrink-0"
+                                style={{
+                                  backgroundColor: isSecActive ? 'var(--accent-cobalt)' : 'var(--border-strong)',
+                                }}
+                              />
+                              <span className="truncate">{sec.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -202,7 +324,7 @@ export const Layout: React.FC<LayoutProps> = ({
   return (
     <div className="min-h-screen drafting-grid flex flex-col lg:flex-row">
       <aside
-        className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r z-30"
+        className="hidden lg:flex lg:w-80 lg:flex-col lg:fixed lg:inset-y-0 border-r z-30"
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
       >
         {SidebarContent}
@@ -212,7 +334,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
           <div
-            className="relative w-72 max-w-[85vw] h-full border-r z-10"
+            className="relative w-80 max-w-[85vw] h-full border-r z-10"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
           >
             {SidebarContent}
@@ -220,7 +342,7 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
       )}
 
-      <div className="flex-1 lg:pl-72 flex flex-col min-h-screen">
+      <div className="flex-1 lg:pl-80 flex flex-col min-h-screen">
         <header
           className="sticky top-0 z-20 backdrop-blur-md border-b px-4 sm:px-8 h-14 flex items-center justify-between gap-3"
           style={{

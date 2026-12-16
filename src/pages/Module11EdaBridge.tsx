@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Check, CheckCircle2, ExternalLink, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { SectionHeader } from '../components/InfoCallouts';
+import { ChapterToc } from '../components/TextbookWidgets';
 import { EDA_COMPARISONS } from '../data/painPoints';
 import { CURATED_WEB_RESOURCES, MVP_TASKS, QUIZ_QUESTIONS } from '../data/quiz';
 import { PainPointMatrixChart } from '../components/diagrams/PainPointMatrixChart';
@@ -46,8 +47,18 @@ export const Module11EdaBridge: React.FC = () => {
         sources={['四大 EDA 调研', 'KiCad / atopile / tscircuit', '15 题全书综合自测']}
       />
 
+      <ChapterToc
+        items={[
+          { id: 'sec-1', label: '11.1 主流原理图软件真实痛点' },
+          { id: 'sec-2', label: '11.2 五层架构与 Mini-ERC 沙盒' },
+          { id: 'sec-3', label: '11.3 全书 15 题综合自测' },
+          { id: 'sec-4', label: '11.4 精选电路学习网站宝库' },
+          { id: 'sec-5', label: '11.5 软件开发 3 阶段 MVP 清单' },
+        ]}
+      />
+
       {/* 11.1 Big 4 EDA & Pain Point Quadrant */}
-      <section className="space-y-4">
+      <section id="sec-1" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.1 硬件工程师对主流原理图软件的真实痛点</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {EDA_COMPARISONS.map((eda) => {
@@ -92,14 +103,14 @@ export const Module11EdaBridge: React.FC = () => {
       </section>
 
       {/* 11.2 Architecture & Mini-ERC Sandbox */}
-      <section className="space-y-4">
+      <section id="sec-2" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.2 原理图软件 5 层架构与 Mini-ERC 实时检查沙盒</h2>
         <MiniErcSandbox />
         <ArchitectureLayersDiagram />
       </section>
 
       {/* 11.3 15-Question Comprehensive Quiz */}
-      <section className="space-y-4">
+      <section id="sec-3" className="space-y-4 scroll-mt-20">
         <div className="technical-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}>
@@ -199,7 +210,7 @@ export const Module11EdaBridge: React.FC = () => {
       </section>
 
       {/* 11.4 Curated Web Learning Resources */}
-      <section className="space-y-4">
+      <section id="sec-4" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.4 国内外精选电路与原理图学习网站宝库</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {CURATED_WEB_RESOURCES.map((res) => (
@@ -231,7 +242,7 @@ export const Module11EdaBridge: React.FC = () => {
       </section>
 
       {/* 11.5 MVP Checklist */}
-      <section className="space-y-4">
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
         <div>
           <h2 className="font-serif-display text-xl sm:text-2xl font-bold">11.5 附：后续开发原理图软件的 3 阶段 MVP 路线图</h2>
           <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
