@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Flame, ShieldCheck } from 'lucide-react';
 
-export const Timer555AndPowerLab: React.FC = () => {
-  const [tab, setTab] = useState<'555' | 'ldo'>('555');
+export const Timer555AndPowerLab: React.FC<{ defaultTab?: '555' | 'ldo' }> = ({ defaultTab = '555' }) => {
+  const [tab, setTab] = useState<'555' | 'ldo'>(defaultTab);
 
   // 555 state
   const [r1, setR1] = useState(10); // kΩ

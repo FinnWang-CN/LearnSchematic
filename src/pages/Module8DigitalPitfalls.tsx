@@ -10,7 +10,7 @@ export const Module8DigitalPitfalls: React.FC = () => {
   return (
     <div className="space-y-10">
       <SectionHeader
-        badge="CHAPTER 08 · 数字接口底层物理与四大「致命坑」"
+        badge="实战专题 01 · 数字接口四大致命坑（衔接第 12 章）"
         title="TTL/CMOS 电平家族、I²C 上拉阻值推导与四大数字硬件大坑"
         subtitle="手算噪声容限看清为什么 74LS 推不动 74HC，通过“双人硬拽 vs 下拉弹簧门”彻底剖开推挽与开漏，推导 I²C 上拉区间，并掌握 3.3V ↔ 5V 跨压安全互连 4 大方案。"
         sources={['Scherz Ch.12.4.3–12.9', 'Ch.2.10 & 2.16', 'NXP AN10441']}

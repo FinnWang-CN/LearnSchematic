@@ -1,0 +1,236 @@
+import React from 'react';
+import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
+import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
+import { TwinTNotchSvg } from '../components/diagrams/BookmarkSupplementDiagrams';
+
+export const Ch09Filters: React.FC = () => {
+  return (
+    <div className="space-y-10">
+      <SectionHeader
+        badge="CHAPTER 09 · 滤波器（Scherz 9.1–9.9）"
+        title="第9章 滤波器：从无源低通/高通/双 T 陷波，到 Sallen-Key 与开关电容 IC"
+        subtitle="1:1 对齐第 9 章全部 9 节：搞懂四大滤波形状与巴特沃斯/切比雪夫/贝塞尔逼近，手算 1 阶无源、50Hz 双 T 陷波器、二阶 Sallen-Key 有源滤波与开关电容可编程滤波器。"
+        sources={['Scherz Ch.9.1–9.9 滤波器', 'Electronics-Tutorials']}
+      />
+
+      <ChapterToc
+        items={[
+          { id: 'sec-1', label: '9.1–9.2 & 9.4 滤波器须知、基础与逼近对比' },
+          { id: 'sec-2', label: '9.3 & 9.5 无源低通与无源高通设计' },
+          { id: 'sec-3', label: '9.6–9.7 无源带通与双 T 陷波设计' },
+          { id: 'sec-4', label: '9.8 有源滤波器（Sallen-Key / MFB）' },
+          { id: 'sec-5', label: '9.9 集成开关电容滤波器电路' },
+        ]}
+      />
+
+      {/* 9.1 - 9.2 & 9.4 */}
+      <section id="sec-1" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.1–9.2 &amp; 9.4 滤波器四大形态与三种数学逼近对比（Scherz 9.1–9.2, 9.4）
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="technical-card p-4 overflow-x-auto">
+            <h3 className="font-semibold text-sm mb-2">四大基础过滤任务（9.2）</h3>
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                  <th className="py-1.5">类型</th>
+                  <th className="py-1.5">放行谁 / 拦住谁</th>
+                  <th className="py-1.5">典型场景</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['低通 LPF', '放行直流/低频，砍掉高频', 'ADC 抗混叠、DAC/PWM 平滑、电源滤波'],
+                  ['高通 HPF', '挡住直流偏置，放行高频交流', '音频隔直耦合、消除传感缓慢零漂'],
+                  ['带通 BPF', '只放行中心频段 f₀±BW/2', '收音机选台、心电 0.5–40Hz 提取'],
+                  ['带阻 / 陷波 Notch', '只挖掉某一个干扰窄频点', '精准滤除 50Hz / 60Hz 工频电网嗡声！'],
+                ].map(([t, p, app]) => (
+                  <tr key={t} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="py-2 font-semibold">{t}</td>
+                    <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{p}</td>
+                    <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{app}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="technical-card p-4 overflow-x-auto">
+            <h3 className="font-semibold text-sm mb-2">三种经典数学逼近响应对比（9.4）</h3>
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                  <th className="py-1.5">曲线名</th>
+                  <th className="py-1.5">核心特征</th>
+                  <th className="py-1.5">适用场景</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['巴特沃斯 Butterworth', '通带最平坦，−40dB/十倍频(二阶)', '通用音频、传感器抗混叠首选'],
+                  ['切比雪夫 Chebyshev', '过渡带砍断极陡，通带有起伏波纹', '强力切断紧挨着的邻频干扰'],
+                  ['贝塞尔 Bessel', '通带群延迟恒定，方波过冲最小', '方波脉冲、超声与医疗波形还原'],
+                ].map(([n, char, app]) => (
+                  <tr key={n} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="py-2 font-semibold">{n}</td>
+                    <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{char}</td>
+                    <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{app}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <BookCallout source="Scherz 9.1 · 级联无源滤波的陷阱">
+          <p>
+            不要简单把两级相同的无源 RC 直接串联在一起：第二级会从第一级抽走电流导致截止点变形塌陷！如果要串联无源 RC 升级成高阶，必须让后一级电阻至少比前一级大 <strong>10 倍</strong>（同时电容缩小 10 倍），或干脆用有源运放缓冲隔离。
+          </p>
+        </BookCallout>
+      </section>
+
+      {/* 9.3 & 9.5 */}
+      <section id="sec-2" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.3 &amp; 9.5 无源低通与无源高通滤波器设计（Scherz 9.3 &amp; 9.5）
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <FormulaBox
+            title="一阶 RC / RL 与二阶无源 LC 截止频率"
+            formula="f_c(RC) = 1 / (2π · R · C)   |   f_c(RL) = R / (2π · L)   |   f_c(LC) = 1 / (2π · √(LC))"
+            vars={[
+              '低通 RC：R 串联在信号线上，C 并联对地；高通 RC：对调位置，C 串联隔直通交，R 并联对地',
+              '二阶无源 LC 在大功率音频音箱分频和电源输出滤波里常见（带感性负载须防 Q 值过高谐振尖峰）',
+            ]}
+          />
+          <WorkedExample
+            number="9.1"
+            title="无源低通 vs 无源高通 1kHz 快速设计与负载阻抗校核（9.3 &amp; 9.5）"
+            problem="用标准 C = 10nF 电容做一个 fc ≈ 1kHz 的无源滤波器：（1）求所需 R；（2）若后面直接接一颗 10kΩ 负载电阻，还能保住 1kHz 截止点吗？"
+            steps={[
+              'R = 1 / (2π × 1000 × 10×10⁻⁹) ≈ 15.9 kΩ，取 E24 标准值 R = 16 kΩ（调换 R 和 C 位置就是 1kHz 无源高通！）。',
+              '负载校核：16kΩ 源阻接上 10kΩ 负载后信号直接被分压砍掉大半！必须满足 Z_load ≥ 10 × R = 160kΩ（例如进高阻运放或 1MΩ 示波器才准确）。',
+            ]}
+            takeaway="设计无源滤波器时，不仅算 f_c，必须同步把前级输出阻抗和后级输入阻抗算进去！"
+          />
+        </div>
+      </section>
+
+      {/* 9.6 - 9.7 */}
+      <section id="sec-3" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.6–9.7 无源带通与无源带阻 / 双 T 陷波设计（Scherz 9.6–9.7）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          把低通和高通组合就诞生了带通（<code>BW = f₀ / Q</code>，品质因数 <code>Q</code> 越高通带越尖锐）与<strong>双 T（Twin-T）带阻陷波器</strong>——无需大电感，只靠 3 颗电阻和 3 颗电容就能精准抵消 50Hz 工频嗡嗡声！
+        </p>
+
+        <TwinTNotchSvg />
+
+        <WorkedExample
+          number="9.2"
+          title="动手算一组去除 50Hz 市电嗡嗡声的双 T 无源陷波器（Scherz 9.7）"
+          problem="麦克风或心电测试信号里混入了强烈的 50Hz 电网工频干扰。按照上方 Twin-T 经典 1 : 2 比例（臂电阻 R、接地电阻 R/2；臂电容 C、接地电容 2C），选用 C = 100nF，求 50Hz 陷波所需的电阻 R 及各元件标准选型！"
+          steps={[
+            '双 T 精准陷波中心频率公式依然简洁优雅：f_notch = 1 / (2π · R · C) ⇒ R = 1 / (2π · f_notch · C)。',
+            '代入 f = 50Hz，C = 100nF (10⁻⁷ F)：R = 1 / (2 × 3.1416 × 50 × 10⁻⁷) ≈ 31,831 Ω ≈ 31.8 kΩ（可选精密 31.6kΩ 1% 金属膜电阻，或 33kΩ 串联微调电位器！）。',
+            '确定全部 6 颗元件：上方两臂电阻 = 31.6kΩ，下方接地电阻 R/2 = 15.8kΩ（可用两颗 31.6kΩ 并联凑出精准 R/2！）；下方两臂电容 C = 100nF，上方接地电容 2C = 200nF（用两颗 100nF 并联凑出精准 2C！）。',
+          ]}
+          takeaway="双 T 陷波器最怕元件容差不匹配导致凹槽不够深！用同一盘 1% 电阻和同一卷 100nF C0G/薄膜电容“两颗并联做 2C 与 R/2”，天生匹配最准；加一颗运放自举还能把 Q 值调得很窄！"
+        />
+      </section>
+
+      {/* 9.8 */}
+      <section id="sec-4" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.8 有源滤波器设计：Sallen-Key 与多反馈 MFB（Scherz 9.8）
+        </h2>
+        <div className="technical-card p-4 space-y-2">
+          <h3 className="font-semibold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
+            二阶有源低通 Sallen-Key 拓扑速成法
+          </h3>
+          <svg viewBox="0 0 360 130" className="w-full max-w-[460px] mx-auto h-auto rounded border p-2" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}>
+            <text x="12" y="64" fontSize="10" className="font-mono-tech" fill="var(--accent-cobalt)">Vin</text>
+            <line x1="34" y1="60" x2="55" y2="60" stroke="var(--svg-wire)" strokeWidth="2" />
+            <rect x="55" y="52" width="34" height="16" rx="2" fill="var(--bg-surface)" stroke="var(--svg-wire)" strokeWidth="1.8" />
+            <text x="72" y="63" textAnchor="middle" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">R</text>
+            <line x1="89" y1="60" x2="122" y2="60" stroke="var(--svg-wire)" strokeWidth="2" />
+            <circle cx="105" cy="60" r="3" fill="var(--accent-copper)" />
+            <rect x="122" y="52" width="34" height="16" rx="2" fill="var(--bg-surface)" stroke="var(--svg-wire)" strokeWidth="1.8" />
+            <text x="139" y="63" textAnchor="middle" fontSize="8.5" className="font-mono-tech" fill="var(--text-primary)">R</text>
+            <line x1="156" y1="60" x2="210" y2="60" stroke="var(--svg-wire)" strokeWidth="2" />
+            <circle cx="182" cy="60" r="3" fill="var(--svg-wire)" />
+            <path d="M 105 60 L 105 24 L 160 24" fill="none" stroke="var(--accent-copper)" strokeWidth="1.8" />
+            <line x1="160" y1="15" x2="160" y2="33" stroke="var(--accent-copper)" strokeWidth="2.2" />
+            <line x1="167" y1="15" x2="167" y2="33" stroke="var(--accent-copper)" strokeWidth="2.2" />
+            <path d="M 167 24 L 290 24 L 290 74" fill="none" stroke="var(--accent-copper)" strokeWidth="1.8" />
+            <text x="163" y="12" textAnchor="middle" fontSize="8.5" className="font-mono-tech" fill="var(--accent-copper)">C1 = 2C</text>
+            <line x1="182" y1="60" x2="182" y2="86" stroke="var(--svg-wire)" strokeWidth="1.8" />
+            <line x1="172" y1="86" x2="192" y2="86" stroke="var(--svg-wire)" strokeWidth="2" />
+            <line x1="172" y1="92" x2="192" y2="92" stroke="var(--svg-wire)" strokeWidth="2" />
+            <line x1="182" y1="92" x2="182" y2="110" stroke="var(--svg-wire)" strokeWidth="1.8" />
+            <line x1="170" y1="110" x2="194" y2="110" stroke="var(--svg-wire)" strokeWidth="2" />
+            <text x="168" y="94" textAnchor="end" fontSize="8.5" className="font-mono-tech" fill="var(--text-muted)">C2 = C</text>
+            <polygon points="210,48 210,100 268,74" fill="var(--bg-surface)" stroke="var(--svg-wire)" strokeWidth="2" />
+            <text x="216" y="64" fontSize="10" fontWeight="700" fill="var(--svg-wire)">+</text>
+            <text x="217" y="89" fontSize="10" fontWeight="700" fill="var(--svg-wire)">−</text>
+            <line x1="268" y1="74" x2="325" y2="74" stroke="var(--accent-emerald)" strokeWidth="2.2" />
+            <text x="328" y="78" fontSize="10" fontWeight="700" className="font-mono-tech" fill="var(--accent-emerald)">Vout</text>
+            <path d="M 290 74 L 290 114 L 198 114 L 198 86 L 210 86" fill="none" stroke="var(--svg-wire)" strokeWidth="1.8" />
+          </svg>
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+            等电阻巴特沃斯法：<code>R1 = R2 = R</code>，<code>C1 = 2C</code>，<code>C2 = C</code>，截止频率 <span className="font-mono-tech">fc = 1 / (2π·R·C·√2)</span>；如果做超高 Q 值陡峭带通或对高频阻带衰减更严苛，可选<strong>多反馈 (MFB) 反相有源拓扑</strong>，它对运放高频穿通泄漏更不敏感。
+          </p>
+        </div>
+
+        <WorkedExample
+          number="9.3"
+          title="30 秒手算一台 1kHz 巴特沃斯二阶 Sallen-Key 低通滤波器（Scherz 9.8.1）"
+          problem="取标准薄膜/C0G 电容 C2 = C = 10nF、C1 = 2C = 20nF，设 fc = 1000Hz，求等值电阻 R。"
+          steps={[
+            'R = 1 / (2π · fc · C · √2) = 1 / (2 × 3.1416 × 1000 × 10⁻⁸ × 1.4142) ≈ 11,254 Ω。',
+            '选 E24 标准值 R = 11.0 kΩ（实测 fc ≈ 1023 Hz），对 10kHz 噪声立砍 −40dB（缩为 1/100），通带极其平坦！',
+          ]}
+          takeaway="无需手解复杂微分方程，记住两颗同电阻 + 2 倍电容就能稳稳做出二阶巴特沃斯！"
+        />
+      </section>
+
+      {/* 9.9 */}
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.9 集成滤波器电路：开关电容可编程滤波器 IC（Scherz 9.9）
+        </h2>
+        <div className="technical-card p-4 space-y-2 text-xs leading-relaxed">
+          <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>用时钟频率“遥控”截止频率：MF10 / MAX291（9.9）</div>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            如果软件想在运行中把低通滤波器的截止频率从 500Hz 实时改成 5kHz，焊死在板上的电阻电容是改不动的！<strong>开关电容滤波器 IC（如经典 <code>MF10</code>、8 阶 <code>MAX291</code>）</strong>利用内部 MOS 开关高速来回切换微电容充放电，等效成一颗电阻 <span className="font-mono-tech font-bold">R_eq = 1 / (f_clk · C)</span>。外部只需用单片机 PWM 或定时器改变输入时钟频率（例如截止频率固定等于 <code>f_clk / 100</code>），就能做出 8 阶砖墙般陡峭（−160dB/十倍频！）的可变滤波器（注意前端需加简单 RC 抗混叠，后端平滑高频时钟纹波）。
+          </p>
+        </div>
+      </section>
+
+      <FaqList
+        items={[
+          {
+            q: '怎么把 Sallen-Key 二阶低通滤波器一秒改造成二阶高通滤波器？',
+            a: '只需把图里的“两颗水平主路电阻 R”和“两颗电容 C1/C2”位置全部互换即可（电容串联隔直流、电阻接反馈与对地）。',
+          },
+          {
+            q: '做滤波器时电容该选陶瓷 X7R 还是 C0G/NP0 或薄膜电容？',
+            a: '绝对避免在信号主路径用 X7R/Y5V！它们容值误差 ±20%、随温度和电压剧烈漂移甚至有压电微音啸叫！精确滤波必须选用 C0G (NP0) 陶瓷电容或聚酯/聚丙烯薄膜电容。',
+          },
+          {
+            q: '为什么 Sallen-Key 高频滤波到几百 kHz 之后，阻带衰减反而翘起来漏信号了？',
+            a: '因为运放自身增益带宽积 GBW 有限，到了高频开环增益跌到接近 1，输出脚失去低阻控制能力让信号直接从反馈电容 2C“穿通”过去了；极高频可改用 MFB 或先加一阶无源 RC 预衰减。',
+          },
+        ]}
+      />
+
+      <DevInsightCallout>
+        <p>
+          若原理图工具在绘制典型滤波器拓扑时能弹出“截止频率 fc 与容差敏感度预览”及“X7R 电容用于模拟滤波形告警”，能大幅降低模拟硬件调参时间。
+        </p>
+      </DevInsightCallout>
+    </div>
+  );
+};

@@ -41,9 +41,9 @@ export const Module11EdaBridge: React.FC = () => {
   return (
     <div className="space-y-12">
       <SectionHeader
-        badge="CHAPTER 11 · EDA 痛点、软件架构、15 题自测与资源宝库"
+        badge="实战专题 02 · EDA 痛点架构、15 题全书自测与网站宝库"
         title="用电路物理内功看懂 EDA 软件，检验全书学习成果"
-        subtitle="打通 10 章电路与读图知识后，现在回看四大 EDA 的痛点、五层软件架构与 Mini-ERC 沙盒，并完成 15 道全书综合自测。"
+        subtitle="打通 16 章 + 附录 A–C 电路与读图知识后，现在回看四大 EDA 的痛点、五层软件架构与 Mini-ERC 沙盒，并完成 15 道全书综合自测。"
         sources={['四大 EDA 调研', 'KiCad / atopile / tscircuit', '15 题全书综合自测']}
       />
 

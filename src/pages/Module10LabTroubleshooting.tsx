@@ -1,9 +1,8 @@
 import React from 'react';
 import { ExternalLink, ShieldAlert, Wrench } from 'lucide-react';
-import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
+import { DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, WorkedExample } from '../components/TextbookWidgets';
 import { RealSchematicWalkthrough } from '../components/diagrams/RealSchematicWalkthrough';
-import { SpiceAndNetlistDemo } from '../components/diagrams/SpiceAndNetlistDemo';
 import { BreadboardAndProbeSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex102ScopeProbe10xSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
 import { SchematicConventionSvg } from '../components/diagrams/PdfSupplementDiagrams';
@@ -12,27 +11,26 @@ export const Module10LabTroubleshooting: React.FC = () => {
   return (
     <div className="space-y-10">
       <SectionHeader
-        badge="CHAPTER 10 · 实验室实测排障、完整原理图与 SPICE"
-        title="安全底线、万用表/示波器探头原理、故障排查 SOP 与 SPICE"
-        subtitle="从实验室保命规则与面包板内部铜条走向起步，用例子搞懂高压电容放电、示波器 10X 探头 9:1 分压及新板短路烧机定位，最后拆解 6 区块 MCU 原理图与 SPICE。"
-        sources={['Scherz Ch.7 实验室与排障', 'Scherz Ch.2.37 SPICE', '嘉立创开源广场']}
+        badge="CHAPTER 07 · 实用电子技术（Scherz 7.1–7.5）"
+        title="第7章 实用电子技术：安全底线、PCB 制作焊接、万用表/示波器与实验室排障"
+        subtitle="1:1 对齐第 7 章全部 5 节：掌握实验室保命规则、制图与制板焊接全流程、万用表与示波器 10X 探头原理，用上电 6 步与真实 6 区块 MCU 原理图打通实测最后一公里。"
+        sources={['Scherz Ch.7.1–7.5 实用电子技术', '嘉立创开源广场']}
       />
 
       <ChapterToc
         items={[
-          { id: 'sec-1', label: '10.1 电气安全阈、ESD 与面包板' },
-          { id: 'sec-2', label: '10.2 万用表与示波器 10X 探头' },
-          { id: 'sec-3', label: '10.3 上电 6 步与五大故障排查表' },
-          { id: 'sec-4', label: '10.4 完整 MCU 原理图交互拆解' },
-          { id: 'sec-5', label: '10.5 SPICE 矩阵与网表语句表' },
-          { id: 'sec-6', label: '10.6 从图纸到成品：PCB、焊接与装壳' },
+          { id: 'sec-1', label: '7.1 安全性（触电阈/电容放电/ESD）' },
+          { id: 'sec-2', label: '7.2 设计电路（规范/PCB/焊接/装壳）' },
+          { id: 'sec-3', label: '7.3 万用表（电压串联/在路坑）' },
+          { id: 'sec-4', label: '7.4 示波器（10X探头/AC耦合/触发）' },
+          { id: 'sec-5', label: '7.5 电子技术实验室与排障实战' },
         ]}
       />
 
-      {/* 10.1 */}
+      {/* 7.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          10.1 安全阈值、高压电容放电与面包板限制（Scherz 7.1 &amp; 7.2.3）
+          7.1 安全阈值、高压电容放电与 ESD 静电防护（Scherz 7.1）
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
@@ -56,10 +54,8 @@ export const Module10LabTroubleshooting: React.FC = () => {
           </div>
         </div>
 
-        <BreadboardAndProbeSvg />
-
         <WorkedExample
-          number="10.1"
+          number="7.1"
           title="拔掉 220V 插头就安全了吗？算清 400V 大电容安全放电需要几秒！"
           problem="你拆开一台刚拔掉 220V 插头的开关电源维修，里面的 400V / 470µF 大电解电容可能仍带着 310V 高压电！拿一颗 R = 10kΩ / 10W 水泥电阻搭在电容两脚放电（绝不能拿螺丝刀直接短接打火花！），需要等几秒才能确认放干净？"
           steps={[
@@ -71,34 +67,101 @@ export const Module10LabTroubleshooting: React.FC = () => {
         />
       </section>
 
-      {/* 10.2 */}
+      {/* 7.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          10.2 万用表铁律与示波器 AC/DC 耦合及 10X 探头校准（Scherz 7.3–7.5.6）
+          7.2 设计电路：制图规范、面包板/洞洞板/PCB 制作、焊接拆焊与装壳（Scherz 7.2）
         </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          按 <code>原理图 → 仿真 → 面包板/原型 → PCB 制作 → 焊接检验 → 装壳散热</code> 完整流程做硬件。下方依次是原理图制图规范图与面包板/探头结构图：
+        </p>
+
+        <SchematicConventionSvg />
+        <BreadboardAndProbeSvg />
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">原型到成品 5 种电路板载体系阶梯对比（Scherz 7.2.3–7.2.6）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">制作方式</th>
+                <th className="py-1.5 pr-3">关键尺寸与用线规格</th>
+                <th className="py-1.5">优点、缺点与最适用阶段</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['免焊面包板', '0.1" (2.54mm) 孔距 · 推荐 22AWG 单芯线', '随插随拔极快；DIP 芯片两排脚隔 0.3" 刚好跨过中间凹槽。寄生电容大，不适合 10MHz 以上高频或大电流'],
+                ['洞洞板 (Perfboard)', '孤立焊盘，手工弯曲元件脚或飞细线互联', '材料成本最低；体积偏大、长时间易震断飞线（长飞线就像天线拾取噪声），仅适合低频小验证'],
+                ['绕线工艺 (Wire-Wrap)', '专用绕线枪把 26–30AWG 单芯线在方柱脚绕 ~7 圈', '免焊接可靠且方便拆改，早期多芯片纯数字逻辑板常用，但不适合模拟/射频与分立小元件'],
+                ['条形板 (Stripboard)', '整排连成条的预制铜箔（如 Veroboard）', '适合规则排列的直插电路；跨芯片槽或断开连接处时，需用小钻头手动刮断中间铜皮'],
+                ['定制蚀刻 PCB', '板边留空 ~2mm、大面积地平面敷铜、过孔连通正反面', '引线最短最抗干扰、外观专业可批量复制；画图必须把每个符号绑定准确尺寸与脚序的封装（Footprint）！'],
+              ].map(([m, s, p]) => (
+                <tr key={m} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{m}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{s}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{p}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-          <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>万用表三大铁律 (7.3)</div>
-            <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>电压并联、电流串联：</strong>千万别把插在 <code>mA / 10A</code> 孔的表笔直接戳到电源正负极——电流档内部是 <code>0.01Ω</code> 分流器，当场爆保险丝甚至炸表！</li>
-              <li><strong>测电阻/蜂鸣通断务必先断电：</strong>带电测欧姆档不仅数字乱跳，还会灌坏表头。</li>
-              <li><strong>串联二极管档测极性：</strong>正向显示 <code>0.5~0.7V</code>（肖特基 <code>0.2~0.3V</code>），反接显示 <code>OL</code>（超量程）。</li>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>PCB 制板工艺与 Gerber 文件（7.2.6）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>DIY 制板：</strong>抗蚀笔手绘（三氯化铁腐蚀）、UV 感光菲林、激光热转印（打印底层必须<strong>镜像翻转</strong>后熨烫）、CNC 物理铣削无化学品。</li>
+              <li><strong>专业打样 Gerber 压缩包：</strong>包含顶/底层铜皮走线、<strong>阻焊层（Solder Mask）</strong>、<strong>丝印层（Silkscreen）</strong>、钻孔 Drill 文件及板框层——<strong>切记板厂只按图加工，不会替你检查电路对错！</strong></li>
             </ul>
           </div>
 
-          <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>示波器必杀技：10X 探头与 AC 耦合测纹波 (7.4–7.5)</div>
-            <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>为什么常驻 10X 挡？</strong>1X 探头线有 ~100pF 大电容与 1MΩ 阻抗，搭上 22pF 晶振直接熄火；10X 靠内部 9MΩ 电阻与补偿电容把阻抗拉高到 <strong>10MΩ</strong>、电容压到 ~12pF！</li>
-              <li><strong>探头校准方波：</strong>把探头勾到示波器自带 1kHz 校准方波端子，用塑料起子拧探头小孔里的微调电容：<strong>过补偿会出现尖刺、欠补偿变圆角</strong>，调到方方正正平顶为止！</li>
-              <li><strong>AC 耦合绝招：</strong>想看 5V 电源上叠加的 30mV 高频纹波？DC 耦合下放大倍数一拉高波形就飞出屏幕了——切到 <strong>AC 耦合</strong>瞬间滤掉 5V 直流偏置，直接把毫伏级纹波放大到屏幕正中央！</li>
-              <li><strong>接地鳄鱼夹大忌：</strong>台式示波器接地夹直接连通电源插头大地！绝不能随便夹在非隔离 220V 市电热地端！</li>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>焊接、拆焊与“虚焊”避坑（7.2.7–7.2.8）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>装备：</strong>PCB 选 <strong>25–40W 恒温烙铁</strong>；无铅 RoHS 熔点更高偏哑光，配松香助焊剂芯锡丝。</li>
+              <li><strong>黄金手势：</strong>先同时贴住焊盘和引脚预热 1–2 秒 → 把锡丝送进热金属交界处（不要把锡先糊在烙铁头上再往冷焊盘抹！） → 撤锡撤烙铁冷却前别抖动（否则成灰暗脆裂的<strong>虚焊</strong>）。</li>
+              <li><strong>拆焊工具：</strong>机械吸锡器（清直插孔） + 涂助焊剂的铜编织<strong>吸锡带</strong>（吸净贴片连锡）。</li>
             </ul>
           </div>
         </div>
 
+        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
+          <strong style={{ color: 'var(--accent-red)' }}>装壳、防拉扯与散热三准则（Scherz 7.2.9–7.2.10）：</strong>
+          ① 220V 强电金属铝壳务必可靠接大地（PE），低压便携可用塑料壳；② 电源线进壳加橡胶护线圈与<strong>应力消除夹（Strain Relief）</strong>；③ 功率管涂导热硅脂与绝缘垫，<strong>散热鳍片竖直摆放</strong>利于自然对流，密闭盒内总功耗超约 <strong>10W</strong> 应加装散热风扇。
+        </div>
+      </section>
+
+      {/* 7.3 */}
+      <section id="sec-3" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          7.3 万用表三大铁律与在路测量陷阱（Scherz 7.3）
+        </h2>
+        <div className="technical-card p-4 space-y-2 text-xs leading-relaxed">
+          <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+            <li><strong>电压并联、电流串联：</strong>千万别把插在 <code>mA / 10A</code> 孔的表笔直接戳到电源正负极——电流档内部是 <code>0.01Ω</code> 分流器，当场爆保险丝甚至炸表！</li>
+            <li><strong>测电阻/蜂鸣通断务必先断电：</strong>带电测欧姆档不仅数字乱跳，还会灌坏表头。</li>
+            <li><strong>二极管档测极性：</strong>正向显示 <code>0.5~0.7V</code>（肖特基 <code>0.2~0.3V</code>），反接显示 <code>OL</code>（超量程）。</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* 7.4 */}
+      <section id="sec-4" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          7.4 示波器必杀技：AC/DC 耦合、触发与 10X 探头校准（Scherz 7.4）
+        </h2>
+        <div className="technical-card p-4 space-y-2 text-xs leading-relaxed">
+          <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+            <li><strong>为什么常驻 10X 挡？</strong>1X 探头有 ~100pF 大电容，搭上 22pF 晶振直接停振；10X 靠内部 9MΩ 电阻把阻抗拉高到 <strong>10MΩ</strong>、电容压到 ~12pF！</li>
+            <li><strong>探头校准方波：</strong>拧探头微调电容：<strong>过补偿出尖刺、欠补偿变圆角</strong>，调成平顶方波！</li>
+            <li><strong>AC 耦合测纹波：</strong>切到 <strong>AC 耦合</strong>滤掉 5V 直流偏置，直接把毫伏级纹波放大到屏幕正中央！</li>
+            <li><strong>接地鳄鱼夹大忌：</strong>台式示波器接地夹直接连通墙插大地 PE！绝不能夹在非隔离 220V 市电热地端！</li>
+          </ul>
+        </div>
+
         <WorkedExample
-          number="10.2"
+          number="7.2"
           title="揭秘示波器 10X 探头：一根细细的探头为什么刚好衰减 10 倍？"
           problem="任何一台普通台式示波器的 BNC 接口内部对地输入阻抗几乎都是固定的 R_scope = 1.0 MΩ。当探头开关拨到“10X”档时，探头手柄里悄悄串联进了一颗多大的电阻？这本质上是什么电路？"
           diagram={<Ex102ScopeProbe10xSvg />}
@@ -111,12 +174,40 @@ export const Module10LabTroubleshooting: React.FC = () => {
         />
       </section>
 
-      {/* 10.3 */}
-      <section id="sec-3" className="space-y-4 scroll-mt-20">
+      {/* 7.5 */}
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold flex items-center gap-2">
           <Wrench className="w-5 h-5" style={{ color: 'var(--accent-cobalt)' }} />
-          <span>10.3 新板子上电排障 6 步法 &amp; 五大故障症状排查树（Scherz 7.2.11）</span>
+          <span>7.5 电子技术实验室装备、上电排障 6 步与完整拆图（Scherz 7.5）</span>
         </h2>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">硬件实验室五大核心仪器装备图谱（Scherz 7.5）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">台式仪器</th>
+                <th className="py-1.5 pr-3">核心能力</th>
+                <th className="py-1.5">小白最值回票价的实用技巧</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['CC/CV 可调直流电源', '独立调节电压上限 (CV) 与限流保护 (CC)', '新板首次上电保命神器！先设 3.3V / 150mA 限流，短路红灯一亮立刻保住芯片'],
+                ['函数/任意波信号发生器', '输出精确频率幅度的正弦波/方波/三角波', '用来测试滤波器幅频曲线、模拟传感器输入信号或检查功放是否削波'],
+                ['逻辑分析仪 (如 Saleae 协议仪)', '以几十 MHz 同步抓取 8–16 路 0/1 电平', '直接把 UART/SPI/I²C 波形解码成人类可读的十六进制报文，调总线效率翻十倍！'],
+                ['LCR 电容电感测试仪 / 频率计', '准确测出无标号电容 pF/ESR 与微亨级电感', '贴片 MLCC 身上根本没印丝印，撒在桌上一把全靠 LCR 夹表认出来'],
+                ['高压差分探头（强电安全）', '两端输入均悬空电气隔离（典型仅 ±40V 示波器可升级）', '维修 220V 开关电源初级时测高压波形绝不炸台式示波器接地夹'],
+              ].map(([tool, cap, tip]) => (
+                <tr key={tool} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{tool}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{cap}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{tip}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           {[
@@ -135,7 +226,7 @@ export const Module10LabTroubleshooting: React.FC = () => {
         </div>
 
         <WorkedExample
-          number="10.3"
+          number="7.3"
           title="实操案例：板子刚焊好，万用表测 3.3V 与 GND 对地完全短路 (0.2Ω)，怎么 3 分钟揪出元凶？"
           problem="板子上 3.3V 网络挂了 1 颗单片机、20 颗 100nF 滤波电容、3 颗钽电容，万用表蜂鸣器一碰 3.3V 和 GND 就长鸣（仅 0.2Ω），肉眼检查又没看见连锡。如果不想把 24 个零件全拆光，用什么方法快速定位？"
           steps={[
@@ -171,13 +262,9 @@ export const Module10LabTroubleshooting: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </section>
-
-      {/* 10.4 */}
-      <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          10.4 综合实战拆图：一张麻雀虽小、五脏俱全的 MCU 控制板原理图
-        </h2>
+        <h3 className="font-serif-display text-lg sm:text-xl font-bold pt-2">
+          综合实战拆图：一张麻雀虽小、五脏俱全的 MCU 控制板原理图
+        </h3>
         <RealSchematicWalkthrough />
 
         <div className="technical-card p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -194,113 +281,6 @@ export const Module10LabTroubleshooting: React.FC = () => {
             <span>前往嘉立创开源广场拆图</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
-        </div>
-      </section>
-
-      {/* 10.5 */}
-      <section id="sec-5" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          10.5 电路仿真引擎原理：SPICE 节点矩阵与常用网表语句（Scherz 2.37）
-        </h2>
-        <SpiceAndNetlistDemo />
-
-        <div className="technical-card p-4 overflow-x-auto">
-          <h3 className="font-semibold text-sm mb-2">看懂后台生成的 SPICE 网表常用指令速查</h3>
-          <table className="w-full text-xs text-left">
-            <thead>
-              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
-                <th className="py-1.5 pr-3">首字母 / 命令</th>
-                <th className="py-1.5 pr-3">含义与写法示例</th>
-                <th className="py-1.5">说明</th>
-              </tr>
-            </thead>
-            <tbody className="font-mono-tech">
-              {[
-                ['R / C / L', 'R1 N1 N2 4.7k  |  C1 N2 0 100n', '首字母定器件类型，中间两列是连接的节点号（0 恒为 GND）。'],
-                ['V / I', 'V1 VCC 0 DC 5V  |  I1 0 N1 10mA', '独立电压源与独立电流源（支持 AC 正弦与 PULSE 方波）。'],
-                ['D / Q / M', 'D1 N1 0 1N4148', '有源半导体器件需在后方引用对应的 .MODEL 物理方程参数。'],
-                ['.OP / .DC', '.OP  |  .DC V1 0 5 0.1', '计算静态直流工作点，或把 V1 从 0V 扫到 5V 看传输曲线。'],
-                ['.AC / .TRAN', '.AC DEC 10 10 1MEG  |  .TRAN 1u 10m', '频率扫描画波特图，或时域瞬态仿真画示波器波形（注意 1兆写 MEG!）。'],
-              ].map(([cmd, ex, desc]) => (
-                <tr key={cmd} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-                  <td className="py-2 pr-3 font-bold" style={{ color: 'var(--accent-cobalt)' }}>{cmd}</td>
-                  <td className="py-2 pr-3">{ex}</td>
-                  <td className="py-2 font-sans" style={{ color: 'var(--text-secondary)' }}>{desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <BookCallout source="Scherz 2.37.2 · Limitations of SPICE" title="原著警钟：仿真全绿，实物仍可能冒烟">
-          <p>
-            Scherz 郑重提醒：<strong>“SPICE is not a prototype substitute（仿真不能替代实物原型测试）。”</strong>
-            仿真默认没有空间 EMI、没有地环路串扰，也不会预测电阻因功率过载而冒烟——永远要靠真机与示波器拍板！
-          </p>
-        </BookCallout>
-      </section>
-
-      {/* 10.6 */}
-      <section id="sec-6" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          10.6 从图纸到成品：原理图画法规范、PCB 制作、焊接拆焊与装壳（Scherz 7.2）
-        </h2>
-        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          一张好原理图不仅自己看得懂，更要让别人只看它就能买料、布板和维修。按照 <code>原理图 → 仿真 → 原型搭测 → PCB 制作 → 焊接检验 → 装壳散热</code> 这条完整链路打磨每一步，做出来的成品才稳定耐用。
-        </p>
-
-        <SchematicConventionSvg />
-
-        <div className="technical-card p-4 overflow-x-auto">
-          <h3 className="font-semibold text-sm mb-2">原型到成品 5 种电路板载体系阶梯对比（Scherz 7.2.3–7.2.6）</h3>
-          <table className="w-full text-xs text-left">
-            <thead>
-              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
-                <th className="py-1.5 pr-3">制作方式</th>
-                <th className="py-1.5 pr-3">关键尺寸与用线规格</th>
-                <th className="py-1.5">优点、缺点与最适用阶段</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ['免焊面包板', '0.1" (2.54mm) 孔距 · 推荐 22AWG 单芯线', '随插随拔极快；DIP 芯片两排脚隔 0.3" 刚好跨过中间凹槽。寄生电容大，不适合 10MHz 以上高频或大电流'],
-                ['洞洞板 (Perfboard)', '孤立焊盘，手工弯曲元件脚或飞细线互联', '材料成本最低；体积偏大、长时间易震断飞线（长飞线就像天线拾取噪声），仅适合低频小验证'],
-                ['绕线工艺 (Wire-Wrap)', '专用绕线枪把 26–30AWG 单芯线在方柱脚绕 ~7 圈', '免焊接可靠且方便拆改，早期多芯片纯数字逻辑板常用，但不适合模拟/射频与分立小元件'],
-                ['条形板 (Stripboard)', '整排连成条的预制铜箔（如 Veroboard）', '适合规则排列的直插电路；跨芯片槽或断开连接处时，需用小钻头手动刮断中间铜皮'],
-                ['定制蚀刻 PCB', '板边留空 ~2mm、大面积地平面敷铜、过孔连通正反面', '引线最短最抗干扰、外观专业可批量复制；画图必须把每个符号绑定准确尺寸与脚序的封装（Footprint）！'],
-              ].map(([m, s, p]) => (
-                <tr key={m} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-                  <td className="py-2 pr-3 font-semibold">{m}</td>
-                  <td className="py-2 pr-3 font-mono-tech">{s}</td>
-                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{p}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-          <div className="technical-card p-4 space-y-1.5">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>PCB 制板工艺与 Gerber 文件（7.2.6）</div>
-            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>DIY 制板：</strong>抗蚀笔手绘（三氯化铁腐蚀）、UV 感光菲林（墨黑色区域保护铜箔不被蚀掉）、激光热转印（打印底层必须<strong>镜像翻转</strong>后熨烫）、CNC 物理铣削无化学品。</li>
-              <li><strong>专业打样 Gerber 压缩包：</strong>包含顶/底层铜皮走线、<strong>阻焊层（Solder Mask 绿油防连锡）</strong>、<strong>丝印层（Silkscreen 位号极性文字）</strong>、钻孔 Drill 文件及板框层——<strong>切记板厂只按图加工，绝不会替你检查电路原理对错！</strong></li>
-            </ul>
-          </div>
-
-          <div className="technical-card p-4 space-y-1.5">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>焊接、拆焊与“虚焊”避坑（7.2.7–7.2.8）</div>
-            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>装备：</strong>PCB 选 <strong>25–40W 恒温烙铁</strong>；消费品因 RoHS 多用无铅焊锡（熔点高、焊点偏哑光），爱好者常用带<strong>松香助焊剂芯</strong>的锡丝清除表面氧化膜。</li>
-              <li><strong>黄金手势：</strong>先清洁上锡保持烙铁头光亮 → 同时贴住焊盘和引脚预热 1–2 秒 → <strong>把锡丝送进热金属交界处（不要把锡先糊在烙铁头上再往冷焊盘抹！）</strong> → 锡满形成光滑小火山堆后撤锡撤烙铁，冷却前千万别抖动（否则变灰暗脆裂的<strong>虚焊</strong>）。</li>
-              <li><strong>拆焊两件套：</strong>机械吸锡器（清大焊盘直插孔） + 涂助焊剂的铜编织<strong>吸锡带（Solder Wick）</strong>（靠毛细虹吸吸干净芯片引脚连锡）。</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
-          <strong style={{ color: 'var(--accent-red)' }}>装壳、防拉扯与散热三准则（Scherz 7.2.9–7.2.10）：</strong>
-          ① 凡涉及 220V 高压或强电的设备若采用<strong>金属铝壳，外壳必须可靠接地（PE）</strong>防漏电触电，便携低压设备多用塑料壳；② 电源线进出机壳处务必加橡胶护线圈与<strong>应力消除夹（Strain Relief）</strong>，防止拽断板子焊盘；③ 电源管装散热片涂薄硅脂（背板带电位时加导热绝缘云母/硅胶垫！），<strong>散热鳍片竖直方向安装</strong>形成自然烟囱对流，密闭机箱内总功耗超过约 <strong>10W</strong> 时应加装散热风扇。
         </div>
       </section>
 

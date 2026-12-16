@@ -11,71 +11,62 @@ export const Module3Semiconductors: React.FC = () => {
   return (
     <div className="space-y-10">
       <SectionHeader
-        badge="CHAPTER 03 · 半导体物理、BJT 放大与 MOSFET 开关"
-        title="PN 结与浪涌保护、二极管稳压、BJT 组态及 MOSFET 高低边开关"
-        subtitle="从小白“电控水龙头”开始彻底打通有源器件：分清五大二极管家族、设计齐纳稳压和三极管饱和开关，解决 3.3V 控制 12V 高边 P-MOS 陷阱，认识可控硅。"
-        sources={['Scherz Ch.4.1–4.5', 'Electronics-Tutorials']}
+        badge="CHAPTER 04 · 半导体（Scherz 4.1–4.6）"
+        title="第4章 半导体：二极管、三极管/MOS/JFET/IGBT、可控硅、TVS 与集成电路"
+        subtitle="1:1 对齐第 4 章全部 6 节：从 PN 结、五大二极管家族、三极管饱和与高边 P-MOS、JFET/UJT/IGBT、可控硅调光，到 TVS 瞬态抑制与 IC 封装引脚辨认。"
+        sources={['Scherz Ch.4.1–4.6 半导体', 'Electronics-Tutorials']}
       />
 
       <ChapterToc
         items={[
-          { id: 'sec-1', label: '3.1 PN 结与 TVS 浪涌保护' },
-          { id: 'sec-2', label: '3.2 二极管四大电路与齐纳例题' },
-          { id: 'sec-3', label: '3.3 BJT 三区组态与饱和计算' },
-          { id: 'sec-4', label: '3.4 MOSFET 陷阱、高低边与实验室' },
-          { id: 'sec-5', label: '3.5 晶闸管 SCR / TRIAC 调光' },
-          { id: 'sec-6', label: '3.6 JFET 与 UJT 单结晶体管' },
+          { id: 'sec-1', label: '4.1 半导体技术（PN结与掺杂）' },
+          { id: 'sec-2', label: '4.2 二极管（整流/齐纳/续流/特种）' },
+          { id: 'sec-3', label: '4.3 晶体管（BJT/MOS/JFET/UJT/IGBT）' },
+          { id: 'sec-4', label: '4.4 半导体晶闸管（SCR / TRIAC）' },
+          { id: 'sec-5', label: '4.5 瞬态干扰抑制（TVS / MOV）' },
+          { id: 'sec-6', label: '4.6 集成电路与封装（DIP/QFN/BGA）' },
         ]}
       />
 
-      {/* 3.1 */}
+      {/* 4.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          3.1 硅掺杂、PN 结伏安曲线与二极管家族速选（Scherz 4.1 &amp; 4.5）
+          4.1 半导体技术：P/N 掺杂与 0.7V 开启门槛（Scherz 4.1）
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-          <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
-              PN 结为什么有 0.7V 开启门槛？(4.2.1)
-            </div>
-            <p style={{ color: 'var(--text-secondary)' }}>
-              纯硅晶格几乎不导电。掺入微量磷原子提供多余自由电子（<strong>N 型</strong>），掺入硼原子留下带正电空穴（<strong>P 型</strong>）。两者贴合交界处扩散中和出一层无载流子的绝缘“耗尽层”。
-              正向加压约 <code>0.7V</code>（肖特基金属-半导体结仅 <code>0.2~0.35V</code>）就能推平耗尽层导通（单向阀门打开）；反向加压只把耗尽层越拉越宽，唯有电压高到雪崩击穿点才会被打穿。
-            </p>
+        <div className="technical-card p-4 space-y-2 text-xs leading-relaxed">
+          <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
+            PN 结为什么有 0.7V 开启门槛？
           </div>
-          <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>
-              ESD 静电与雷击保护：TVS 管 vs 压敏电阻 (4.5.2)
-            </div>
-            <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li>
-                <strong>TVS（瞬态抑制二极管）：</strong>响应速度达 <code>皮秒级 (10⁻¹²s)</code>！接在 USB/RS485 口，选型看三大电压：反向关断电压 <code>VRWM</code> ≥ 正常工作电压（如 5V 线选 5.5V），钳位电压 <code>VC</code> 必须低于后级芯片耐压极限。
-              </li>
-              <li>
-                <strong>压敏电阻 MOV：</strong>接在 220V 市电入口吸收千安级大能量雷击浪涌，必须串联保险丝，因为老化短路后会跳闸保命。
-              </li>
-            </ul>
-          </div>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            纯硅晶格几乎不导电。掺入微量磷原子提供多余自由电子（<strong>N 型</strong>），掺入硼原子留下带正电空穴（<strong>P 型</strong>）。两者贴合交界处扩散中和出一层无载流子的绝缘“耗尽层”。
+            正向加压约 <code>0.7V</code>（肖特基金属-半导体结仅 <code>0.2~0.35V</code>）就能推平耗尽层导通（单向阀门打开）；反向加压只把耗尽层越拉越宽，唯有电压高到雪崩击穿点才会被打穿。
+          </p>
         </div>
+      </section>
 
+      {/* 4.2 */}
+      <section id="sec-2" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          4.2 二极管四大原理图套路、齐纳稳压与特种二极管（Scherz 4.2）
+        </h2>
         <div className="technical-card p-4 overflow-x-auto">
-          <h3 className="font-semibold text-sm mb-2">五大常用二极管家族一键对照表（新手照着抄型号！）</h3>
+          <h3 className="font-semibold text-sm mb-2">常用与特种二极管速选对照表（4.2）</h3>
           <table className="w-full text-xs text-left">
             <thead>
               <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
                 <th className="py-1.5 pr-3">二极管类型</th>
                 <th className="py-1.5 pr-3">代表型号</th>
-                <th className="py-1.5 pr-3">导通压降 / 速度</th>
+                <th className="py-1.5 pr-3">特性</th>
                 <th className="py-1.5">最经典应用场景</th>
               </tr>
             </thead>
             <tbody>
               {[
-                ['普通整流二极管', '1N4007 (1A/1000V)', '~0.7–1.0V · 极慢(ms)', '50Hz 工频整流桥、低频防反接（绝不能用在几百 kHz 开关电源里！）'],
-                ['小信号快开关管', '1N4148 (200mA/100V)', '~0.7V · 极快(4ns)', '矩阵键盘防鬼键、数字逻辑或门、小继电器续流保护'],
-                ['肖特基二极管', '1N5819 / SS34 (3A)', '0.25–0.45V · 无反向恢复', '电源防反接低发热、Buck/Boost 开关电源续流二极管'],
-                ['齐纳稳压管', 'BZT52C3V3 / 5V1', '反向精密击穿稳压', '低功耗参考电压、信号线过压钳位'],
-                ['TVS 瞬态抑制管', 'SMBJ5.0A / USBLC6', '皮秒级泄放千瓦静电', 'USB 口、CAN/485 通信口、外部按键接口抗 ESD 静电打死'],
+                ['普通整流二极管', '1N4007 (1A/1000V)', '~0.7–1.0V · 极慢', '50Hz 工频整流桥（绝不能用在几百 kHz 开关电源！）'],
+                ['小信号快开关管', '1N4148 (200mA)', '~0.7V · 极快(4ns)', '矩阵键盘防鬼键、小继电器续流保护'],
+                ['肖特基二极管', '1N5819 / SS34', '0.25–0.45V · 零反向恢复', '电源防反接低发热、Buck/Boost 开关续流'],
+                ['齐纳稳压管', 'BZT52C3V3 / 5V1', '反向精密雪崩稳压', '低功耗参考电压、信号线过压钳位'],
+                ['变容 / PIN / 隧道', 'BBY52 / BA479', '压控电容 / 射频衰减', 'FM 无线电电调谐电容 (变容)、射频微波高频开关 (PIN)'],
               ].map(([t, mod, spec, use]) => (
                 <tr key={t} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
                   <td className="py-2 pr-3 font-semibold">{t}</td>
@@ -87,13 +78,6 @@ export const Module3Semiconductors: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </section>
-
-      {/* 3.2 */}
-      <section id="sec-2" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          3.2 二极管四大经典原理图套路与齐纳稳压计算（Scherz 4.2）
-        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             {
@@ -184,7 +168,7 @@ export const Module3Semiconductors: React.FC = () => {
         </div>
 
         <WorkedExample
-          number="3.1"
+          number="4.1"
           title="完整设计一个 12V → 5.1V 齐纳稳压参考源（Scherz 4.2.7）"
           problem="输入电压 Vin 在 11V~14V 之间波动，需要利用一颗 5.1V / 0.5W 齐纳稳压管（要求维持稳定工作的最小齐纳电流 Iz_min = 5mA）向后级负载提供 I_load = 15mA 电流。串联限流电阻 R 该选多大？"
           diagram={<Ex31ZenerRegulatorSvg />}
@@ -198,10 +182,10 @@ export const Module3Semiconductors: React.FC = () => {
         />
       </section>
 
-      {/* 3.3 */}
+      {/* 4.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          3.3 三极管 BJT 三大工作区、放大组态与饱和开关计算（Scherz 4.3.2）
+          4.3 晶体管全家族：BJT、MOSFET、JFET、UJT 与 IGBT（Scherz 4.3）
         </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           <strong>零基础“电控水龙头”类比：</strong>普通开关需要人手去掰，而<strong>三极管（BJT）</strong>和 <strong>MOSFET</strong> 就是“用单片机微弱电信号去拧开大电流阀门的电子水龙头”！
@@ -259,7 +243,7 @@ export const Module3Semiconductors: React.FC = () => {
         />
 
         <WorkedExample
-          number="3.2"
+          number="4.2"
           title="计算 MCU 3.3V 引脚驱动 NPN 三极管彻底饱和导通的基极电阻 Rb"
           problem="要用 3.3V 单片机 IO 口驱动一颗 NPN 三极管（如 2N2222 / S8050，手册查得最小直流放大倍数 β_min = 100）去点亮需要 I_C = 100mA 的大功率红外灯板。求基极电阻 Rb 应该取多大？"
           diagram={<Ex32NpnSwitchSvg />}
@@ -271,13 +255,9 @@ export const Module3Semiconductors: React.FC = () => {
           ]}
           takeaway="千万不要直接用 β=200 去算 Rb！做数字开关时多给 2–5 倍基极电流让三极管“顶死在饱和区”，能大幅降低管子自身发热。"
         />
-      </section>
-
-      {/* 3.4 */}
-      <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          3.4 MOSFET 深入避坑、高低边驱动与无损防反接（Scherz 4.3.4）
-        </h2>
+        <h3 className="font-serif-display text-lg sm:text-xl font-bold pt-2">
+          MOSFET 深入避坑、高低边驱动与无损防反接（Scherz 4.3.4）
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
             <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>
@@ -299,7 +279,7 @@ export const Module3Semiconductors: React.FC = () => {
         </div>
 
         <WorkedExample
-          number="3.3"
+          number="4.3"
           title="高边开关陷阱：为什么 3.3V 单片机绝对不能直接控制 12V P-MOSFET？"
           problem="你用一颗 P-MOSFET 在正极（高边）控制 12V LED 灯带的通断，源极 S 接 +12V。如果直接把单片机 3.3V GPIO 连到 P-MOS 的栅极 G，会发生什么？怎么改才正确？"
           diagram={<Ex33HighSidePmosSvg />}
@@ -313,7 +293,7 @@ export const Module3Semiconductors: React.FC = () => {
         />
 
         <WorkedExample
-          number="3.4"
+          number="4.4"
           title="选错 MOSFET 内阻的代价：4A 电机驱动发热差了 25 倍！"
           problem="需要控制一台工作电流 I_D = 4A 的 12V 直流水泵。对比两颗管子：方案 A 是老古董 IRF540（在 3.3V 驱动下未充分导通，实测内阻 RDS(on) ≈ 0.5Ω）；方案 B 是逻辑电平 MOSFET（在 3.3V 下 RDS(on) = 0.02Ω / 20mΩ）。分别算它们的发热量！"
           steps={[
@@ -326,26 +306,16 @@ export const Module3Semiconductors: React.FC = () => {
         <PmosReverseProtectSvg />
 
         <TransistorSwitchLab />
-      </section>
 
-      {/* 3.5 */}
-      <section id="sec-5" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          3.5 晶闸管（SCR 与 TRIAC）控制 220V 交流电（Scherz 4.4）
-        </h2>
-        <BookCallout source="Scherz 4.4 · Silicon-Controlled Rectifiers & Triacs">
-          <p>
-            面对 220V 家用白炽灯调光、风扇调速或加热棒温控时，常规三极管/MOSFET 只能走单向直流，原理图常采用 <strong>双向可控硅（TRIAC）</strong>：它像一个“带棘轮锁扣的双向闸门”，只要门极（Gate）收到一个几毫秒的微弱触发脉冲就会立即锁死导通，一直保持到交流正弦波经过 0V 时自动关闭。
-            通过过零光耦（如 <code>MOC3063</code>）或随机相移光耦（<code>MOC3021</code>）控制延迟触发角（相位斩波：每个半波里前半段关、后半段开），就能安全隔离强弱电并无极调节交流功率！
+        <h3 className="font-serif-display text-lg sm:text-xl font-bold pt-2">
+          JFET、UJT 与 IGBT 强强联合晶体管（Scherz 4.3.3, 4.3.5, 4.3.6）
+        </h3>
+        <div className="technical-card p-4 space-y-1.5 text-xs leading-relaxed" style={{ borderLeft: '4px solid var(--accent-copper)' }}>
+          <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>什么是 IGBT 绝缘栅双极晶体管？（4.3.6）</div>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            当遇到 600V–1200V 上百安培高压大电流（如电磁炉、变频空调、新能源汽车逆变器）时，MOSFET 高压下导通电阻急剧变大太烫，BJT 又太耗驱动电流。<strong>IGBT</strong> 把 MOSFET 的高阻电压驱动“栅极”与 BJT 的低压降大电流“集射极”合二为一：控制省电且高压大电流损耗极低（缺点是关断存在拖尾电流，开关频率通常不超过 20–50kHz）。
           </p>
-        </BookCallout>
-      </section>
-
-      {/* 3.6 */}
-      <section id="sec-6" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
-          3.6 另外两种晶体管：JFET 结型场效应管与 UJT 单结晶体管（Scherz 4.3.3 &amp; 4.3.5）
-        </h2>
+        </div>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           除了 BJT 和 MOSFET，老原理图和音频设备里还常见两位“前辈”：<strong>JFET</strong> 是“天生导通、加反压才关小”的压控水龙头，输入阻抗高达 10¹⁰Ω；<strong>UJT</strong> 只用来做开关和弛张振荡器，是 555 出现前做定时脉冲的主力。
         </p>
@@ -408,7 +378,7 @@ export const Module3Semiconductors: React.FC = () => {
         />
 
         <WorkedExample
-          number="3.5"
+          number="4.5"
           title="求 JFET 源极电阻自偏置的工作点（Scherz 4.3.3 书中例）"
           problem="n 沟道 JFET，栅极经 R_G 接地，源极经 R_S = 1kΩ 接地，V_DD = 18V。手册给出 I_DSS = 8mA、V_GS(off) = −4V。求静态漏极电流 I_D。"
           diagram={<JfetSelfBiasSvg />}
@@ -437,7 +407,7 @@ export const Module3Semiconductors: React.FC = () => {
         </div>
 
         <WorkedExample
-          number="3.6"
+          number="4.6"
           title="计算 UJT 弛张振荡器的频率与触发电压（Scherz 4.3.5 书中例）"
           problem="UJT 弛张振荡器中 R_E = 100kΩ、C_E = 0.1µF，UJT 的 η = 0.61。求振荡频率；若 V_BB = 12V，电容充到多少伏时 UJT 触发？"
           steps={[
@@ -446,8 +416,74 @@ export const Module3Semiconductors: React.FC = () => {
             'f = 1 / (0.01 × 0.942) ≈ 106 Hz。',
             '触发电压 V_T = η·V_BB + 0.7V = 0.61 × 12 + 0.7 ≈ 8.0 V。',
           ]}
-          takeaway="跟第 6 章的 555 一样，振荡频率只由 R 和 C 决定；把 R_E 换成电位器就能连续调频。"
+          takeaway="跟第 10 章的 555 一样，振荡频率只由 R 和 C 决定；把 R_E 换成电位器就能连续调频。"
         />
+      </section>
+
+      {/* 4.4 */}
+      <section id="sec-4" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          4.4 半导体晶闸管（SCR 单向与 TRIAC 双向可控硅）（Scherz 4.4）
+        </h2>
+        <BookCallout source="Scherz 4.4 · Silicon-Controlled Rectifiers & Triacs">
+          <p>
+            面对 220V 家用白炽灯调光、风扇调速或加热棒温控时，常规三极管/MOSFET 只能走单向直流，原理图常采用 <strong>双向可控硅（TRIAC）</strong>：它像一个“带棘轮锁扣的双向闸门”，只要门极（Gate）收到一个几毫秒的微弱触发脉冲就会立即锁死导通，一直保持到交流正弦波经过 0V 时自动关闭。
+            通过过零光耦（<code>MOC3063</code>）或随机相移光耦（<code>MOC3021</code>）控制延迟触发角（相位斩波：每个半波前半段关、后半段开），就能安全隔离强弱电并无极调节交流功率！
+          </p>
+        </BookCallout>
+      </section>
+
+      {/* 4.5 */}
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          4.5 瞬态干扰抑制：TVS 管与压敏电阻 MOV（Scherz 4.5）
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>TVS 瞬态抑制二极管（USB / 通信接口保命符）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              人体静电可高达 8kV–15kV，TVS 响应速度快达 <code>皮秒级 (10⁻¹²s)</code>！选型看两大参数：反向关断电压 <code>V_RWM</code> ≥ 正常工作电压（5V 线选 5.5V），最大钳位电压 <code>V_C</code> 必须低于后级芯片绝对耐压极限（如 SMBJ5.0A / USBLC6）。
+            </p>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>压敏电阻 MOV（220V 市电防雷第一关）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              跨接在 220V 火零线入口，平时呈现高阻不工作；遇上几百上千伏雷击浪涌时阻值瞬间坍塌把能量泄放短路。<strong>务必配合前端保险丝使用</strong>，因为 MOV 吸收多次浪涌老化后会永久短路，靠熔断保险丝避免起火！
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4.6 */}
+      <section id="sec-6" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          4.6 集成电路（IC）分类、封装辨认与防静电准则（Scherz 4.6）
+        </h2>
+        <div className="technical-card p-4 overflow-x-auto">
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">常见封装</th>
+                <th className="py-1.5 pr-3">物理特点</th>
+                <th className="py-1.5">第 1 脚识别与原理图注意</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['DIP (直插双列)', '2.54mm 脚距，可直插面包板与 IC 座', '缺口朝上，逆时针数引脚 1→N（缺口左下角为 Pin 1）'],
+                ['SOIC / SOP (贴片)', '最经典易焊贴片双排翼形脚（如 NE555/PC817/SOIC-8）', '斜面边或圆点对应 Pin 1；注意同款芯片分窄体/宽体封装'],
+                ['LQFP (四方扁平)', 'STM32 等 MCU 常见，四周伸出海鸥翼引脚', '正方形左下角凹点为 Pin 1，逆时针依次编号'],
+                ['QFN / BGA (无引脚)', '引脚藏在底部或四周底侧、中央有超大散热焊盘 EP', '散热焊盘必须连至对应地/电源网并打散热过孔，焊接须用热风枪/钢网回流'],
+              ].map(([pkg, feat, pin1]) => (
+                <tr key={pkg} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-mono-tech font-semibold">{pkg}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{feat}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{pin1}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <FaqList

@@ -19,7 +19,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             className="font-mono-tech text-xs font-semibold px-2.5 py-1 rounded"
             style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
           >
-            全书百科精读 · 4 大篇章 · 11 章 · 50 道手算例题 · 21 组交互电路实验室
+            1:1 对齐 Scherz PDF 书签 · 16 章 + 附录 A–C + 2 大实战专题 · 59 道手算例题 · 21 组交互电路实验室
           </span>
           <span
             className="font-mono-tech text-xs px-2.5 py-1 rounded border"
@@ -43,11 +43,11 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
 
         <div className="flex flex-wrap gap-3">
           <button
-            onClick={() => onNavigate('basics')}
+            onClick={() => onNavigate('ch01')}
             className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white cursor-pointer transition-opacity hover:opacity-90"
             style={{ backgroundColor: 'var(--accent-cobalt)' }}
           >
-            <span>从第 1 章直流理论开始</span>
+            <span>从第 1 章电子学简介开始</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
@@ -247,7 +247,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
                 </p>
               </div>
               <div className="text-[11px] font-semibold mt-3 flex items-center gap-1" style={{ color: 'var(--accent-cobalt)' }}>
-                <span>去第 8 章亲手拨动开关演示</span>
+                <span>去「数字接口四大坑」专题交互演示</span>
                 <ArrowRight className="w-3 h-3" />
               </div>
             </button>
@@ -259,7 +259,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
       <section className="space-y-6">
         <h2 className="font-serif-display text-2xl font-bold flex items-center gap-2">
           <BookOpen className="w-6 h-6" style={{ color: 'var(--accent-cobalt)' }} />
-          <span>全书 4 大篇章 · 11 章学习地图</span>
+          <span>1:1 对齐 PDF 书签 · 全书 16 章 + 附录 A–C + 2 大实战专题学习地图</span>
         </h2>
 
         {parts.map((part) => (

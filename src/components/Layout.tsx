@@ -331,7 +331,7 @@ export const Layout: React.FC<LayoutProps> = ({
         className="px-5 py-3 border-t text-[11px] leading-relaxed"
         style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
       >
-        <div>《实用电子元器件与电路基础》全16章</div>
+        <div>《实用电子元器件与电路基础》16 章 + 附录 A–C</div>
         <div className="font-mono-tech mt-0.5">LearnSchematic.onepeak.cn</div>
       </div>
     </div>
