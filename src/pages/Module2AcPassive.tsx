@@ -171,7 +171,7 @@ export const Module2AcPassive: React.FC = () => {
         <CapInductorIntuitionSvg />
 
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          电容由两块绝缘隔开的平行极板组成，容值 <span className="font-mono-tech">C = ε·A / d</span>（面积越大、间距越薄容值越大），储存能量 <span className="font-mono-tech">E = ½ C·V²</span>，核心电流公式为 <span className="font-mono-tech">I = C · dV/dt</span>——只有电压发生变化时才有电流“穿膜而过”。
+          电容由两块绝缘隔开的平行极板组成，容值 <span className="font-mono-tech">C = ε·A / d</span>（面积越大、间距越薄容值越大），储存能量 <span className="font-mono-tech">E = (1/2) C·V²</span>，核心电流公式为 <span className="font-mono-tech">I = C · dV/dt</span>——只有电压发生变化时才有电流“穿膜而过”。
           <strong>极易搞混的一条规则：</strong>两颗 <code>10µF / 16V</code> 电容<strong>并联</strong>后面积翻倍，变成 <code>20µF / 16V</code>（越并越大）；<strong>串联</strong>后间距翻倍，变成 <code>5µF / 32V</code>（越串越小，但耐压翻倍）——<strong>刚好和电阻完全相反！</strong>
         </p>
 
@@ -236,7 +236,7 @@ export const Module2AcPassive: React.FC = () => {
             </div>
             <FormulaBox
               title="感应电压、感抗、储能与时间常数"
-              formula="V = L·(di/dt)  |  Xl = 2πfL  |  E = ½LI²  |  τ = L/R"
+              formula="V = L·(di/dt)  |  Xl = 2πfL  |  E = (1/2) L·I²  |  τ = L/R"
             />
             <p style={{ color: 'var(--text-secondary)' }}>
               原理图选开关电源电感时，除了看电感量（如 <code>4.7µH</code>），必须死盯 Datasheet 里的 <strong>饱和电流 Isat</strong>！铁氧体磁芯能容纳的磁通量有天花板，一旦电流超过 Isat，电感量瞬间暴跌归零变成一根纯导线，电源芯片立刻炸管！

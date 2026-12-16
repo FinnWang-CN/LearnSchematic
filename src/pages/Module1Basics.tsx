@@ -296,13 +296,13 @@ export const Module1Basics: React.FC = () => {
           {[
             {
               ratio: 'R1 = R2（相等）',
-              result: 'Vout = ½ Vin',
+              result: 'Vout = 1/2 × Vin',
               desc: '上桥下桥一样大，正好对半平分（例如两颗 10kΩ 把 5V 分成 2.5V）。',
               color: 'var(--accent-cobalt)',
             },
             {
               ratio: 'R1 = 3 × R2',
-              result: 'Vout = ¼ Vin',
+              result: 'Vout = 1/4 × Vin',
               desc: '下桥只占总阻的 1/(3+1) = 1/4，12V 刚好被分成 3.0V。',
               color: 'var(--accent-emerald)',
             },
