@@ -5,6 +5,7 @@ import { TransistorSwitchLab } from '../components/diagrams/TransistorSwitchLab'
 import { PmosReverseProtectSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex31ZenerRegulatorSvg, Ex32NpnSwitchSvg } from '../components/diagrams/WorkedExampleDiagrams';
 import { Ex33HighSidePmosSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
+import { JfetSelfBiasSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module3Semiconductors: React.FC = () => {
   return (
@@ -23,6 +24,7 @@ export const Module3Semiconductors: React.FC = () => {
           { id: 'sec-3', label: '3.3 BJT 三区组态与饱和计算' },
           { id: 'sec-4', label: '3.4 MOSFET 陷阱、高低边与实验室' },
           { id: 'sec-5', label: '3.5 晶闸管 SCR / TRIAC 调光' },
+          { id: 'sec-6', label: '3.6 JFET 与 UJT 单结晶体管' },
         ]}
       />
 
@@ -337,6 +339,115 @@ export const Module3Semiconductors: React.FC = () => {
             通过过零光耦（如 <code>MOC3063</code>）或随机相移光耦（<code>MOC3021</code>）控制延迟触发角（相位斩波：每个半波里前半段关、后半段开），就能安全隔离强弱电并无极调节交流功率！
           </p>
         </BookCallout>
+      </section>
+
+      {/* 3.6 */}
+      <section id="sec-6" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          3.6 另外两种晶体管：JFET 结型场效应管与 UJT 单结晶体管（Scherz 4.3.3 &amp; 4.3.5）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          除了 BJT 和 MOSFET，老原理图和音频设备里还常见两位“前辈”：<strong>JFET</strong> 是“天生导通、加反压才关小”的压控水龙头，输入阻抗高达 10¹⁰Ω；<strong>UJT</strong> 只用来做开关和弛张振荡器，是 555 出现前做定时脉冲的主力。
+        </p>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">四类晶体管一张表对比</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">器件</th>
+                <th className="py-1.5 pr-3">控制方式</th>
+                <th className="py-1.5 pr-3">默认状态</th>
+                <th className="py-1.5">典型用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['BJT 三极管', '基极电流', '不加偏置就截止（增强型）', '小电流开关、模拟放大'],
+                ['MOSFET', '栅极电压（栅极绝缘）', '增强型不加压就截止', '大电流开关、电源'],
+                ['JFET', '栅极反偏电压（栅极是 PN 结）', 'V_GS = 0 时导通最大（耗尽型）', '高阻输入级、恒流源、模拟开关、压控电阻'],
+                ['UJT', '发射极电压超过触发电压', '断开，超过门槛突然导通', '弛张振荡、定时触发（不用于放大）'],
+              ].map(([d, c, s, u]) => (
+                <tr key={d} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{d}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{c}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{s}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{u}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>JFET 怎么工作？（4.3.3）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li>n 沟道两侧各有一块 p 区。栅极越负，两个 PN 结耗尽层越宽，把沟道“挤窄”，D→S 电流就越小。</li>
+              <li><code>V_GS = V_GS(off)</code>（夹断电压，n 沟道约 −0.5 ~ −10V）时沟道完全关闭。</li>
+              <li>四个工作区：欧姆区（V_DS 很小，像一个受电压控制的电阻）、饱和/有源区（I_D 只由 V_GS 决定）、截止区、击穿区。</li>
+              <li>参数离散性很大：同一型号的 I_DSS 可能差几倍，所以实用电路要靠源极电阻 R_S 自偏置来稳定工作点。</li>
+            </ul>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>JFET 关键参数（书中典型范围）</div>
+            <ul className="space-y-1 font-mono-tech" style={{ color: 'var(--text-secondary)' }}>
+              <li>• I_DSS（V_GS = 0 时的漏极电流）：1 mA – 1 A</li>
+              <li>• V_GS(off)：n 沟道 −0.5 ~ −10 V；p 沟道 +0.5 ~ +10 V</li>
+              <li>• BV_DS（漏源击穿电压）：6 – 50 V</li>
+              <li>• R_DS(on)（V_GS = 0 时）：10 – 1000 Ω</li>
+              <li>• 输入阻抗：约 10¹⁰ Ω（栅极电流 pA 级）</li>
+            </ul>
+          </div>
+        </div>
+
+        <FormulaBox
+          title="JFET 有源区平方律与跨导"
+          formula="I_D = I_DSS · (1 − V_GS / V_GS(off))²   |   g_m = (2·I_DSS / |V_GS(off)|) · (1 − V_GS / V_GS(off))"
+          vars={['g_m：跨导，栅压变化 1V 引起的漏极电流变化（单位 S）', 'JFET 的跨导往往比 BJT 小很多，所以增益偏低，它的优势在超高输入阻抗']}
+        />
+
+        <WorkedExample
+          number="3.5"
+          title="求 JFET 源极电阻自偏置的工作点（Scherz 4.3.3 书中例）"
+          problem="n 沟道 JFET，栅极经 R_G 接地，源极经 R_S = 1kΩ 接地，V_DD = 18V。手册给出 I_DSS = 8mA、V_GS(off) = −4V。求静态漏极电流 I_D。"
+          diagram={<JfetSelfBiasSvg />}
+          steps={[
+            '栅极接地且几乎不取电流，V_G = 0；源极电压 V_S = I_D × R_S，所以 V_GS = 0 − I_D·R_S = −I_D × 1kΩ。',
+            '代入平方律：I_D = 8mA × (1 + V_GS/4)²，将 I_D = −V_GS / 1kΩ 代入并整理，得 V_GS² + 10·V_GS + 16 = 0。',
+            '解得 V_GS = −2V 或 −8V。−8V 已经超过 V_GS(off) = −4V（管子早就截止），舍去，取 V_GS = −2V。',
+            'I_D = 8mA × (1 − 2/4)² = 8mA × 0.25 = 2.0 mA（验算：2mA × 1kΩ = 2V，恰好等于 |V_GS|）。',
+          ]}
+          takeaway="源极电阻形成负反馈：I_D 稍微大一点，V_S 就抬高、V_GS 更负，把电流压回去，工作点不怕器件离散。若干脆把栅源短接，JFET 就是一个 I_D = I_DSS 的简易恒流源。"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>UJT 单结晶体管（4.3.5）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              三个脚：发射极 E、基极 B1、基极 B2。内部是一根 n 型硅条（两端为 B1、B2），中间一个 p 型凸块作 E。E 的电压没到触发点时几乎不导通；一旦超过 <code>V_T = η·V_BB + 0.7V</code>，E→B1 就突然大电流导通。本征分压比 η 典型约 0.5–0.8，厂家直接给出。
+            </p>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>弛张振荡器工作循环</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              电容 C_E 经 R_E 慢慢充电 → 电压到达 V_T，UJT 导通把电容瞬间放光 → UJT 恢复关断 → 再次充电…… 电容上得到锯齿波，B1 电阻上得到尖脉冲，常用来触发可控硅（3.5 节）。今天这个工作多由 555 或单片机定时器完成。
+            </p>
+          </div>
+        </div>
+
+        <WorkedExample
+          number="3.6"
+          title="计算 UJT 弛张振荡器的频率与触发电压（Scherz 4.3.5 书中例）"
+          problem="UJT 弛张振荡器中 R_E = 100kΩ、C_E = 0.1µF，UJT 的 η = 0.61。求振荡频率；若 V_BB = 12V，电容充到多少伏时 UJT 触发？"
+          steps={[
+            '公式：f = 1 / [R_E · C_E · ln(1 / (1 − η))]。',
+            '时间常数 R_E·C_E = 100kΩ × 0.1µF = 0.01 s；ln(1/0.39) ≈ 0.942。',
+            'f = 1 / (0.01 × 0.942) ≈ 106 Hz。',
+            '触发电压 V_T = η·V_BB + 0.7V = 0.61 × 12 + 0.7 ≈ 8.0 V。',
+          ]}
+          takeaway="跟第 6 章的 555 一样，振荡频率只由 R 和 C 决定；把 R_E 换成电位器就能连续调频。"
+        />
       </section>
 
       <FaqList

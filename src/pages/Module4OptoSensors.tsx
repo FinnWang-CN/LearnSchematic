@@ -4,6 +4,7 @@ import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/Te
 import { WheatstoneBridgeLab } from '../components/diagrams/WheatstoneBridgeLab';
 import { Ex41LedSeriesVsParallelSvg } from '../components/diagrams/WorkedExampleDiagrams';
 import { Ex42LdrDividerSvg, Ex44WheatstoneCalcSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
+import { UltrasonicTimingSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module4OptoSensors: React.FC = () => {
   return (
@@ -21,6 +22,7 @@ export const Module4OptoSensors: React.FC = () => {
           { id: 'sec-2', label: '4.2 光敏传感器家族对比' },
           { id: 'sec-3', label: '4.3 PC817 光耦与 CTR 计算例题' },
           { id: 'sec-4', label: '4.4 传感器指标与惠斯通电桥' },
+          { id: 'sec-5', label: '4.5 常用传感器全家桶（触摸/超声/运动/气体/GPS）' },
         ]}
       />
 
@@ -285,6 +287,95 @@ export const Module4OptoSensors: React.FC = () => {
         />
 
         <WheatstoneBridgeLab />
+      </section>
+
+      {/* 4.5 */}
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          4.5 常用传感器全家桶：接近与触摸、运动与压力、气体辐射及 GPS（Scherz 6.3–6.7）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          现实世界里的传感器五花八门，但在原理图上几乎都能归成 4 种输出接口：<strong>分压模拟电压</strong>、<strong>高低电平开关（常见集电极开路需要上拉）</strong>、<strong>脉宽计时（如超声波与电容触摸）</strong>以及 <strong>UART/I²C 数字总线</strong>。
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>接近与触摸（6.3）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>4 线电阻触摸屏：</strong>X/Y 两层导电膜分时供电，按压点就等效成电位器滑臂，交替读取 X 和 Y 坐标电压（ADC 输入阻抗须够高）。</li>
+              <li><strong>超声波测距：</strong>发 40kHz 脉冲并计时等回波，量程约 5m；注意声速受温度影响（0°C 约 331m/s，25°C 约 346m/s）。</li>
+              <li><strong>红外反射测距：</strong>如 Sharp GP2Y，输出非线性，极近处 <code>&lt; 5cm</code> 读数会回折产生二义性，安装需内缩留盲区。</li>
+              <li><strong>2 引脚电容触摸：</strong>Send 与 Receive 两脚之间跨接大电阻，手指靠近增大对地电容，改变充电翻转耗时，可隔着玻璃或塑料外壳感应。</li>
+            </ul>
+          </div>
+
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>运动、力与压力（6.4）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>PIR 人体红外：</strong>靠菲涅尔透镜探测热量移动；不少模块为<strong>集电极开路（OC）输出，必须外接上拉电阻</strong>才有高低电平。</li>
+              <li><strong>MEMS 加速度计：</strong>芯片内微机械质量块靠电容分压测位移（叠加重力可测倾角），通常直接吐出 I²C / SPI 数据。</li>
+              <li><strong>旋转编码器：</strong>正交编码器 A/B 相差 90°，顺时针标准循环为 <code>LL → LH → HH → HL</code>，只能计相对步数；绝对编码器用<strong>格雷码</strong>（每次只变 1 位防跳错）。</li>
+              <li><strong>FSR / 应变片 / 压电片：</strong>压敏 FSR 与电阻串联分压即可；称重用全桥应变片；压电陶瓷片受撞会产生极高内阻尖峰电压，通常要<strong>并联 10MΩ 泄放电阻并加钳位保护</strong>防击穿 ADC。</li>
+            </ul>
+          </div>
+
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>化学、辐射、磁场与定位（6.5–6.7）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>MQ 气体传感器（如 MQ-4 甲烷）：</strong>内部藏着 <strong>5V 加热丝</strong>，持续耗电数十毫安——<strong>绝不能用单片机 GPIO 直接供电</strong>，输出端与固定电阻分压进 ADC。</li>
+              <li><strong>电容/电阻湿度传感器：</strong>湿度改变介质介电常数；多已集成为温湿度数字芯片。</li>
+              <li><strong>盖革-米勒管（GM）：</strong>管内充低压惰性气体，需要 <strong>400–500V 高压直流偏置</strong>及限流电阻，原理图务必圈出高压危险区。</li>
+              <li><strong>霍尔 vs 驻极体 vs GPS：</strong>开关型霍尔测有无磁铁（常为 OC 输出需上拉），线性霍尔满足 <code>V_H = I·B / (n·e·d)</code>；GPS 模块经串口吐出 NMEA 文本语句（需室外可见天空）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">常见传感器硬件接口与原理图必查要点汇总</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">传感器类型</th>
+                <th className="py-1.5 pr-3">输出信号形式</th>
+                <th className="py-1.5 pr-3">典型特性 / 数量级</th>
+                <th className="py-1.5">原理图必加外围元件</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['4 线电阻触摸屏', '分时切换 X/Y 模拟电压', '接触坐标成比例', '4 个带 ADC/GPIO 切换功能的引脚'],
+                ['超声波模组 (HC-SR04)', '10µs 触发 + 回波高电平脉宽', '室温 340 m/s，约 2cm–5m', '5V 电平进 3.3V MCU 时回波脚加电阻分压'],
+                ['PIR 热释电人体模块', 'OC 集电极开路 / 继电器', '检测红外热量变化，带菲涅尔透镜', 'OC 输出端必加 10kΩ 上拉电阻'],
+                ['正交 / 格雷码编码器', '两路脉冲 / 多位格雷码', '常见 12 脉冲/转至数百脉冲/转', '开关脚上拉电阻 + RC 硬件消抖电容'],
+                ['压电振动 / 敲击片', '高阻瞬态交流电压尖峰', '静置易因电荷积累发生零点漂移', '并联 10MΩ 泄放电阻 + 双向二极管钳位'],
+                ['MQ-4 气体传感器', '分压模拟输出 + 独立加热丝', '灵敏检测约 200ppm 以上甲烷', '加热丝直连 5V 电源（禁止接 GPIO）+ 负载分压电阻'],
+                ['霍尔传感器 (开关/线性)', '数字开漏 / 比例模拟电压', '可测静态磁场（线圈做不到）', '开关型加输出上拉电阻；注意磁场方向 S/N 极性'],
+                ['GPS 定位模组', 'UART 串口 NMEA 语句', '3.3V 逻辑，需室外天空卫星信号', 'TX↔RX 交叉连线 + 有源天线馈电及 50Ω 匹配'],
+              ].map(([name, sig, feat, note]) => (
+                <tr key={name} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{name}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{sig}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{feat}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <WorkedExample
+          number="4.5"
+          title="超声波测距往返时间换算（Scherz 6.3.2 书中例）"
+          problem="20°C 干燥空气中声速约 v = 340 m/s。单片机向超声波模块发送 10µs 触发脉冲（TRIG）后，测量到回波脚（ECHO）高电平持续了 t = 10 ms。求前方障碍物距离！"
+          diagram={<UltrasonicTimingSvg />}
+          steps={[
+            '牢记关键事实：ECHO 高电平记录的是“声波飞过去 + 反射飞回来”的总时间！',
+            '声波总共走过的往返路程：s = v × t = 340 m/s × 0.010 s = 3.40 m。',
+            '实际单程距离除以 2：d = 3.40 m ÷ 2 = 1.70 m！',
+            '写单片机代码时有个常用的微秒速算技巧：340 m/s = 0.034 cm/µs，所以 d(cm) = t(µs) × 0.034 ÷ 2 ≈ t(µs) ÷ 58.8。',
+          ]}
+          takeaway="超声波测距新手 90% 的计算错误只有两个：忘了把往返时间除以 2，以及忘了 5V 模块的 ECHO 回波输出进 3.3V 单片机前必须做分压保护。"
+        />
       </section>
 
       <FaqList

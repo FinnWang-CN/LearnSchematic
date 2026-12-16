@@ -8,6 +8,7 @@ import { SymbolToFootprintDemo } from '../components/diagrams/SymbolToFootprintD
 import { AcSineAndPowerBeerSvg, CapInductorIntuitionSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex21RcFilterSvg } from '../components/diagrams/WorkedExampleDiagrams';
 import { Ex24LcResonanceSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
+import { RelayDriveSvg, SwitchPolesThrowsSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module2AcPassive: React.FC = () => {
   return (
@@ -27,6 +28,8 @@ export const Module2AcPassive: React.FC = () => {
           { id: 'sec-4', label: '2.4 电感储能、谐振与趋肤效应' },
           { id: 'sec-5', label: '2.5 去耦、介质选型与丝印解码' },
           { id: 'sec-6', label: '2.6 18种符号图鉴与封装映射' },
+          { id: 'sec-7', label: '2.7 导线、线缆与连接器' },
+          { id: 'sec-8', label: '2.8 开关与继电器' },
         ]}
       />
 
@@ -354,6 +357,230 @@ export const Module2AcPassive: React.FC = () => {
         </h2>
         <SymbolExplorer />
         <SymbolToFootprintDemo />
+      </section>
+
+      {/* 2.7 */}
+      <section id="sec-7" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          2.7 导线、线缆与连接器：从线规到特性阻抗（Scherz 3.1）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          原理图里一根线就是“理想的 0Ω 连接”，可现实中的导线有电阻、有载流上限，到了高频还会变成一段“传输线”。选对线和接插件，是把图纸变成可靠实物的第一步。
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>导线怎么选？（3.1.1）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>线规号越小线越粗：</strong>AWG 每减 3，截面积约翻倍、电阻约减半；大电流支路选小号线（第 1 章 1.6 有 AWG 载流表）。橡胶绝缘线允许电流还要再打七折。</li>
+              <li><strong>单芯线：</strong>好插面包板，但反复弯折易断；<strong>多股线：</strong>柔软耐弯折，适合会动的连线；<strong>编织线：</strong>常用作屏蔽层。</li>
+              <li><strong>漆包线：</strong>表面只有一层清漆绝缘，用来绕线圈（常见 22–30 号），焊接前要先刮掉漆层。</li>
+            </ul>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>高频时导线为什么“变性”？（3.1.5）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>趋肤效应：</strong>频率越高电流越挤在导线表面，交流电阻远大于直流电阻。</li>
+              <li><strong>传输线效应：</strong>线缆自带分布电感和分布电容，在信号看来像一个“特性阻抗 Z₀”。负载与 Z₀ 不相等时，部分功率会反射回去形成驻波。</li>
+              <li><strong>什么时候需要管：</strong>低频、短线（线长远小于信号波长）时几乎不用考虑；射频、视频、长距离高速数字信号就必须匹配（示波器/射频多为 50Ω，视频 75Ω）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">常见线缆对照（3.1.2）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">线缆</th>
+                <th className="py-1.5 pr-3">结构 / 特点</th>
+                <th className="py-1.5">典型用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['双绞线', '两根线绞在一起，外界干扰同时叠加在两根线上可相互抵消', '网线（CAT5 内含 4 对）、RS-485 / CAN 差分总线'],
+                ['屏蔽线', '信号线外包金属箔/编织层，屏蔽层接地', '麦克风、传感器微弱信号'],
+                ['同轴电缆', '芯线是信号，编织屏蔽层兼作回流；Z₀ 常见 50Ω / 75Ω', '射频天线、示波器探头线、视频'],
+                ['排线（扁平电缆）', '多根平行线，柔软、低压，配 IDC 压接头免焊', '板间排针互联、调试接口'],
+                ['光纤', '光在纤芯里全反射传播，完全不受电磁干扰', '通信干线、强电磁环境'],
+              ].map(([n, s, u]) => (
+                <tr key={n} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{n}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{s}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{u}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">常见连接器速认（书中 3.1.3 经典款 + 现代板级常用款）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">连接器</th>
+                <th className="py-1.5">要点与用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['香蕉插头 / 鳄鱼夹 / 弹簧钩', '仪器测试线与临时连接'],
+                ['BNC', '卡口锁紧的同轴接头，示波器、信号源标配'],
+                ['3.5mm / 6.35mm 音频插头、RCA 莲花头', '音频信号'],
+                ['D-Sub（DB9 等）', '串口 RS-232、工控接口'],
+                ['IDC 压接头', 'V 形齿刺穿排线绝缘层，免焊量产'],
+                ['2.54mm 排针/母座（杜邦）、JST-XH/PH、接线端子、XT60、USB-C', '现代板级最常用：信号调试、电池与电机电源、供电与通信（常识补充）'],
+              ].map(([n, u]) => (
+                <tr key={n} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{n}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{u}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <FormulaBox
+          title="特性阻抗与驻波比（3.1.5）"
+          formula="Z₀ = √(L′ / C′)   |   VSWR = Z_L / Z₀（取 ≥ 1 的那个）   |   反射功率 = [(VSWR − 1)/(VSWR + 1)]²"
+          vars={['L′、C′：电缆单位长度的电感与电容（厂家手册给出）', 'VSWR = 1 表示完美匹配、没有反射']}
+        />
+
+        <WorkedExample
+          number="2.5"
+          title="算一根同轴电缆的特性阻抗，并看失配会反射多少功率（Scherz 3.1.5 书中例）"
+          problem="RG-11 同轴电缆手册给出 C′ = 21.0 pF/ft、L′ = 0.112 µH/ft，求它的特性阻抗 Z₀。另有一根 50Ω 传输线接了 200Ω 负载，求驻波比和反射功率比例。"
+          steps={[
+            '先算比值：L′ / C′ = 0.112×10⁻⁶ ÷ 21.0×10⁻¹² ≈ 5333 Ω²（每英尺的单位在比值中消掉）。',
+            '开方得 Z₀ = √5333 ≈ 73 Ω——正好是视频/电视系统常用的 75Ω 级别。',
+            '50Ω 线接 200Ω 负载：VSWR = 200 / 50 = 4。',
+            '反射功率比例 = [(4 − 1)/(4 + 1)]² = (3/5)² = 36%，负载只吸收了 64%！',
+          ]}
+          takeaway="低频短线不用担心这些；但遇到天线、射频和视频线，原理图里要标清特性阻抗（50Ω/75Ω），PCB 上也要做阻抗控制走线。"
+        />
+
+        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
+          <strong style={{ color: 'var(--accent-cobalt)' }}>画在原理图上要注意：</strong>
+          ① 相连节点画实心圆点，只交叉不相连不画点；② 屏蔽线、同轴线要画出屏蔽层并标明在哪一端接地；③ 连接器要编位号（J1、P2）并标出每个引脚号与信号名，尤其是公头/母头对插时引脚顺序会镜像，最容易接反！
+        </div>
+      </section>
+
+      {/* 2.8 */}
+      <section id="sec-8" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          2.8 开关与继电器：用手或用电去拨动的电路（Scherz 3.3–3.4）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          开关是用手断开或切换电流路径的机械器件；继电器则是“用电来拨动的开关”——用小电流的线圈去控制大电流的触点，而且两侧电气隔离。
+          开关的命名只要记住两个词：<strong>极（Pole）</strong>= 有几路独立的动触点，<strong>掷（Throw）</strong>= 每路能接到几个位置；数量为 1 写 S、为 2 写 D。
+        </p>
+
+        <SwitchPolesThrowsSvg />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>点动按钮：NO 与 NC</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              <strong>常开 NO：</strong>不按时断开，按下接通；<strong>常闭 NC：</strong>不按时接通，按下断开。原理图里的符号一律画成<strong>“没有人碰它时”的常态</strong>。急停按钮一般用 NC，线一断就安全停机。
+            </p>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>特殊开关（3.3.3）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              <strong>干簧管：</strong>玻璃管内两片簧片，磁铁靠近就闭合（门窗报警）；<strong>拨码开关 DIP：</strong>设地址/配置；<strong>BCD 编码旋钮：</strong>直接输出 4 位二进制；<strong>倾斜开关：</strong>现在多用金属滚珠。
+            </p>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>两地控一灯（3.3.4）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              楼上楼下各装一个 SPDT，两个掷点对应相连。两个开关打到同一侧灯亮、打到不同侧灯灭——拨动任意一个都会翻转灯的状态，逻辑上就是第 7 章的<strong>异或/同或</strong>。
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="technical-card p-4 overflow-x-auto">
+            <h3 className="font-semibold text-sm mb-2">三类继电器对比（3.4）</h3>
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                  <th className="py-1.5 pr-2">类型</th>
+                  <th className="py-1.5 pr-2">切换电流</th>
+                  <th className="py-1.5 pr-2">动作速度</th>
+                  <th className="py-1.5">特点</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['机械继电器', '2–15 A', '10–100 ms', '触点形式多、耐过载，有哒哒声和触点磨损'],
+                  ['干簧继电器', '0.5–1 A', '0.2–2 ms', '密封玻璃管，小信号切换'],
+                  ['固态继电器 SSR', '几 µA–100 A', '1–100 ns', '无触点磨损、无声；导通电阻偏高、怕浪涌'],
+                ].map(([t, i, s, f]) => (
+                  <tr key={t} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="py-2 pr-2 font-semibold">{t}</td>
+                    <td className="py-2 pr-2 font-mono-tech">{i}</td>
+                    <td className="py-2 pr-2 font-mono-tech">{s}</td>
+                    <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{f}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="technical-card p-4 overflow-x-auto">
+            <h3 className="font-semibold text-sm mb-2">常见线圈规格（3.4.1）</h3>
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                  <th className="py-1.5 pr-2">类别</th>
+                  <th className="py-1.5 pr-2">励磁电压</th>
+                  <th className="py-1.5">线圈电阻</th>
+                </tr>
+              </thead>
+              <tbody className="font-mono-tech">
+                {[
+                  ['直流机械继电器', '6 / 12 / 24 V', '≈ 40 / 160 / 650 Ω'],
+                  ['小型继电器', '5 / 6 / 9 / 12 / 24 V', '50 – 3000 Ω'],
+                  ['干簧继电器', '5 / 6 / 12 / 24 V', '250 – 2000 Ω'],
+                ].map(([t, v, r]) => (
+                  <tr key={t} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="py-2 pr-2 font-sans font-semibold">{t}</td>
+                    <td className="py-2 pr-2">{v}</td>
+                    <td className="py-2">{r}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-[11px] mt-2" style={{ color: 'var(--text-secondary)' }}>
+              线圈电压要在额定值 <strong>±25%</strong> 以内：太高烧线圈，太低吸不合或来回抖。交流线圈和直流线圈不能混用。
+            </p>
+          </div>
+        </div>
+
+        <FormulaBox
+          title="继电器线圈与瞬态抑制（3.4.1–3.4.2）"
+          formula="I_coil = V / R_coil   |   P_coil = V² / R_coil   |   V_尖峰 = L · dI/dt（断电越快尖峰越高，可达上百伏）"
+          vars={[
+            '直流线圈：反向并联续流二极管（书中推荐 1N4004），阴极接电源正端',
+            '交流线圈：不能用二极管，改并 RC 吸收网络（小负载可取 100Ω + 0.05µF，电容要耐市电电压）',
+          ]}
+        />
+
+        <WorkedExample
+          number="2.6"
+          title="用单片机安全驱动一只 12V 继电器（据 Scherz 3.4 参数设计）"
+          problem="一只 12V 直流继电器线圈电阻 160Ω，用它的 SPDT 触点切换两盏灯。求线圈电流、功耗、允许电压范围；判断 5V Arduino 引脚能否直驱，并设计 NPN 驱动（β_min = 100）。"
+          diagram={<RelayDriveSvg />}
+          steps={[
+            '线圈电流 I = 12V ÷ 160Ω = 75 mA；线圈功耗 P = 12² ÷ 160 = 0.9 W（线圈会明显温热）。',
+            '允许的线圈电压 = 12V × (1 ± 25%) = 9 V ~ 15 V。',
+            'Arduino 引脚建议 ≤ 20mA、绝对最大 40mA（75mA 早已超标），而且引脚只有 5V，线圈要 12V——必须用三极管当“中间人”。',
+            'NPN 临界基极电流 = 75mA ÷ 100 = 0.75mA，取 3 倍过驱动 ≈ 2.25mA；Rb = (5V − 0.7V) ÷ 2.25mA ≈ 1.9kΩ，选标准值 1.8kΩ（IB ≈ 2.4mA）。',
+            '线圈两端反并 1N4004（1A ≥ 75mA）：三极管关断的一瞬间，线圈电流顺着二极管在本地消耗掉，不会击穿三极管。',
+          ]}
+          takeaway="继电器转换的是“控制小电流 → 开关大电流”，也顺便实现了电气隔离。画图时线圈和触点可以分开画，但必须用同一个位号（K1）关联，触点画成线圈不通电时的状态并标 COM / NO / NC。"
+        />
       </section>
 
       <FaqList

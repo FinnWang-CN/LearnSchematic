@@ -6,6 +6,7 @@ import { RealSchematicWalkthrough } from '../components/diagrams/RealSchematicWa
 import { SpiceAndNetlistDemo } from '../components/diagrams/SpiceAndNetlistDemo';
 import { BreadboardAndProbeSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex102ScopeProbe10xSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
+import { SchematicConventionSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module10LabTroubleshooting: React.FC = () => {
   return (
@@ -24,6 +25,7 @@ export const Module10LabTroubleshooting: React.FC = () => {
           { id: 'sec-3', label: '10.3 上电 6 步与五大故障排查表' },
           { id: 'sec-4', label: '10.4 完整 MCU 原理图交互拆解' },
           { id: 'sec-5', label: '10.5 SPICE 矩阵与网表语句表' },
+          { id: 'sec-6', label: '10.6 从图纸到成品：PCB、焊接与装壳' },
         ]}
       />
 
@@ -236,6 +238,70 @@ export const Module10LabTroubleshooting: React.FC = () => {
             仿真默认没有空间 EMI、没有地环路串扰，也不会预测电阻因功率过载而冒烟——永远要靠真机与示波器拍板！
           </p>
         </BookCallout>
+      </section>
+
+      {/* 10.6 */}
+      <section id="sec-6" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          10.6 从图纸到成品：原理图画法规范、PCB 制作、焊接拆焊与装壳（Scherz 7.2）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          一张好原理图不仅自己看得懂，更要让别人只看它就能买料、布板和维修。按照 <code>原理图 → 仿真 → 原型搭测 → PCB 制作 → 焊接检验 → 装壳散热</code> 这条完整链路打磨每一步，做出来的成品才稳定耐用。
+        </p>
+
+        <SchematicConventionSvg />
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">原型到成品 5 种电路板载体系阶梯对比（Scherz 7.2.3–7.2.6）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">制作方式</th>
+                <th className="py-1.5 pr-3">关键尺寸与用线规格</th>
+                <th className="py-1.5">优点、缺点与最适用阶段</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['免焊面包板', '0.1" (2.54mm) 孔距 · 推荐 22AWG 单芯线', '随插随拔极快；DIP 芯片两排脚隔 0.3" 刚好跨过中间凹槽。寄生电容大，不适合 10MHz 以上高频或大电流'],
+                ['洞洞板 (Perfboard)', '孤立焊盘，手工弯曲元件脚或飞细线互联', '材料成本最低；体积偏大、长时间易震断飞线（长飞线就像天线拾取噪声），仅适合低频小验证'],
+                ['绕线工艺 (Wire-Wrap)', '专用绕线枪把 26–30AWG 单芯线在方柱脚绕 ~7 圈', '免焊接可靠且方便拆改，早期多芯片纯数字逻辑板常用，但不适合模拟/射频与分立小元件'],
+                ['条形板 (Stripboard)', '整排连成条的预制铜箔（如 Veroboard）', '适合规则排列的直插电路；跨芯片槽或断开连接处时，需用小钻头手动刮断中间铜皮'],
+                ['定制蚀刻 PCB', '板边留空 ~2mm、大面积地平面敷铜、过孔连通正反面', '引线最短最抗干扰、外观专业可批量复制；画图必须把每个符号绑定准确尺寸与脚序的封装（Footprint）！'],
+              ].map(([m, s, p]) => (
+                <tr key={m} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{m}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{s}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{p}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>PCB 制板工艺与 Gerber 文件（7.2.6）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>DIY 制板：</strong>抗蚀笔手绘（三氯化铁腐蚀）、UV 感光菲林（墨黑色区域保护铜箔不被蚀掉）、激光热转印（打印底层必须<strong>镜像翻转</strong>后熨烫）、CNC 物理铣削无化学品。</li>
+              <li><strong>专业打样 Gerber 压缩包：</strong>包含顶/底层铜皮走线、<strong>阻焊层（Solder Mask 绿油防连锡）</strong>、<strong>丝印层（Silkscreen 位号极性文字）</strong>、钻孔 Drill 文件及板框层——<strong>切记板厂只按图加工，绝不会替你检查电路原理对错！</strong></li>
+            </ul>
+          </div>
+
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>焊接、拆焊与“虚焊”避坑（7.2.7–7.2.8）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>装备：</strong>PCB 选 <strong>25–40W 恒温烙铁</strong>；消费品因 RoHS 多用无铅焊锡（熔点高、焊点偏哑光），爱好者常用带<strong>松香助焊剂芯</strong>的锡丝清除表面氧化膜。</li>
+              <li><strong>黄金手势：</strong>先清洁上锡保持烙铁头光亮 → 同时贴住焊盘和引脚预热 1–2 秒 → <strong>把锡丝送进热金属交界处（不要把锡先糊在烙铁头上再往冷焊盘抹！）</strong> → 锡满形成光滑小火山堆后撤锡撤烙铁，冷却前千万别抖动（否则变灰暗脆裂的<strong>虚焊</strong>）。</li>
+              <li><strong>拆焊两件套：</strong>机械吸锡器（清大焊盘直插孔） + 涂助焊剂的铜编织<strong>吸锡带（Solder Wick）</strong>（靠毛细虹吸吸干净芯片引脚连锡）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
+          <strong style={{ color: 'var(--accent-red)' }}>装壳、防拉扯与散热三准则（Scherz 7.2.9–7.2.10）：</strong>
+          ① 凡涉及 220V 高压或强电的设备若采用<strong>金属铝壳，外壳必须可靠接地（PE）</strong>防漏电触电，便携低压设备多用塑料壳；② 电源线进出机壳处务必加橡胶护线圈与<strong>应力消除夹（Strain Relief）</strong>，防止拽断板子焊盘；③ 电源管装散热片涂薄硅脂（背板带电位时加导热绝缘云母/硅胶垫！），<strong>散热鳍片竖直方向安装</strong>形成自然烟囱对流，密闭机箱内总功耗超过约 <strong>10W</strong> 时应加装散热风扇。
+        </div>
       </section>
 
       <FaqList

@@ -5,6 +5,7 @@ import { DigitalLogicAndAdcLab } from '../components/diagrams/DigitalLogicAndAdc
 import { ShiftReg74hc595Svg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex71AdcVrefSvg } from '../components/diagrams/WorkedExampleDiagrams';
 import { Ex71Decoder138Svg, Ex73PwmDacSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
+import { SevenSegmentCommonSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module7DigitalLogic: React.FC = () => {
   return (
@@ -23,6 +24,8 @@ export const Module7DigitalLogic: React.FC = () => {
           { id: 'sec-3', label: '7.3 时序触发器与 74HC595' },
           { id: 'sec-4', label: '7.4 ADC/DAC 架构与计算例题' },
           { id: 'sec-5', label: '7.5 存储器 SRAM/DRAM/Flash' },
+          { id: 'sec-6', label: '7.6 计数器 IC：异步分频与同步级联' },
+          { id: 'sec-7', label: '7.7 显示器接口：数码管与 HD44780 LCD' },
         ]}
       />
 
@@ -238,6 +241,141 @@ export const Module7DigitalLogic: React.FC = () => {
         <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
           <strong style={{ color: 'var(--accent-cobalt)' }}>小白单片机项目外挂存储怎么选？</strong>
           只需存几十字节开关机状态/校准值 → 选 <strong>AT24C02 (I²C EEPROM，两根线极简)</strong>；需要存几 MB 彩屏字体、开机 Logo、语音包 → 选 <strong>W25Q64/W25Q128 (SPI NOR Flash，仅几毛钱一颗)</strong>；需要存几百 MB CSV 日志或音视频且方便电脑读取 → 焊一个 <strong>TF (MicroSD) 卡座</strong>！
+        </div>
+      </section>
+
+      {/* 7.6 */}
+      <section id="sec-6" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          7.6 计数器 IC：异步纹波分频与同步级联（Scherz 12.7）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          除了写代码定时，硬件计数器芯片只需几颗门电路就能把几兆赫兹高频精确分频，还能直接当分频器或定时停机计数器。根据触发器连法分为两大派系：<strong>异步（纹波 Ripple）计数器</strong>把前一级输出 Q 当成后一级时钟，像多米诺骨牌依次翻转，结构简单但高位切换有累计延迟；<strong>同步计数器</strong>则让所有触发器接同一根全局时钟线 CLK，同一拍齐步跳变没有解码毛刺，还能靠进位端 <code>TC / RCO</code> 精准多位级联。
+        </p>
+
+        <FormulaBox
+          title="模 N 计数器分频公式（Scherz 12.7）"
+          formula="f_out = f_in / N   |   多级级联总分频比 = N₁ × N₂ × ..."
+          vars={[
+            'MOD-N 表示计数器每数够 N 个脉冲就回到 0 并产生 1 个进位周期',
+            '使用 7490/7492/7493 时别忘了把前段 Q0 接到后段时钟输入 Cp1，否则两段各自独立不会串联成 MOD-10/12/16',
+          ]}
+        />
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">74 系列经典计数器 IC 对照表（Scherz 12.7，已校正原书印刷勘误）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">芯片型号</th>
+                <th className="py-1.5 pr-3">架构类型</th>
+                <th className="py-1.5 pr-3">计数模数 (MOD)</th>
+                <th className="py-1.5">引脚功能与原理图接线细节</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['7490 (74LS90)', '异步纹波', 'MOD-2 + MOD-5 → MOD-10 (BCD)', '下降沿计数；MR1/MR2 同高时清零（正常计数不能两脚悬空）；MS 置 9 优先于清零'],
+                ['7492 (74LS92)', '异步纹波', 'MOD-2 + MOD-6 → MOD-12', '适合 12 小时/60 进制电子钟分频（注：原书误印为“同步纹波/MOD-8”，实为异步 MOD-12）'],
+                ['7493 (74LS93)', '异步纹波', 'MOD-2 + MOD-8 → MOD-16 (4 位)', '输出 Q0–Q3 对应 ÷2、÷4、÷8、÷16；MR1 与 MR2 相与控制复位'],
+                ['74190 / 74191', '同步可逆', '十进制 BCD / 16 进制可逆', '单时钟 CLK + 方向脚 U/D（低加/高减），低有效 /CE 使能，带 /RC 纹波输出与并行预置'],
+                ['74192 / 74193', '同步可逆', '十进制 BCD / MOD-16 可逆', '加计数 CpU 与减计数 CpD 双时钟分开（数一边时另一脚须保高）；/PL 拉低预置初值'],
+                ['74160 / 74163', '同步高级联', '十进制 BCD (160) / MOD-16 (163)', 'CEP 与 CET 同高才计数，同步清零、上升沿预置；用 TC 串联下级使能实现真正全同步级联'],
+              ].map(([m, t, mod, note]) => (
+                <tr key={m} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-mono-tech font-semibold">{m}</td>
+                  <td className="py-2 pr-3">{t}</td>
+                  <td className="py-2 pr-3 font-mono-tech" style={{ color: 'var(--accent-cobalt)' }}>{mod}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <WorkedExample
+          number="7.4"
+          title="如何把 50Hz / 60Hz 交流市电分频成精准 1Hz 秒脉冲？（Scherz 12.7 书中例）"
+          problem="不用单片机，只用逻辑计数器芯片把工频交流电变成每秒跳一次的 1Hz 标准时钟脉冲。参考 Scherz 书中的做法：国内 50Hz 市电和北美 60Hz 市电分别怎么分频？"
+          steps={[
+            '前端安全整形：先用小变压器把高压降到 12V AC → 稳压管削波整流成低压单向脉冲 → 送进施密特触发器反相器（第 5 章）整形成干净 50Hz 或 60Hz 方波。',
+            '北美 60Hz 方案：第一级用 7492 的 MOD-6 段做 ÷6 分频（60Hz ÷ 6 = 10Hz），再送入第二级 7490 接成 MOD-10 做 ÷10 分频 → 10Hz ÷ 10 = 1 Hz！',
+            '国内 50Hz 方案：更简单！第一级只用 7490 内部的 MOD-5 段做 ÷5 分频（50Hz ÷ 5 = 10Hz），第二级同样接一片 7490 做 ÷10 分频 → 同样精准吐出 1 Hz！',
+          ]}
+          takeaway="画计数器原理图最易漏的两件事：① 清零脚 MR/RESET 哪怕不用也必须接固定有效抑制电平（不能悬空）；② 级联时认清是用 TC 同步使能，还是直接把前级 Q/RC 接到下级 CLK。"
+        />
+      </section>
+
+      {/* 7.7 */}
+      <section id="sec-7" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          7.7 显示器接口：共阳/共阴数码管、动态扫描与 HD44780 LCD（Scherz 12.11）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          数码管是一组排成“8”字形的 LED，省引脚的奥秘靠<strong>动态多路扫描</strong>；而字符型黑白液晶屏（LCD）自己不发光，全靠<strong>对称交流方波</strong>翻转液晶分子的偏光角度来呈现黑字。
+        </p>
+
+        <SevenSegmentCommonSvg />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>动态扫描：如何用几根线点亮 4~8 位数码管？（12.11.1）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              把所有数码管同名的 <code>a–g</code>（外加小数点 dp）全部并联成一条 7 线共享总线，只把每一位的公共端分别引出。单片机先只选通第 1 位并输出“1”的段码，过 2ms 关掉它再选通第 2 位输出“2”…… 只要整轮刷新快于 <code>60Hz</code>，人眼视觉暂留就会觉得 4 位同时稳稳亮着！<strong>提示：</strong>公共端汇集了多段总电流，动态扫描时位选脚必须加 NPN/PNP 三极管驱动，不能硬靠 MCU 单脚拉灌！
+            </p>
+          </div>
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>为什么 LCD 不能用直流电？XOR 交流驱动原理（12.11.2）</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              液晶层如果长期施加单向直流电，内部离子会发生电解老化永久失效！正确做法是给公共背板（BP）送约 25Hz–200Hz 对称方波，再把每一段经一颗<strong>异或门（XOR）</strong>连到同一个方波上：当段输入=0，段和背板完全同相（压差=0，透明不显示）；当段输入=1，异或门把方波翻转 180°（压差=±V，液晶偏转呈黑色），平均直流成分精准为 0V！
+            </p>
+          </div>
+        </div>
+
+        <WorkedExample
+          number="7.5"
+          title="4 位数码管能省几根线？段限流电阻放在哪里、算多大？（Scherz 12.11.1）"
+          problem="要显示 4 位数字（不含小数点 dp）：（1）对比独立静态接法与动态多路扫描各占几根控制线？（2）5V 驱动红色数码管（单段压降 Vf = 2.0V），要求点亮时每段流过 10mA 电流，限流电阻阻值选多大？能只在公共端放 1 颗总电阻吗？"
+          steps={[
+            '（1）静态独立接法线数 = 7 × 4 + 4 = 32 根（若是 8 位数码管则需 56 + 8 = 64 根，几乎没人这么接）。',
+            '（1）动态多路扫描线数 = 7 + 4 = 11 根（带小数点则 12 根），立省 21 根单片机引脚！',
+            '（2）每段串联限流电阻 R = (5.0V − 2.0V) ÷ 0.010A = 300 Ω（工程常选标准值 300Ω 或 330Ω，动态扫描占空比 1/4 时可适当减小到 100–150Ω 补回平均亮度）。',
+            '绝不能只在公共端串 1 颗总电阻！否则显示只亮 2 段的“1”时电流全抢过去刺眼无比，显示全亮 7 段的“8”时平分电流暗淡无光；必须 7 根段线各自独立串一颗电阻！',
+          ]}
+          takeaway="选对驱动芯片也很关键：共阳数码管配低有效/开路输出 74LS47，共阴数码管配高有效 74HC4511；配反了芯片发烫且全屏瞎亮或全灭。"
+        />
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">最经典的 1602/2004 字符液晶接口：HD44780 引脚与核心指令（Scherz 12.11.2）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">脚号 &amp; 名称</th>
+                <th className="py-1.5 pr-3">电气方向与作用</th>
+                <th className="py-1.5">新手高频踩坑点</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['1 VSS / 2 VDD', '电源：GND / +5V（部分新款支持 3.3V）', '正负接反立刻烧黑背板控制芯片'],
+                ['3 VEE (V0)', '液晶显示对比度调节脚', '必须接 5kΩ–10kΩ 电位器滑臂在 0–5V 间微调！很多人误接到 +5V 或悬空，结果屏幕一片空白/黑块以为屏幕坏了'],
+                ['4 RS', '寄存器选择：0 = 发命令，1 = 写字符数据', '发地址/清屏指令前必拉低，送 ASCII 字符（如 “Q”=0x51）前拉高'],
+                ['5 R/W', '读写选择：0 = 写入屏幕，1 = 读状态', '多数项目不读屏，在原理图里直接接 GND 就能省掉 1 根 MCU 引脚'],
+                ['6 E (Enable)', '使能脉冲：在 E 的下降沿锁存数据线电平', '手动开关调试必须消抖；软件操作要满足微秒级脉宽延时'],
+                ['7–14 D0–D7', '8 位双向数据线；支持省线 4-bit 模式', '若 IO 紧张，初始化切为 4 位模式只接高四位 D4–D7，每个字节分高/低半字节发两次'],
+                ['15 A / 16 K', '（16 脚模块新增）LED 背光阳极/阴极', '部分老屏模块背光内部没串限流电阻，接 +5V 前先查手册是否需要串 10–100Ω'],
+              ].map(([p, f, trap]) => (
+                <tr key={p} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-mono-tech font-semibold">{p}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{f}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{trap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-[11px] mt-2 font-mono-tech" style={{ color: 'var(--text-muted)' }}>
+            常用初始化与定位指令：上电默认关显示，必须先发功能设置（如 0x38 设 8 位 2 行）与开显示（0x0C/0x0F）；设定光标坐标 = <code>0x80 + DD RAM 地址</code>（第 1 行起点 0x00，第 2 行起点 0x40 → 第 2 行第 3 格指令就是 <code>0x80 + 0x42 = 0xC2</code>）。
+          </p>
         </div>
       </section>
 

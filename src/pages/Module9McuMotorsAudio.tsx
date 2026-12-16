@@ -4,6 +4,7 @@ import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/Te
 import { HBridgeMotorLab } from '../components/diagrams/HBridgeMotorLab';
 import { ButtonClampAndMicSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex91SpeakerCrossoverSvg } from '../components/diagrams/WorkedExampleDiagrams';
+import { Atmega328MinimalSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module9McuMotorsAudio: React.FC = () => {
   return (
@@ -12,7 +13,7 @@ export const Module9McuMotorsAudio: React.FC = () => {
         badge="CHAPTER 09 · 通信总线、电机驱动与音频电路"
         title="UART / SPI / I²C 与 RS-485 差分总线、H 桥电机及音频分频"
         subtitle="一站式对比五大通信总线并避开 TX-TX 短接坑，学会按键消抖与端口钳位、对比 L298N 与 TB6612 电机驱动发热量，掌握麦克风偏置与音箱分频计算。"
-        sources={['Scherz Ch.13 微控制器接口', 'Scherz Ch.14 电机', 'Scherz Ch.15 音频']}
+        sources={['Scherz Ch.13 微控制器接口', 'Scherz Ch.14 电机', 'Scherz Ch.15 音频', 'Scherz Ch.16 模块化电子']}
       />
 
       <ChapterToc
@@ -21,6 +22,8 @@ export const Module9McuMotorsAudio: React.FC = () => {
           { id: 'sec-2', label: '9.2 按键、编码器与端口过压保护' },
           { id: 'sec-3', label: '9.3 H 桥、舵机与步进电机' },
           { id: 'sec-4', label: '9.4 麦克风、功放类型与分频例题' },
+          { id: 'sec-5', label: '9.5 单片机架构、Arduino 与脱板最小系统' },
+          { id: 'sec-6', label: '9.6 模块化电子：专用 IC、Breakout 与开源硬件' },
         ]}
       />
 
@@ -290,6 +293,106 @@ export const Module9McuMotorsAudio: React.FC = () => {
           ]}
           takeaway="串联电容阻低通高（保护高音喇叭）；串联电感阻高通低（喂给低音炮），这就是两分频音箱里最经典的 LC 分频器原理。"
         />
+      </section>
+
+      {/* 9.5 */}
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.5 单片机内部结构、Arduino Uno 与脱板最小系统（Scherz 13.1–13.4）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          单片机（MCU）本质上就是“塞在一颗芯片里的微型电脑”——把 <strong>CPU、掉电不丢的程序存储器（Flash/OTP）、掉电清空的运行内存（SRAM）、少许非易失数据区（EEPROM）、定时器/PWM、中断控制器、串口/SPI/I²C 与 ADC</strong> 全封装在同一块硅片上。画原理图时，MCU 符号引脚应<strong>按功能分区排列</strong>（电源、复位、时钟、总线、GPIO），绝不要照着实物封装顺序乱连一气！
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>小钢炮 ATtiny85 与 RESET 铁律（13.2.1）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li>仅 8 个引脚，含 8kB Flash、512B EEPROM、512B SRAM（原书表曾偶作 256B，以 Microchip 官方手册为准），所有 IO 都支持 ADC 或 USI 串行，深度休眠耗电低至 <strong>0.1µA</strong>。</li>
+              <li>自带内部振荡器，连外部晶振都可省掉（只需去耦电容 + 6 针 ICSP 下载口）。</li>
+              <li><strong>死命令：</strong><code>RESET</code> 引脚必须经 <code>10kΩ</code> 电阻上拉到 VCC，<strong>绝不能直接拿导线硬连 VCC！</strong>否则烧录器无法把 RESET 拉低而彻底变砖锁死。</li>
+            </ul>
+          </div>
+
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>PIC 哈佛架构与编译/解释/Bootloader（13.2.2）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>哈佛架构（如 PIC）：</strong>指令总线与数据总线分离，CPU 执行当前指令时能同时预取下一条指令（如 20MHz 时钟跑出 5 MIPS）。</li>
+              <li><strong>编译器（C/C++）：</strong>电脑直接编成机器码最快，但换代码需整包重烧；<strong>解释器（BASIC Stamp / MicroPython）：</strong>边读边译慢但交互调试直观。</li>
+              <li><strong>Bootloader：</strong>预先烧在芯片里的几百字节引导程序，上电先偷看串口有没有新固件——这正是 Arduino 插上 USB 就能直接写程序、不用外置烧录器的秘密！</li>
+            </ul>
+          </div>
+
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>Arduino Uno 引脚与电流边界（13.4）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li>主控为 28 脚 <strong>ATmega328P</strong>（32kB Flash、2kB SRAM、1kB EEPROM、16MHz、6 路 10-bit ADC）。</li>
+              <li><strong>两个高频踩坑引脚：</strong><code>D0(RX)/D1(TX)</code> 与 USB 下载串口复用（接外部传感会害得程序下载失败！）；<code>A4/A5</code> 与硬件 I²C（SDA/SCL）共用。</li>
+              <li><strong>电流天花板（通用数据手册安全值）：</strong>单脚建议 ≤ <strong>20mA</strong>（绝对极限 40mA），整颗芯片 VCC/GND 总和 <strong>≤ 200mA</strong>，舵机电机必须外接电源！</li>
+            </ul>
+          </div>
+        </div>
+
+        <Atmega328MinimalSvg />
+
+        <WorkedExample
+          number="9.4"
+          title="单片机端口总电流预算：为什么 8 颗 LED 同时亮不能每颗都给 20mA？（Scherz 13.2）"
+          problem="某 5V 单片机的 Port B（P0–P7）8 个引脚分别驱动 1 颗红光 LED（Vf = 2.0V）。数据手册写着：单脚最大拉电流 20mA，但 Port B 整组端口输出总电流上限只有 40mA！如果 8 颗 LED 要同时点亮，每颗最大允许多少电流、限流电阻选多大？"
+          steps={[
+            '按整组端口上限平分：每颗 LED 最大安全电流 = 40mA ÷ 8 = 5 mA（远低于单脚 20mA 上限，双条件都满足）。',
+            '计算所需限流电阻：R = (5.0V − 2.0V) ÷ 0.005A = 600 Ω。',
+            '向上圆整到标准 E24 阻值 R = 680 Ω，此时实测单颗电流 = 3.0V ÷ 680Ω ≈ 4.4 mA，8 颗合起来 35.3mA < 40mA 安全裕量充足！',
+            '反例警示：如果新手只顾着单脚算 150Ω (20mA)，8 颗全亮时端口灌出 160mA 超限 4 倍，轻量电压塌陷重启、严重直接烧毁芯片内部电源引线键合丝！',
+          ]}
+          takeaway="原理图检查负载能力一定要查三层天花板：① 单引脚极限；② 同组 Port 合计电流极限；③ 整片 VCC/GND 总引脚电流极限。"
+        />
+      </section>
+
+      {/* 9.6 */}
+      <section id="sec-6" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.6 模块化电子：别重复造轮子——专用 IC、Breakout 与开源硬件（Scherz Ch.16）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          成熟硬件工程师画新板前第一件事不是画电路，而是上元器件库（Octopart、立创商城）搜“有没有专用集成芯片 IC 把整堆电阻三极管打包成一颗？”其次再判断要不要买现成模块。<strong>Breakout 转接板</strong>只是把极小的 QFN/BGA 贴片芯片引成 2.54mm 标准排针方便插面包板；而<strong>功能模块（Module）</strong>通常已集成稳压器、去耦电容、电平转换甚至屏蔽罩，拿来就能直接和单片机通信。
+        </p>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">常见现成无线 / 音频功能模块特征与连线规范（Scherz 16.2）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">模块种类</th>
+                <th className="py-1.5 pr-3">通信与电平特性</th>
+                <th className="py-1.5 pr-3">典型距离 / 能力</th>
+                <th className="py-1.5">为什么买现成模块 &amp; 原理图注意</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['433 / 315 MHz 射频', '单向发送→接收对模块，2–8 kbps', '开阔地约 90m（室内缩短）', '极便宜但无纠错无回传；需双向通信请改收发一体模组'],
+                ['蓝牙串口 (HC-05/BLE)', '模块芯片 3.3V；带底板可兼容 5V TTL', '10m 左右无线串口直连手机', '若买裸 3.3V 模块接 5V MCU，务必补 TX 分压或电平转换'],
+                ['XBee / Zigbee 模组', '透明无线 UART 串口，支持 Mesh 组网', '数百米至公里级稳定穿墙', '射频 50Ω 天线匹配与 FCC/CE/SRRC 认证极其烧钱，直接贴成品模块最快过审！'],
+                ['GSM / 4G 蜂窝模组', 'AT 指令串口控制 + 独立 SIM 卡座', '全球有基站处发短信/联网', '发射瞬间峰值电流高达 ~2A！原理图必须配 470µF–1000µF 储能大电容与宽电源路径'],
+                ['D 类音频功放模块', '内置高效开关功放（如 2×3W 成品板）', '直接驱动 4–8Ω 喇叭几乎不发热', '注意共地环路引起的 50/60Hz 交流嗡嗡声'],
+              ].map(([m, c, d, tip]) => (
+                <tr key={m} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{m}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{c}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{d}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{tip}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <BookCallout source="Scherz 16.4 · 开源硬件与原理图模块画法">
+          <p>
+            <strong>开源硬件（Open-Source Hardware）</strong>如 Arduino、BeagleBoard、RepRap 3D 打印机等把完整原理图与 PCB 文件开放给社区，成为学习真实工程电路的最佳教科书。你在自己的原理图里调用 Breakout 或模块时，最佳实践是把它画成一个<strong>“带明确排针编号的方框符号”</strong>：标清供电电压域、GND 共地引脚、信号方向（TX↔RX 交叉），并在 BOM 表里写明成品模块型号与采购链接，原型阶段模块快跑、量产阶段再平滑替换成板载芯片！
+          </p>
+        </BookCallout>
       </section>
 
       <FaqList

@@ -5,6 +5,7 @@ import { Timer555AndPowerLab } from '../components/diagrams/Timer555AndPowerLab'
 import { BuckBoostTopologySvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex61LinearPowerChainSvg } from '../components/diagrams/WorkedExampleDiagrams';
 import { Ex62Lm317AdjSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
+import { BatterySeriesParallelSvg, FusePlacementSvg } from '../components/diagrams/PdfSupplementDiagrams';
 
 export const Module6OscillatorsPower: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ export const Module6OscillatorsPower: React.FC = () => {
         badge="CHAPTER 06 · 555 定时器、晶振与线性/开关电源"
         title="振荡器条件、NE555 全引脚、皮尔斯晶振与电源全链设计"
         subtitle="从小白认识方波周期与占空比开始，手算 1Hz NE555 闪灯与皮尔斯晶振 22pF，对比 LDO 与 Buck 效率发热差异，从零走完 220V→5V 线性电源全链。"
-        sources={['Scherz Ch.10 振荡器与定时器', 'Scherz Ch.11 稳压器与电源']}
+        sources={['Scherz Ch.3 电池/变压器/保险丝', 'Scherz Ch.10 振荡器与定时器', 'Scherz Ch.11 稳压器与电源']}
       />
 
       <ChapterToc
@@ -23,6 +24,8 @@ export const Module6OscillatorsPower: React.FC = () => {
           { id: 'sec-3', label: '6.3 皮尔斯晶振电路详析' },
           { id: 'sec-4', label: '6.4 线性电源全链设计例题' },
           { id: 'sec-5', label: '6.5 Buck/Boost 开关电源拓扑' },
+          { id: 'sec-6', label: '6.6 电池化学体系、C 倍率与串并联' },
+          { id: 'sec-7', label: '6.7 变压器原理、阻抗匹配与保险丝保护' },
         ]}
       />
 
@@ -303,6 +306,151 @@ export const Module6OscillatorsPower: React.FC = () => {
             开关电源虽凉快省电，但存在几十毫伏的开关纹波。精密仪器或音频板最经典的供电架构是：<strong>12V 输入 → Buck 高效降压到 4.0V/5.0V（省掉 80% 热量）→ 后级再接一颗超低噪声 LDO 稳压到 3.3V</strong>，兼顾效率与极致纯净！
           </p>
         </BookCallout>
+      </section>
+
+      {/* 6.6 */}
+      <section id="sec-6" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.6 电池化学体系、容量 C 倍率与串并联法则（Scherz 3.2）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          便携设备离开插座后，全靠电池或超级电容撑腰。画电池供电原理图时最常忽略三件事：<strong>单体标称电压不同</strong>（1.2V 镍氢 4 节串联只有 4.8V，代替不了 6V 碱性电池）、<strong>电池有内阻</strong>（大电流瞬间会把端电压拉垮让单片机复位）、以及<strong>锂电池必须配备保护电路与专用限压充电芯片</strong>。
+        </p>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">常见一次电池 / 二次电池 / 超级电容对比（Scherz 3.2.3–3.2.4）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">体系与分类</th>
+                <th className="py-1.5 pr-3">单体标称电压</th>
+                <th className="py-1.5 pr-3">充放电特性</th>
+                <th className="py-1.5">实战选型与避坑要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['碱性电池 (一次)', '1.5 V', '轻载续航长，重负载电压掉得快', '便宜通用；1A 大电流时 AA 碱性仅撑约 0.8 小时'],
+                ['一次锂电池 (如 CR2032)', '3.0 V', '电压平坦，自放电极低（可存 ~10 年）', '最适合主板 RTC 实时时钟备份、烟雾报警器'],
+                ['锂-二硫化铁 Li-FeS₂ (一次)', '1.5 V', '耐低温、重负载（1A 可用 ~2.1h）且更轻', '可直接替代高耗电设备里的 AA 碱性电池'],
+                ['密封铅酸 SLA (二次)', '2 V/格 (6V/12V)', '恒压限压充电，月自放电仅 ~5%', '汽车/UPS 备用；绝不能亏电久放（会硫化报废）'],
+                ['镍镉 NiCd (二次)', '1.2 V', '恒流充电（慢充 C/10），耐过充但有记忆效应', '正极活性物质耐大电流，含重金属镉已逐步淘汰'],
+                ['镍氢 NiMH (二次)', '1.2 V', '能量密度比 NiCd 高 30–40%，记忆效应轻', 'AA 常见 2300mAh；充电需检测温度/ΔV 拐点停充'],
+                ['锂离子 / 锂聚 Li-ion (二次)', '3.6–3.7 V (满电 4.2V)', '高能量密度、无记忆效应；1C 充电约 3 小时', '正极铝箔涂钴酸锂等、负极铜箔涂石墨；必须配保护板/BMS，禁止涓流浮充！'],
+                ['超级电容 (EDLC)', '约 2.7 V / 5.5V 模组', '电压随电量线性跌落到 0，极速充放数万次', '自放电较大；适合短时掉电保存或与电池并联扛脉冲大电流'],
+              ].map(([n, v, c, tip]) => (
+                <tr key={n} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{n}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{v}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{c}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{tip}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="technical-card p-5 space-y-2">
+          <h3 className="font-semibold text-base">电池串联 vs 并联：电压和容量各自怎么变？（Scherz 3.2）</h3>
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+            原理图画电池符号时记住：<strong>长竖线代表正极（+），短粗线代表负极（−）</strong>。多节电池串联抬高总电压，并联叠加总容量。
+          </p>
+          <div className="rounded-lg border p-3" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}>
+            <BatterySeriesParallelSvg />
+          </div>
+        </div>
+
+        <FormulaBox
+          title="电池续航时间、C 倍率与内阻端电压公式（Scherz 3.2.5–3.2.6）"
+          formula="t(h) ≈ 容量(mAh) / 负载电流(mA)   |   1C 电流(A) = 容量(Ah)   |   V_load = V_oc × R_load / (R_in + R_load)"
+          vars={[
+            'C 倍率：比如 1000mAh 电池以 2C 放电就是 2000mA（约 0.5h 放完）；以 0.2C 放电就是 200mA（约 5h 放完）',
+            'V_oc 为开路电压，R_in 为电池内阻（新 AA 碱性约 0.1–0.15Ω，9V 方块碱性约 1–2Ω，越放空内阻越大）',
+          ]}
+        />
+
+        <WorkedExample
+          number="6.5"
+          title="估算电池续航与 9V 电池内阻带载塌陷（Scherz 3.2 书中参数）"
+          problem="（1）用一节 1800mAh 电池给平均耗电 120mA 的电路供电，理想能用几小时？（2）一节 9V 碱性电池内阻 R_in = 2Ω，分别接入 50Ω 轻负载和 10Ω 重负载时，实际端子电压跌成多少？"
+          steps={[
+            '（1）理想续航计算：t = 1800 mAh ÷ 120 mA = 15 小时（大电流或低温下实际容量缩水，工程常按 70%–80% 折减估算 ≈ 11–12 小时）。',
+            '（2）接入 50Ω 负载时：电流 I = 9V ÷ (2Ω + 50Ω) ≈ 0.173A；输出端电压 V_load = 9V × 50 ÷ 52 ≈ 8.65 V（压降 0.35V）。',
+            '（2）改接 10Ω 负载时：电流 I = 9V ÷ (2Ω + 10Ω) = 0.75A；输出端电压暴跌到 V_load = 9V × 10 ÷ 12 = 7.50 V！',
+            '此时电池内部自身白白消耗热量 P_in = I² × R_in = 0.75² × 2 = 1.125W，不仅电量迅速榨干，电池还会严重发烫！',
+          ]}
+          takeaway="小体积 9V 层叠方块电池内阻高达 1–2Ω，千万别拿它直接带电机或大功率发射模块；大电流供电优先选低内阻锂电或并联磷酸铁锂/AA 电池组。"
+        />
+      </section>
+
+      {/* 6.7 */}
+      <section id="sec-7" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.7 变压器原理、阻抗匹配与保险丝安全保护（Scherz 3.8–3.9）
+        </h2>
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          变压器靠<strong>变化的磁通</strong>在初级和次级绕组间传递能量，因此<strong>只能用于交流电（或开关脉冲），绝不能长时间直接通直流电</strong>（直流没有磁通变化，线圈电阻极小会立刻过流烧毁）。保险丝和断路器则是整机的最后一道安全防线——家里墙插 16A 空气开关只保护墙壁电线，绝不会管你桌面电路板冒烟！
+        </p>
+
+        <FormulaBox
+          title="理想变压器电压、电流与阻抗反射三大比值公式（Scherz 3.8.1）"
+          formula="V_S / V_P = N_S / N_P   |   I_S / I_P = N_P / N_S   |   Z_P = (N_P / N_S)² × Z_S"
+          vars={[
+            'N_P / N_S：初级与次级匝数；同名端黑点画在同一侧表示初/次级同相（0°），反侧则反相 180°',
+            '实用口诀：匝比 1:a 时，电压比 1:a、电流比 a:1、阻抗折算比 1:a²（实际效率约 65%–99%）',
+          ]}
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>常见变压器分类与原理图细节（3.8）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>EI 叠片铁芯 vs 环形变压器：</strong>硅钢叠片抑制涡流；环形变压器漏磁少、嗡嗡声小、体积重量约只有同功率 EI 的一半，效率可达 ~95%。</li>
+              <li><strong>铁粉芯 / 铁氧体：</strong>高频开关电源（几十 kHz–MHz）必须用高阻铁氧体磁芯，工频铁芯一上高频立刻发烫。</li>
+              <li><strong>中心抽头 (Center Tap)：</strong>如 18V-0-18V 次级，配桥式整流就能一次输出对称 ±12V 给运放供电。</li>
+              <li><strong>隔离变压器 vs 自耦调压器 (Variac)：</strong>Variac 只有一个共用绕组<strong>没有任何隔离</strong>！维修带电“热底盘”设备时，<strong>1:1 隔离变压器必须接在调压器前面</strong>。</li>
+            </ul>
+          </div>
+
+          <div className="technical-card p-4 space-y-1.5">
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>保险丝 F / T 选型与火线位置铁律（3.9）</div>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>快熔型 (F) vs 慢熔延时型 (T)：</strong>快熔适合娇贵半导体；电机启动和大滤波电容上电有几倍瞬间浪涌，必须选<strong>慢熔型（T）</strong>防开机误熔断。</li>
+              <li><strong>1.5 倍选型经验：</strong>额定电流 ≈ 正常工作电流 × 1.5（如 5×20mm 玻璃管、汽车插片或 USB 口常见的 <strong>PPTC 自恢复保险丝</strong>）。</li>
+              <li><strong>交流直流耐压不能混用：</strong>直流电弧不会过零自灭，普通 AC 保险丝直接用于高压直流可能拉弧炸裂。</li>
+              <li><strong>强电位置铁律：</strong>单相交流保险丝<strong>必须串联在火线（L）最前端入口，开关之前</strong>；现代安全规范禁止在零线（N）单独放熔断器（双线同时断开需用联动双极断路器）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <WorkedExample
+          number="6.6"
+          title="变压器升压计算与扬声器阻抗匹配（Scherz 3.8 书中例）"
+          problem="（1）一只初级 200 匝、次级 1200 匝的变压器，初级接入 120V AC、次级电流 0.10A，求次级电压与初级理想电流。（2）某音频功放级最佳负载为 Z_P = 500Ω，而喇叭只有 Z_S = 8Ω，音频匹配变压器匝比应是多少？"
+          steps={[
+            '（1）电压按匝数比正比例放大：V_S = 120V × (1200 / 200) = 120 × 6 = 720 V AC（升压变压器）。',
+            '（1）功率守恒决定电流按匝比反比例变化：I_P = I_S × (N_S / N_P) = 0.10A × 6 = 0.60 A（实际还要加上空载励磁电流）。',
+            '（2）阻抗匹配公式：N_P / N_S = √(Z_P / Z_S) = √(500 / 8) = √62.5 ≈ 7.91，工程取约 8:1 降压音频变压器即可让功放发挥最大输出功率！',
+          ]}
+          takeaway="画变压器原理图时，务必标出同名端黑点、铁芯两道竖线（空心射频变压器不画竖线）、绕组电压与 VA 视在功率额定值。"
+        />
+
+        <WorkedExample
+          number="6.7"
+          title="0.8A 电机设备怎么选保险丝、画在哪里？（Scherz 3.9）"
+          problem="一台 220V AC 小型电钻/电机设备，稳态工作电流 0.8A，启动瞬间有较大冲击电流。请确定保险丝规格并在原理图标注正确串联位置。"
+          diagram={
+            <div className="rounded-lg border p-3" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}>
+              <FusePlacementSvg />
+            </div>
+          }
+          steps={[
+            '按 1.5 倍工程留余原则计算额定电流：0.8A × 1.5 = 1.2 A，向上圆整到标准规格 1.25 A（或 1.5 A）。',
+            '因为电机启动有约 1 秒以内的浪涌冲击电流，选慢熔（延时）型“T”，耐压选 ≥ 250V AC（常用 5×20mm 玻璃管或陶瓷管，在图纸旁标全“F1 1.25A T 250V”）。',
+            '对照上图：必须串联在火线（L）电源插座入口第一站（开关和变压器之前）；如果误装在零线（N）上，即使故障熔断，整台机器内部电路依然对着大地带着致命 220V 电压！',
+          ]}
+          takeaway="故障短路时电流飙升几十上百倍，发热量 P = I²R 会成千上万倍暴涨；选对“电流 × 1.5 倍 + F/T 特性 + 火线最前端”才算真正保护电路。"
+        />
       </section>
 
       <FaqList
