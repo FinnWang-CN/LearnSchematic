@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react';
 import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { DigitalPitfallsLab } from '../components/diagrams/DigitalPitfallsLab';
+import { Ex81I2cPullupWaveSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module8DigitalPitfalls: React.FC = () => {
   return (
@@ -75,6 +76,20 @@ export const Module8DigitalPitfalls: React.FC = () => {
       {/* 8.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">8.2 剖开芯片看本质：四大「致命坑」交互实验室</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-3.5 space-y-1">
+            <div className="font-bold" style={{ color: 'var(--accent-cobalt)' }}>推挽输出（Push-Pull）= 双人硬拽</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              内部上面有一颗开关管接 VCC（负责拉高），下面有一颗开关管接 GND（负责拉低）。平时干脆利落、带载力强；但如果把两颗推挽输出直连，一个拉高、一个拉低，直接内部死短路烧芯片！
+            </p>
+          </div>
+          <div className="technical-card p-3.5 space-y-1">
+            <div className="font-bold" style={{ color: 'var(--accent-emerald)' }}>开漏输出（Open-Drain）= 下拉弹簧门</div>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              芯片刻意拔掉了上面的开关管，只剩下面一根下拉管：只能主动把线扯到 0V，想输出高电平时只能“松手”——如果外面忘了接上拉电阻这根“回弹弹簧”，总线就永远悬在空中爬不上高电平！
+            </p>
+          </div>
+        </div>
         <DigitalPitfallsLab />
 
         <BookCallout source="Scherz 12.4.7 & 12.4.9 · Open-Collector / Logic Interfacing">
@@ -105,6 +120,7 @@ export const Module8DigitalPitfalls: React.FC = () => {
           number="8.1"
           title="计算 3.3V / 400kHz I²C 总线的合理上拉电阻范围"
           problem="系统供电 VDD = 3.3V，跑 400kHz 快速模式（允许最大上升时间 t_r = 300ns），板子上挂了 3 个芯片估算总线电容 C_bus = 100pF。求上拉电阻 Rp 的合法区间！"
+          diagram={<Ex81I2cPullupWaveSvg />}
           steps={[
             '下限 Rp_min（防止拉低电流超过 3mA 烧管/抬高低电平）：Rp_min = (3.3V - 0.4V) / 0.003A = 2.9V / 3mA = 967 Ω（所以至少选 ≥ 1kΩ）。',
             '上限 Rp_max（保证 RC 在 300ns 内充过逻辑 1 门槛）：Rp_max = 300×10⁻⁹ s / (0.8473 × 100×10⁻¹² F) ≈ 3,540 Ω（3.5kΩ）。',

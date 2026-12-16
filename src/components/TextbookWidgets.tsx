@@ -69,9 +69,10 @@ export const WorkedExample: React.FC<{
   number: string;
   title: string;
   problem: string;
+  diagram?: React.ReactNode;
   steps: string[];
   takeaway: string;
-}> = ({ number, title, problem, steps, takeaway }) => (
+}> = ({ number, title, problem, diagram, steps, takeaway }) => (
   <div
     className="rounded-xl border p-4 sm:p-5 my-4 space-y-3"
     style={{
@@ -95,6 +96,18 @@ export const WorkedExample: React.FC<{
       <strong>题目条件：</strong>
       {problem}
     </p>
+
+    {diagram && (
+      <div
+        className="rounded-lg border p-3 space-y-1.5"
+        style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
+      >
+        <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+          配套电路 / 原理示意图：
+        </div>
+        {diagram}
+      </div>
+    )}
 
     <div
       className="p-3 rounded-lg border space-y-1.5 text-xs leading-relaxed"

@@ -11,6 +11,13 @@ import {
 import { VoltageDividerLab } from '../components/diagrams/VoltageDividerLab';
 import { WireAndGroundDemo } from '../components/diagrams/WireAndGroundDemo';
 import { GoodVsBadSchematic } from '../components/diagrams/GoodVsBadSchematic';
+import {
+  Ex11OhmsBurnSvg,
+  Ex12MixedResistorsSvg,
+  Ex13LoadedDividerSvg,
+  Ex14AdcDividerSvg,
+  Ex17ThermalModelSvg,
+} from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module1Basics: React.FC = () => {
   return (
@@ -204,6 +211,7 @@ export const Module1Basics: React.FC = () => {
           number="1.1"
           title="欧姆定律入门：12V 接 100Ω 电阻会烧毁吗？（Scherz 2.12 Fig 2.39）"
           problem="你手里只有一套常见的 1/4W (0.25W) 直插色环电阻包。如果顺手拿一颗 100Ω 电阻直接横跨接在 12V 汽车电瓶正负极之间，流过它的电流是多少？这颗 1/4W 电阻会怎样？"
+          diagram={<Ex11OhmsBurnSvg />}
           steps={[
             '第一步（由欧姆定律求电流）：已知两端电压 V = 12V，电阻 R = 100Ω，则 I = V ÷ R = 12V ÷ 100Ω = 0.12 A = 120 mA。',
             '第二步（求电阻实时发热功率）：P = V × I = 12V × 0.12A = 1.44 W（或者直接用 P = V² / R = 144 / 100 = 1.44 W）。',
@@ -250,6 +258,7 @@ export const Module1Basics: React.FC = () => {
           number="1.2"
           title="混联电阻网络的逐层化简与分流交叉验证（Scherz 2.12.4）"
           problem="一个 12V 直流电源先串联一颗 R1 = 2kΩ 电阻到达节点 A，节点 A 之后分出两条并联支路分别通过 R2 = 3kΩ 和 R3 = 6kΩ 回到 GND。求总电流 I_total、节点 A 电压 VA 以及 R3 支路分得的电流 I3。"
+          diagram={<Ex12MixedResistorsSvg />}
           steps={[
             '先把并联的后半段化简成等效电阻 R23 = (3kΩ × 6kΩ) / (3kΩ + 6kΩ) = 18 / 9 = 2kΩ。',
             '此时电路简化为 R1 (2kΩ) 与 R23 (2kΩ) 串联：总电阻 R_total = 2kΩ + 2kΩ = 4kΩ。',
@@ -420,6 +429,7 @@ export const Module1Basics: React.FC = () => {
           number="1.3"
           title="定量算清带载塌陷：为什么不能用分压给负载供电？（Scherz 2.12.5）"
           problem="用两颗相等的 R1 = 1kΩ、R2 = 1kΩ 把 Vin = 10V 直流电分压成 5.0V，然后尝试接上一个等效阻抗为 R_L = 1kΩ 的小负载。实际加到负载两端的电压还剩多少？误差有多大？"
+          diagram={<Ex13LoadedDividerSvg />}
           steps={[
             '空载时（未接负载）：Vout_空载 = 10V × 1kΩ / (1kΩ + 1kΩ) = 5.00 V。',
             '接上负载 R_L = 1kΩ 后，R2 与 R_L 并联形成新的等效下桥：R2_eff = (1kΩ × 1kΩ) / (1kΩ + 1kΩ) = 500 Ω（0.5 kΩ）。',
@@ -433,6 +443,7 @@ export const Module1Basics: React.FC = () => {
           number="1.4"
           title="实战设计：为 100kΩ 输入阻抗的 ADC 采集 12V 汽车电瓶电压"
           problem="STM32 单片机的 ADC 脚最高只能测 3.3V，内部等效对地输入阻抗约 R_load = 100kΩ。请设计一个分压器把 12V 降到 3.0V 送入 ADC，并保证带载塌陷误差小于 1%！"
+          diagram={<Ex14AdcDividerSvg />}
           steps={[
             '目标空载比例：R2 / (R1 + R2) = 3.0V / 12V = 1 / 4，即需要 R1 = 3 × R2。',
             '防塌陷黄金“10倍刚度法则”（Scherz 2.12.5）：下分压电阻 R2 必须至少比后级负载 R_load 小 10 倍以上！这里 R_load = 100kΩ，所以 R2 必须 ≤ 10kΩ（若要求误差 <1%，则按 100 倍原则取 1kΩ）。',
@@ -550,6 +561,7 @@ export const Module1Basics: React.FC = () => {
           number="1.7"
           title="核算 7805 稳压芯片是否必须加装散热片（Scherz 2.8.1）"
           problem="夏天气温较高，封闭塑料盒内环境温度 TA = 45°C。TO-220 封装的 7805 稳压芯片内部散发功率 P = 3.5W，其不加散热片时的自然散热热阻 RθJA = 65°C/W；若加一块铝散热片（RθJC = 5°C/W，导热硅脂 RθCS = 1°C/W，散热片 RθSA = 10°C/W），结果如何？"
+          diagram={<Ex17ThermalModelSvg />}
           steps={[
             '裸奔不装散热片时：结温 TJ = 45°C + 3.5W × 65°C/W = 45 + 227.5 = 272.5°C！芯片瞬间触发过热关断或直接烧脱焊锡。',
             '加装散热片后总热阻 = 5 + 1 + 10 = 16°C/W。',

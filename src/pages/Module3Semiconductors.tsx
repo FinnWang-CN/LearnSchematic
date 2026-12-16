@@ -2,6 +2,8 @@ import React from 'react';
 import { BookCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, WorkedExample } from '../components/TextbookWidgets';
 import { TransistorSwitchLab } from '../components/diagrams/TransistorSwitchLab';
+import { PmosReverseProtectSvg } from '../components/diagrams/BeginnerConceptDiagrams';
+import { Ex31ZenerRegulatorSvg, Ex32NpnSwitchSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module3Semiconductors: React.FC = () => {
   return (
@@ -135,6 +137,7 @@ export const Module3Semiconductors: React.FC = () => {
           number="3.1"
           title="完整设计一个 12V → 5.1V 齐纳稳压参考源（Scherz 4.2.7）"
           problem="输入电压 Vin 在 11V~14V 之间波动，需要利用一颗 5.1V / 0.5W 齐纳稳压管（要求维持稳定工作的最小齐纳电流 Iz_min = 5mA）向后级负载提供 I_load = 15mA 电流。串联限流电阻 R 该选多大？"
+          diagram={<Ex31ZenerRegulatorSvg />}
           steps={[
             '最坏欠压情况（Vin = 11V）：电阻 R 必须同时供应负载 15mA 和齐纳管保底 5mA，即总电流 I_total ≥ 20mA。因此最大允许阻值 R_max = (11V - 5.1V) / 0.020A = 295 Ω。',
             '最坏过压且空载情况（Vin = 14V, I_load = 0mA）：所有电流全部灌进齐纳管！为保证齐纳管不超过 0.5W（最大安全电流 Iz_max = 0.5W / 5.1V ≈ 98mA，取 70mA 留余量），最小阻值 R_min = (14V - 5.1V) / 0.070A = 127 Ω。',
@@ -149,8 +152,36 @@ export const Module3Semiconductors: React.FC = () => {
       <section id="sec-3" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">3.3 三极管 BJT 三大工作区、放大组态与饱和开关计算（Scherz 4.3.2）</h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          很多初学者只背过 <span className="font-mono-tech">IC = β · IB</span>，却不知道这个公式只在<strong>线性放大区</strong>成立！在原理图里把三极管当开关用时，必须让它彻底进入<strong>深饱和区</strong>（CE 压降降到 ~0.2V 不怎么发热）。
+          <strong>零基础“电控水龙头”类比：</strong>普通开关需要人手去掰，而<strong>三极管（BJT）</strong>和 <strong>MOSFET</strong> 就是“用单片机微弱电信号去拧开大电流阀门的电子水龙头”！
+          很多初学者只背过 <span className="font-mono-tech">IC = β · IB</span>，却不知道这个公式只在<strong>线性放大区</strong>成立；在原理图里把三极管当开关用时，必须让它彻底进入<strong>深饱和区</strong>（CE 压降降到 ~0.2V 不怎么发热）。
         </p>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">小白必分清：三极管 (BJT) vs 场效应管 (MOSFET) 怎么选？</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">对比维度</th>
+                <th className="py-1.5 pr-3">三极管 BJT (如 S8050 / 2N2222)</th>
+                <th className="py-1.5">MOSFET (如 AO3400 / IRF540)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['靠什么拧开阀门？', '靠持续喂入基极“电流 IB”控制（电流驱动型）', '靠在栅极加“电压 VGS”控制（电压驱动型，栅极绝缘几乎不耗电流！）'],
+                ['导通后的压降/发热', '固定存在 ~0.2V 饱和压降，跑 5A 就白白发热 1W', '导通变成几毫欧小电阻 RDS(on)，跑 5A 发热可低至 0.2W 冰凉！'],
+                ['三个引脚叫法', '基极 B（控制）、集电极 C、发射极 E', '栅极 G（控制）、漏极 D、源极 S'],
+                ['小白怎么选？', '小电流指示灯、蜂鸣器（<300mA），便宜皮实好算', '大电流电机、LED 灯带、电池防反接、开关电源（≥0.5A 必选！）'],
+              ].map(([dim, bjt, mos]) => (
+                <tr key={dim} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{dim}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{bjt}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{mos}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
@@ -171,6 +202,7 @@ export const Module3Semiconductors: React.FC = () => {
           number="3.2"
           title="计算 MCU 3.3V 引脚驱动 NPN 三极管彻底饱和导通的基极电阻 Rb"
           problem="要用 3.3V 单片机 IO 口驱动一颗 NPN 三极管（如 2N2222 / S8050，手册查得最小直流放大倍数 β_min = 100）去点亮需要 I_C = 100mA 的大功率红外灯板。求基极电阻 Rb 应该取多大？"
+          diagram={<Ex32NpnSwitchSvg />}
           steps={[
             '临界饱和基极电流：IB_min = IC / β_min = 100mA / 100 = 1.0 mA。',
             '引入工程“3 倍过驱动安全系数”（防止芯片温漂或器件分散性导致处于半饱和发热区）：取目标基极电流 IB = 3 × 1.0mA = 3.0 mA（也在 MCU 单个 IO 口安全输出电流以内）。',
@@ -199,6 +231,8 @@ export const Module3Semiconductors: React.FC = () => {
             </p>
           </div>
         </div>
+
+        <PmosReverseProtectSvg />
 
         <TransistorSwitchLab />
       </section>

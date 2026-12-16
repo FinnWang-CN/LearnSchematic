@@ -2,6 +2,8 @@ import React from 'react';
 import { BookCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { Timer555AndPowerLab } from '../components/diagrams/Timer555AndPowerLab';
+import { BuckBoostTopologySvg } from '../components/diagrams/BeginnerConceptDiagrams';
+import { Ex61LinearPowerChainSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module6OscillatorsPower: React.FC = () => {
   return (
@@ -45,7 +47,8 @@ export const Module6OscillatorsPower: React.FC = () => {
       <section id="sec-2" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.2 经典神片 NE555：8 个引脚定义与单稳态/无稳态应用（Scherz 10.2）</h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          NE555 内部用 3 颗 5kΩ 电阻切出 <code>1/3 Vcc</code> 与 <code>2/3 Vcc</code> 门槛，支持宽至 <code>4.5V~16V</code> 供电且输出脚（Pin 3）能直接拉灌高达 <code>200mA</code> 电流！背熟它的 8 个引脚，看到任何 555 原理图都不怵：
+          NE555 内部用 3 颗 5kΩ 电阻切出 <code>1/3 Vcc</code> 与 <code>2/3 Vcc</code> 门槛，支持宽至 <code>4.5V~16V</code> 供电且输出脚（Pin 3）能直接拉灌高达 <code>200mA</code> 电流！
+          <strong>先认准方波的两个核心词：</strong>方波完整闪一次的时间叫<strong>周期 T</strong>，1 秒闪几次叫<strong>频率 f = 1/T</strong>，而高电平亮起时间占整圈的比例叫<strong>占空比（Duty = t_high / T）</strong>——例如占空比 20% 就是亮 20% 时间、灭 80% 时间（用来控制 LED 亮度或电机转速）。背熟它的 8 个引脚，看到任何 555 原理图都不怵：
         </p>
 
         <div className="technical-card p-4 overflow-x-auto">
@@ -151,6 +154,7 @@ export const Module6OscillatorsPower: React.FC = () => {
           number="6.1"
           title="从零设计一台输出 5.0V / 0.5A 的线性稳压电源（Scherz 11.6–11.7）"
           problem="需要用 220V/50Hz 交流电通过“工频变压器 → 全波整流桥 → 滤波大电容 → 7805 稳压芯片”输出干净的 5V/0.5A 直流。请依次确定变压器次级电压、滤波电容最小值与 7805 散热需求！"
+          diagram={<Ex61LinearPowerChainSvg />}
           steps={[
             '确定 7805 最低输入底线：7805 要求输入电压在任何纹波谷底都不能低于 7.2V（最小压差 2.2V）。',
             '选择变压器次级 RMS 电压：如果选 9V AC 变压器，整流峰值 Vp = 9 × 1.414 = 12.7V；减去全波整流桥两颗硅二极管压降 1.4V，空载直流峰值到达 11.3V（高于 7.2V 约 4.1V 余量）。',
@@ -164,6 +168,7 @@ export const Module6OscillatorsPower: React.FC = () => {
       {/* 6.5 */}
       <section id="sec-5" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.5 高效开关电源三大拓扑与“Buck + LDO”黄金架构（Scherz 11.8）</h2>
+        <BuckBoostTopologySvg />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
             <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>Buck 降压 (Vout = D·Vin)</div>

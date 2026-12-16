@@ -2,6 +2,7 @@ import React from 'react';
 import { DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { WheatstoneBridgeLab } from '../components/diagrams/WheatstoneBridgeLab';
+import { Ex41LedSeriesVsParallelSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module4OptoSensors: React.FC = () => {
   return (
@@ -69,6 +70,7 @@ export const Module4OptoSensors: React.FC = () => {
           number="4.1"
           title="用 12V 直流电源串联点亮 3 颗高亮度白光 LED（Scherz 5.3.4）"
           problem="每颗高亮度白光 LED 正向压降 Vf = 3.2V，额定工作电流 If = 20mA (0.02A)。需要用 12V 适配器驱动 3 颗串联，请计算限流电阻与功耗。"
+          diagram={<Ex41LedSeriesVsParallelSvg />}
           steps={[
             '3 颗串联总压降 = 3 × 3.2V = 9.6V（留给电阻的压降 = 12V - 9.6V = 2.4V）。',
             '限流电阻 R = 2.4V / 0.020A = 120 Ω（刚好是标准 E12 阻值！）。',
@@ -190,6 +192,13 @@ export const Module4OptoSensors: React.FC = () => {
               <li><strong>NTC 分压自热抑制：</strong>分压电阻选大一点（如 10kΩ）且仅在采集瞬间用 MCU IO 供电，平时断电省电不自热。</li>
             </ul>
           </div>
+        </div>
+
+        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)' }}>
+          <strong style={{ color: 'var(--accent-cobalt)' }}>小白融会贯通：传感器怎么把温度/光线变成单片机能读的电压？</strong>
+          <p className="mt-1" style={{ color: 'var(--text-secondary)' }}>
+            光敏电阻（LDR）和 NTC 热敏电阻自己不会输出电压——它们只是<strong>阻值会随环境变化的可变电阻</strong>！在原理图里，只要把一颗 10kΩ 固定电阻和一颗 10kΩ NTC 热敏电阻串联接在 3.3V 与 GND 之间，中间抽头进 ADC：这本质上就是<strong>第 1 章学过的分压器</strong>（温度升高 → NTC 阻值变小 → 下桥分压变低 → 单片机读取电压就能算出温度）！
+          </p>
         </div>
 
         <WheatstoneBridgeLab />

@@ -2,6 +2,8 @@ import React from 'react';
 import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, WorkedExample } from '../components/TextbookWidgets';
 import { HBridgeMotorLab } from '../components/diagrams/HBridgeMotorLab';
+import { ButtonClampAndMicSvg } from '../components/diagrams/BeginnerConceptDiagrams';
+import { Ex91SpeakerCrossoverSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module9McuMotorsAudio: React.FC = () => {
   return (
@@ -115,6 +117,7 @@ export const Module9McuMotorsAudio: React.FC = () => {
             </p>
           </div>
         </div>
+        <ButtonClampAndMicSvg />
       </section>
 
       {/* 9.3 */}
@@ -184,6 +187,7 @@ export const Module9McuMotorsAudio: React.FC = () => {
           number="9.1"
           title="为 8Ω 高音扬声器设计 2kHz 一阶电容高通分频器（Scherz 15.9）"
           problem="高音喇叭如果直接接到全频功放上，低频大能量声波会烧毁脆弱的高音音圈。已知高音喇叭等效阻抗 R_spk = 8Ω，需要串联一颗无极性薄膜电容把 2kHz 以下的低音挡在外面。求电容容值！"
+          diagram={<Ex91SpeakerCrossoverSvg />}
           steps={[
             '在截止频率 fc = 2000Hz 处，需要电容容抗恰好等于喇叭阻抗 Xc = R_spk = 8Ω。',
             '由容抗公式 Xc = 1 / (2π · fc · C) ⇒ C = 1 / (2 × 3.1416 × 2000Hz × 8Ω) ≈ 9.95 µF。',

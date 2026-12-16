@@ -2,6 +2,8 @@ import React from 'react';
 import { SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { DigitalLogicAndAdcLab } from '../components/diagrams/DigitalLogicAndAdcLab';
+import { ShiftReg74hc595Svg } from '../components/diagrams/BeginnerConceptDiagrams';
+import { Ex71AdcVrefSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module7DigitalLogic: React.FC = () => {
   return (
@@ -67,6 +69,11 @@ export const Module7DigitalLogic: React.FC = () => {
       {/* 7.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">7.3 时序电路核心：建立/保持时间、D 触发器与 74HC595（Scherz 12.6–12.8）</h2>
+        <div className="p-3.5 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
+          <strong style={{ color: 'var(--accent-cobalt)' }}>小白秒懂“组合逻辑”vs“时序逻辑”：</strong>
+          7.2 节的门电路、MUX 译码器都是<strong>组合逻辑</strong>（就像计算器按键，没有记忆，输入一变输出立刻跟着变）；而本节的触发器、计数器、移位寄存器是<strong>时序逻辑</strong>（自带记忆！只听时钟心跳 <code>CLK</code> 的“上升沿 ↑”或“下降沿 ↓”口令才动作，平时输入怎么晃动都稳如泰山）。
+        </div>
+        <ShiftReg74hc595Svg />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
             <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>建立时间 (Setup) 与保持时间 (Hold)</div>
@@ -124,6 +131,7 @@ export const Module7DigitalLogic: React.FC = () => {
           number="7.1"
           title="STM32 12-bit ADC 原始整数读数换算成真实电压，并理解参考源的重要性"
           problem="某 STM32 单片机内置 12-bit ADC，参考电压脚 VREF+ 直接连到了存在 ±50mV 波动的 3.30V 主电源上。某次读取传感器通道寄存器得到整数值 Code = 2048，请问算出来的电压是多少？如果主电源突然跌落到 3.10V 会怎样？"
+          diagram={<Ex71AdcVrefSvg />}
           steps={[
             '12-bit ADC 总共分成 2¹² = 4096 级（数值范围 0 ~ 4095）。',
             '在标准 VREF+ = 3.300V 下：每级最小分辨率 1 LSB = 3.300V / 4096 ≈ 0.806 mV。',

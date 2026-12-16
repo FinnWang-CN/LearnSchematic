@@ -4,6 +4,7 @@ import { BookCallout, DevInsightCallout, SectionHeader } from '../components/Inf
 import { ChapterToc, FaqList } from '../components/TextbookWidgets';
 import { RealSchematicWalkthrough } from '../components/diagrams/RealSchematicWalkthrough';
 import { SpiceAndNetlistDemo } from '../components/diagrams/SpiceAndNetlistDemo';
+import { BreadboardAndProbeSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 
 export const Module10LabTroubleshooting: React.FC = () => {
   return (
@@ -74,6 +75,7 @@ export const Module10LabTroubleshooting: React.FC = () => {
             </ul>
           </div>
         </div>
+        <BreadboardAndProbeSvg />
       </section>
 
       {/* 10.3 */}

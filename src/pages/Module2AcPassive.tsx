@@ -5,6 +5,8 @@ import { RcFilterLab } from '../components/diagrams/RcFilterLab';
 import { ResistorCapDecoderLab } from '../components/diagrams/ResistorCapDecoderLab';
 import { SymbolExplorer } from '../components/diagrams/SymbolExplorer';
 import { SymbolToFootprintDemo } from '../components/diagrams/SymbolToFootprintDemo';
+import { AcSineAndPowerBeerSvg, CapInductorIntuitionSvg } from '../components/diagrams/BeginnerConceptDiagrams';
+import { Ex21RcFilterSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module2AcPassive: React.FC = () => {
   return (
@@ -31,8 +33,10 @@ export const Module2AcPassive: React.FC = () => {
       <section id="sec-1" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">2.1 交流波形要素、RMS 有效值与交流功率三角形（Scherz 2.20–2.28）</h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          交流电（AC）的方向和大小随时间周期性来回摆动。描述一个正弦波需要记住五个关键词：<strong>频率 f (Hz)</strong>、<strong>周期 T = 1/f</strong>、<strong>角频率 ω = 2πf</strong>、<strong>峰值 Vp</strong> 与 <strong>有效值 Vrms</strong>。
+          交流电（AC）的方向和大小随时间周期性来回摆动。描述一个正弦波需要记住五个关键词：<strong>频率 f (Hz，每秒来回摇摆几次，家用市电是 50Hz)</strong>、<strong>周期 T = 1/f (摆完完整一圈的时间，50Hz 对应 20ms)</strong>、<strong>角频率 ω = 2πf</strong>、<strong>峰值 Vp (最高冲到的山顶)</strong> 与 <strong>有效值 Vrms (与直流同等发热的等价数值)</strong>。
         </p>
+
+        <AcSineAndPowerBeerSvg />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
@@ -92,6 +96,12 @@ export const Module2AcPassive: React.FC = () => {
       <section id="sec-3" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">2.3 电容器深度物理、串并联规则与 RC 滤波实验（Scherz 2.23 & Ch.9）</h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <strong>什么是交流阻抗 Z？</strong>第 1 章的电阻 R 对直流、交流永远一视同仁；但面对电容和电感时，它们阻碍交流电的本领会随着<strong>信号频率 f</strong> 剧烈变化——我们把这种“随频率变化的阻力”统称为<strong>电抗（容抗 Xc 与感抗 Xl）</strong>，和电阻合并后统称<strong>阻抗 Z</strong>。
+        </p>
+
+        <CapInductorIntuitionSvg />
+
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           电容由两块绝缘隔开的平行极板组成，容值 <span className="font-mono-tech">C = ε·A / d</span>（面积越大、间距越薄容值越大），储存能量 <span className="font-mono-tech">E = ½ C·V²</span>，核心电流公式为 <span className="font-mono-tech">I = C · dV/dt</span>——只有电压发生变化时才有电流“穿膜而过”。
           <strong>极易搞混的一条规则：</strong>电容并联时总面积相加（<code>C_total = C1 + C2</code>，越并越大）；串联时极板等效间距变厚（<code>1/C_total = 1/C1 + 1/C2</code>，越串越小，但总耐压提高）——<strong>刚好和电阻完全相反！</strong>
         </p>
@@ -100,8 +110,22 @@ export const Module2AcPassive: React.FC = () => {
 
         <WorkedExample
           number="2.1"
+          title="直观感受“容抗 Xc”：同一颗 10µF 电容在 50Hz 和 10kHz 下的阻力差多大？"
+          problem="拿一颗常用的 10µF 电容，分别接入 f = 50Hz 低频市电信号和 f = 10kHz 高频音频信号中，算一算它的等效容抗 Xc 各是多少欧姆？"
+          steps={[
+            '牢记容抗公式：Xc = 1 / (2π · f · C)，先把 10µF 换算成标准法拉 = 10 × 10⁻⁶ F = 10⁻⁵ F。',
+            '在 50Hz 低频下：Xc = 1 / (2 × 3.1416 × 50 × 10⁻⁵) ≈ 318 Ω（像一颗三百欧电阻一样有一定阻碍）。',
+            '在 10kHz 高频下：频率放大了 200 倍，Xc = 1 / (2 × 3.1416 × 10000 × 10⁻⁵) ≈ 1.59 Ω（几乎等于一根导线短路！）。',
+            '如果是 0Hz 纯直流电，分母为 0 ⟹ Xc = 无穷大（彻底断开）。',
+          ]}
+          takeaway="这组数字最直观解释了电容“隔直流、通高频”的天性：并联到地上时，直流纹丝不动，10kHz 以上的噪声却会沿着 1.59Ω 的近道瞬间泄放掉！"
+        />
+
+        <WorkedExample
+          number="2.2"
           title="用 RC 低通滤波消除传感器上的 50Hz 工频干扰或高频噪声"
           problem="温度传感器输出缓慢变化的直流信号（有用信号频率 < 5Hz），但附近电机带来了 1kHz 以上的高频开关噪声。如果手头有 100nF (0.1µF) 陶瓷电容，应该串联多大的电阻 R 来把截止频率 fc 设为约 16Hz？"
+          diagram={<Ex21RcFilterSvg />}
           steps={[
             '利用截止频率公式 fc = 1 / (2π · R · C) 反推电阻 R = 1 / (2π · fc · C)。',
             '代入数值：R = 1 / (2 × 3.1416 × 16Hz × 0.1×10⁻⁶ F) ≈ 99,472 Ω ≈ 100 kΩ。',

@@ -3,6 +3,7 @@ import { BookCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { OpAmpLab } from '../components/diagrams/OpAmpLab';
 import { SchmittComparatorLab } from '../components/diagrams/SchmittComparatorLab';
+import { Ex51OpAmpNonInvSvg, Ex52SchmittTriggerSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module5AnalogFilters: React.FC = () => {
   return (
@@ -33,6 +34,17 @@ export const Module5AnalogFilters: React.FC = () => {
         </p>
 
         <OpAmpLab />
+
+        <div className="technical-card p-4 space-y-2 text-xs leading-relaxed" style={{ borderLeft: '4px solid var(--accent-cobalt)' }}>
+          <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
+            小白手推一遍：同相放大公式 <span className="font-mono-tech">Vout = (1 + Rf / Rin) · Vin</span> 怎么来的？
+          </div>
+          <ol className="list-decimal list-inside space-y-1" style={{ color: 'var(--text-secondary)' }}>
+            <li><strong>虚短：</strong>负反馈工作正常时，运放拼命把反相脚 <code>−</code> 维持到和同相脚 <code>+</code> 相等，所以 <code>V− = V+ = Vin</code>。</li>
+            <li><strong>虚断 + 分压：</strong>因为 <code>−</code> 引脚内部高阻不吃电流（<code>I− = 0</code>），反馈电阻 <code>Rf</code> 和接地电阻 <code>Rin</code> 恰好组成了一个标准<strong>第 1 章分压器</strong>：<code>V− = Vout × Rin / (Rf + Rin)</code>。</li>
+            <li><strong>合并整理：</strong>把 <code>V− = Vin</code> 代入即可得 <code>Vout = Vin × (Rf + Rin) / Rin = (1 + Rf / Rin) · Vin</code>！是不是一瞬间就不再需要死记硬背了？</li>
+          </ol>
+        </div>
       </section>
 
       {/* 5.2 */}
@@ -69,6 +81,7 @@ export const Module5AnalogFilters: React.FC = () => {
           number="5.1"
           title="将 0~100mV 微弱信号同相放大至 0~3.0V 送给单片机 ADC"
           problem="某压力调理输出范围是 0 ~ 100mV，希望精准放大 30 倍变成 0 ~ 3.0V 喂给单电源 3.3V 的 MCU ADC。请选出标准阻值并说明为什么不能选用老古董 LM741 或普通 LM358！"
+          diagram={<Ex51OpAmpNonInvSvg />}
           steps={[
             '目标放大倍数 Av = 3.0V / 0.1V = 30 倍。使用同相放大公式 Av = 1 + Rf / Rin ⇒ Rf / Rin = 29。',
             '取标准高精度 1% 电阻 Rin = 1.0 kΩ，则 Rf = 29 kΩ（标准 E24 可用 27kΩ+2kΩ 串联，或用 30kΩ 得 31 倍：0~3.1V 留出 0.2V 离 3.3V 安全裕量！）。',
@@ -117,6 +130,7 @@ export const Module5AnalogFilters: React.FC = () => {
           number="5.2"
           title="用三电阻设计同相施密特迟滞比较器（5V 供电，翻转窗口 2.0V ↔ 3.0V）"
           problem="推挽输出比较器供电为 0V~5V，反相输入端固定接 Vref = 2.5V。在输入端通过 R1 接到同相端 +，并在输出端与同相端 + 之间接入正反馈电阻 R2，希望输入上升到 V_TH = 3.0V 翻高，下降到 V_TL = 2.0V 翻低。求 R2 / R1 比值！"
+          diagram={<Ex52SchmittTriggerSvg />}
           steps={[
             '当输出为 0V 时，输入要升到 V_TH = 3.0V 才能把同相端 + 拉到 2.5V：由分压关系 (2.5 - 0) / R2 = (3.0 - 2.5) / R1 ⇒ R2 / R1 = 2.5 / 0.5 = 5。',
             '验算下降阈值：当输出翻高到 5.0V 时，输入要跌到 V_TL 才能使同相端跌回 2.5V：(5.0 - 2.5) / R2 = (2.5 - V_TL) / R1 ⇒ 2.5 / 5 = 2.5 - V_TL ⇒ V_TL = 2.0V！完全对称！',
