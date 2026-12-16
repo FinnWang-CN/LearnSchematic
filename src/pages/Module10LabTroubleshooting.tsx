@@ -1,80 +1,96 @@
 import React from 'react';
 import { ExternalLink, ShieldAlert, Wrench } from 'lucide-react';
 import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
+import { ChapterToc, FaqList } from '../components/TextbookWidgets';
 import { RealSchematicWalkthrough } from '../components/diagrams/RealSchematicWalkthrough';
 import { SpiceAndNetlistDemo } from '../components/diagrams/SpiceAndNetlistDemo';
 
 export const Module10LabTroubleshooting: React.FC = () => {
   return (
-    <div className="space-y-8">
+    <div className="space-y-9">
       <SectionHeader
         badge="CHAPTER 10 · 实验室实测排障、完整原理图与 SPICE"
-        title="从图纸到实物：万用表/示波器实测技巧与完整系统拆图"
-        subtitle="掌握面包板连接规律、示波器 10X 探头防加载秘诀、新板子上电排障 6 步法，并拆解完整 MCU 最小系统与 SPICE 矩阵。"
-        sources={['Scherz Ch.7 实验室与仪器', 'Scherz Ch.2.37 SPICE', '嘉立创开源广场']}
+        title="安全底线、万用表/示波器探头原理、故障排查 SOP 与 SPICE"
+        subtitle="掌握人体触电安全阈与防静电、面包板寄生限制、示波器 AC/DC 耦合及 10X 探头补偿调节、五大常见硬件故障排查树，以及完整最小系统拆解与 SPICE 网表语法。"
+        sources={['Scherz Ch.7 实验室与排障', 'Scherz Ch.2.37 SPICE', '嘉立创开源广场']}
       />
 
-      {/* 10.1 Breadboard & Safety */}
-      <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.1 面包板隐藏连线与实验室安全底线（Scherz 7.1 & 7.2.3）</h2>
+      <ChapterToc
+        items={[
+          { id: 'sec-1', label: '10.1 电气安全阈、ESD 与面包板' },
+          { id: 'sec-2', label: '10.2 万用表与示波器 10X 探头' },
+          { id: 'sec-3', label: '10.3 上电 6 步与五大故障排查表' },
+          { id: 'sec-4', label: '10.4 完整 MCU 原理图交互拆解' },
+          { id: 'sec-5', label: '10.5 SPICE 矩阵与网表语句表' },
+        ]}
+      />
+
+      {/* 10.1 */}
+      <section id="sec-1" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.1 安全阈值、高压电容放电与面包板限制（Scherz 7.1 & 7.2.3）</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
             <div className="flex items-center gap-1.5 font-bold text-sm" style={{ color: 'var(--accent-red)' }}>
               <ShieldAlert className="w-4 h-4" />
-              <span>高压电击与电容储能警示 (7.1)</span>
+              <span>真正要命的是电流，不是电压！(7.1.1)</span>
             </div>
-            <p style={{ color: 'var(--text-secondary)' }}>
-              对人体造成致命威胁的不是电压高低而是<strong>流过心脏的电流（30mA~100mA 交流即可致命）</strong>。Scherz 提醒：测带市电强电板子时应使用<strong>隔离变压器</strong>并养成“单手操作”习惯；哪怕拔了插头，电源里的大容量高压电解电容依然可能存着几百伏电，动手前务必先用大功率电阻放电！
-            </p>
+            <ul className="space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>1 mA (50Hz AC)：</strong>手指微麻；<strong>10–15 mA：</strong>肌肉痉挛无法松手（摆脱极限！）；<strong>50–100 mA：</strong>心室颤动致命！</li>
+              <li><strong>三大保命习惯：</strong>测强电尽量<strong>单手操作</strong>（防止电流从左手经心脏流向右手）；拔电后先用大功率电阻给 400V 高压大电容放电再摸；ESD 防静电手环里串联着一颗 <code>1MΩ</code> 限流电阻保护人体不触电。</li>
+            </ul>
           </div>
 
           <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>免焊面包板内部金属条怎么连通的？(7.2.3)</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>免焊面包板内部怎么连通？高频为什么失灵？(7.2.3)</div>
             <p style={{ color: 'var(--text-secondary)' }}>
-              面包板中间主区是<strong>每 5 个纵向小孔</strong>在背面由一片铜夹子连通，中间被一道鸿沟隔开（专门用来骑跨插 DIP 芯片）；上下两条长条则是<strong>横向整排连通</strong>作正负电源轨。注意：面包板寄生电容约 2–20pF，不适合直接插几十 MHz 高频电路。
+              面包板中间主区<strong>每 5 个纵向小孔</strong>在背后由同一片弹簧铜夹连通，中间凹槽用来跨插 DIP 芯片；上下边栏则是<strong>整排横向连通</strong>作电源轨（注意有些大面包板中间有断点需跳线！）。
+              <br />
+              <strong>局限：</strong>相邻弹簧条间距构成约 <code>2–20pF</code> 寄生电容，插 10MHz 以上晶振或开关电源大电流极易自激失败。
             </p>
           </div>
         </div>
       </section>
 
-      {/* 10.2 Multimeter & Oscilloscope 10X Probe */}
-      <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.2 万用表与示波器“10X 探头”实战必会（Scherz 7.3–7.5.6）</h2>
+      {/* 10.2 */}
+      <section id="sec-2" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.2 万用表铁律与示波器 AC/DC 耦合及 10X 探头校准（Scherz 7.3–7.5.6）</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
             <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>万用表三大铁律 (7.3)</div>
             <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>测电压并联、测电流串联：</strong>千万别在电流档（表笔插在 mA/10A 孔时内部接近 0Ω 直通）直接去戳电源正负极——必烧万用表内部保险丝！</li>
-              <li><strong>测电阻与通断（蜂鸣档）务必先断电：</strong>带电测电阻不仅读数全错，还会损坏表内欧姆档电路。</li>
-              <li><strong>测电压时内阻不是无穷大：</strong>普通数字万用表内阻 10MΩ，测 10MΩ 超高阻电路会有观察者误差。</li>
+              <li><strong>电压并联、电流串联：</strong>千万别把插在 <code>mA / 10A</code> 孔的表笔直接戳到电源正负极——电流档内部是 <code>0.01Ω</code> 分流器，当场爆保险丝甚至炸表！</li>
+              <li><strong>测电阻/蜂鸣通断务必先断电：</strong>带电测欧姆档不仅数字乱跳，还会灌坏表头。</li>
+              <li><strong>串联二极管档测极性：</strong>正向显示 <code>0.5~0.7V</code>（肖特基 <code>0.2~0.3V</code>），反接显示 <code>OL</code>（超量程）。</li>
             </ul>
           </div>
 
           <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>为什么示波器探头平时一律拨在「10X」挡？(7.5.6)</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>示波器必杀技：10X 探头与 AC 耦合测纹波 (7.4–7.5)</div>
             <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>1X 挡的隐患：</strong>探头线缆自身带 ~100pF 寄生电容且输入阻抗仅 1MΩ，你一戳 22pF 的晶振脚，晶振立刻停振，方波高频边沿全被吃成圆弧！</li>
-              <li><strong>10X 挡的智慧：</strong>探头内串联 9MΩ 电阻与微调补偿电容，把总输入阻抗抬高到 <strong>10MΩ</strong>、输入电容压低到 ~12pF，大幅降低对被测电路的影响（记得同时在示波器菜单里把通道衰减也设成 10X 才不会读数差十倍）。</li>
-              <li><strong>接地夹大忌：</strong>台式示波器探头的黑色鳄鱼夹是<strong>直接连市电大地</strong>的，绝不能随便夹在非隔离市电带电节点上，否则直接炸机跳闸！</li>
+              <li><strong>为什么常驻 10X 挡？</strong>1X 探头线有 ~100pF 大电容与 1MΩ 阻抗，搭上 22pF 晶振直接熄火；10X 靠内部 9MΩ 电阻与补偿电容把阻抗拉高到 <strong>10MΩ</strong>、电容压到 ~12pF！</li>
+              <li><strong>探头校准方波：</strong>把探头勾到示波器自带 1kHz 校准方波端子，用塑料起子拧探头小孔里的微调电容：<strong>过补偿会出现尖刺、欠补偿变圆角</strong>，调到方方正正平顶为止！</li>
+              <li><strong>AC 耦合绝招：</strong>想看 5V 电源上叠加的 30mV 高频纹波？DC 耦合下放大倍数一拉高波形就飞出屏幕了——切到 <strong>AC 耦合</strong>瞬间滤掉 5V 直流偏置，直接把毫伏级纹波放大到屏幕正中央！</li>
+              <li><strong>接地鳄鱼夹大忌：</strong>台式示波器接地夹直接连通电源插头大地！绝不能随便夹在非隔离 220V 市电热地端！</li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* 10.3 Troubleshooting 6 Steps */}
-      <section className="space-y-4">
+      {/* 10.3 */}
+      <section id="sec-3" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold flex items-center gap-2">
           <Wrench className="w-5 h-5" style={{ color: 'var(--accent-cobalt)' }} />
-          <span>10.3 新打样板子到手怎么测？上电排障黄金 6 步法（Scherz 7.2.11）</span>
+          <span>10.3 新板子上电排障 6 步法 & 五大故障症状排查树（Scherz 7.2.11）</span>
         </h2>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           {[
-            ['Step 1 · 断电测短路', '上电前先用万用表蜂鸣档测 5V/3.3V 与 GND 之间是否蜂鸣短路，排除连锡焊错！'],
-            ['Step 2 · 限流供电上电', '用可调直流电源设定安全限流（如 200mA）再通电，若电流瞬间打满立刻断电。'],
-            ['Step 3 · 触感测温 + 查电轨', '轻摸 LDO/芯片是否发烫，依次测量 5V、3.3V、1.8V 电源测试点电压是否精准。'],
-            ['Step 4 · 查复位与晶振心跳', '用示波器看 NRST 复位脚是否已经拉高至 3.3V，10X 探头轻触晶振输出脚看是否有正弦波。'],
-            ['Step 5 · 抓总线波形', '如果程序跑通但传感器没反应，示波器抓 SDA/SCL 看是否有干净高电平与时钟方波。'],
-            ['Step 6 · 分段隔离法', '拿掉或断开外设跳线帽，先保住最小系统跑通点灯，再一块块接回外设定位元凶。'],
+            ['Step 1 · 断电测短路', '上电前先用万用表蜂鸣档测 5V / 3.3V 与 GND 是否短路（正常电容充一下电鸣一声即停，一直长鸣必有连锡！）。'],
+            ['Step 2 · 限流电源上电', '用可调直流电源设置 150~200mA 限流再通电，如电流直接顶死立刻断电，绝不用大功率充电器盲目硬怼！'],
+            ['Step 3 · 测温 + 量电轨', '手背轻触 LDO/MCU 是否烫手，依次量 5V、3.3V、1.8V 测试点电压是否在 ±5% 误差内。'],
+            ['Step 4 · 查复位与心跳', '查 NRST 引脚是否拉高至 3.3V，用 10X 探头轻点晶振脚确认已起振。'],
+            ['Step 5 · 抓总线信号', '示波器抓取 SDA/SCL 或 SPI_SCK，看电平是否能干脆拉低到 0V 和升到 3.3V。'],
+            ['Step 6 · 分段隔离法', '先拆掉或断开外设跳线帽，确保最小系统能烧录点灯，再一块块接回排查元凶。'],
           ].map(([t, d]) => (
             <div key={t} className="technical-card p-3.5 space-y-1">
               <div className="font-bold" style={{ color: 'var(--accent-cobalt)' }}>{t}</div>
@@ -82,10 +98,36 @@ export const Module10LabTroubleshooting: React.FC = () => {
             </div>
           ))}
         </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">硬件调试台五大高频故障快速排查表</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">故障现象</th>
+                <th className="py-1.5">大概率元凶（对照原理图优先查这几处！）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['一通电限流灯红了 / 电源跌到 1V', '正负极钽电容/电解电容焊反、QFN 芯片底下焊锡连锡、三极管/MOS 管 2/3 脚封装映射搞反！'],
+                ['电压正常但芯片瞬间烫得咬手', '5V IO 强行倒灌进 3.3V 引脚、推挽两输出脚软件设成了打架输出、或 LDO 压差×电流严重超标。'],
+                ['ST-Link / J-Link 根本认不到芯片', 'MCU 某个 VDD/VDDA 引脚悬空漏焊、BOOT0 电平接错、NRST 一直被拉低死锁、或 SWDIO/SWCLK 接反。'],
+                ['串口打印全是乱码', '双方波特率没对齐、外部晶振频率与代码宏定义不一致（如板子焊了 12MHz 代码当 8MHz 跑）、或没共地。'],
+                ['ADC 读数剧烈乱跳', '输入信号源阻抗太高未加跟随器/RC 电容、参考电源没滤波被电机干扰、或模拟地数字地乱绕环路。'],
+              ].map(([symp, cause]) => (
+                <tr key={symp} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold" style={{ color: 'var(--accent-red)' }}>{symp}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{cause}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      {/* 10.4 Full MCU Schematic Walkthrough */}
-      <section className="space-y-4">
+      {/* 10.4 */}
+      <section id="sec-4" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.4 综合实战拆图：一张麻雀虽小、五脏俱全的 MCU 控制板原理图</h2>
         <RealSchematicWalkthrough />
 
@@ -106,10 +148,38 @@ export const Module10LabTroubleshooting: React.FC = () => {
         </div>
       </section>
 
-      {/* 10.5 SPICE */}
-      <section className="space-y-4">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.5 电路仿真引擎如何把原理图变成矩阵？SPICE 节点法（Scherz 2.37）</h2>
+      {/* 10.5 */}
+      <section id="sec-5" className="space-y-4 scroll-mt-20">
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.5 电路仿真引擎原理：SPICE 节点矩阵与常用网表语句（Scherz 2.37）</h2>
         <SpiceAndNetlistDemo />
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">看懂后台生成的 SPICE 网表常用指令速查</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">首字母 / 命令</th>
+                <th className="py-1.5 pr-3">含义与写法示例</th>
+                <th className="py-1.5">说明</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono-tech">
+              {[
+                ['R / C / L', 'R1 N1 N2 4.7k  |  C1 N2 0 100n', '首字母定器件类型，中间两列是连接的节点号（0 恒为 GND）。'],
+                ['V / I', 'V1 VCC 0 DC 5V  |  I1 0 N1 10mA', '独立电压源与独立电流源（支持 AC 正弦与 PULSE 方波）。'],
+                ['D / Q / M', 'D1 N1 0 1N4148', '有源半导体器件需在后方引用对应的 .MODEL 物理方程参数。'],
+                ['.OP / .DC', '.OP  |  .DC V1 0 5 0.1', '计算静态直流工作点，或把 V1 从 0V 扫到 5V 看传输曲线。'],
+                ['.AC / .TRAN', '.AC DEC 10 10 1MEG  |  .TRAN 1u 10m', '频率扫描画波特图，或时域瞬态仿真画示波器波形（注意 1兆写 MEG!）。'],
+              ].map(([cmd, ex, desc]) => (
+                <tr key={cmd} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-bold" style={{ color: 'var(--accent-cobalt)' }}>{cmd}</td>
+                  <td className="py-2 pr-3">{ex}</td>
+                  <td className="py-2 font-sans" style={{ color: 'var(--text-secondary)' }}>{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <BookCallout source="Scherz 2.37.2 · Limitations of SPICE" title="原著警钟：仿真全绿，实物仍可能冒烟">
           <p>
@@ -119,9 +189,22 @@ export const Module10LabTroubleshooting: React.FC = () => {
         </BookCallout>
       </section>
 
+      <FaqList
+        items={[
+          {
+            q: '用示波器探头去测串口通信（比如 115200 波特率）时，老是一闪而过抓不住怎么看？',
+            a: '把示波器触发模式（Trigger）从 Auto 改成 Normal（正常单次/边沿触发），设为“下降沿触发”（因为 UART 空闲是高电平，一发数据起始位立刻跌落到 0V），触发电平设在 1.6V，就能稳稳抓死每一帧串口波形！',
+          },
+          {
+            q: '热成像仪或手摸测温发现某颗电阻特别烫，一定说明芯片坏了吗？',
+            a: '不一定，先对照原理图用欧姆定律核算 P = V²/R！有时候只是前人设计选了 0603 封装却让它长期消耗 0.2W 功率，换颗大功率封装或加大阻值即可。',
+          },
+        ]}
+      />
+
       <DevInsightCallout>
         <p>
-          原理图上在关键节点提前放好“测试点符号（Test Point）”与预期波形/电压标注（Scherz 7.2.1 第 6 条），就是为这 6 步上电排障准备的！
+          如果原理图编辑器能在仿真导出网表时内置“单位检查（自动将 M 改为 MEG）”、“自动插入 0 号参考地校验”，并在图纸上支持直接标注测试点预期波形，就能把《实用电子元器件与电路基础》第 7 章的设计纪律直接固化进工具工作流！
         </p>
       </DevInsightCallout>
     </div>
