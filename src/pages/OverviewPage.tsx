@@ -77,6 +77,128 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
+
+        {/* Core Reference Books & Official Links */}
+        <div
+          className="mt-7 pt-5 border-t space-y-3"
+          style={{ borderColor: 'var(--border-hairline)' }}
+        >
+          <div className="text-xs font-bold tracking-wide flex items-center gap-1.5" style={{ color: 'var(--accent-copper)' }}>
+            <BookOpen className="w-4 h-4" />
+            <span>核心参考书籍与原著官方链接（Scherz 第 4 版 × 国内外权威教程）</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div
+              className="p-3.5 rounded-lg border space-y-1.5"
+              style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
+            >
+              <div className="font-bold">
+                英文原著：Practical Electronics for Inventors (4th Ed.)
+              </div>
+              <div style={{ color: 'var(--text-secondary)' }}>
+                作者：Paul Scherz &amp; Simon Monk · McGraw-Hill Education (2016) · ISBN{' '}
+                <span className="font-mono-tech">978-1259587542</span>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href="https://openlibrary.org/isbn/9781259587542"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium hover:underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
+                  <span>Open Library 原书档案</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="https://simonmonk.org/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium hover:underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
+                  <span>作者配套与勘误站 (simonmonk.org)</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="https://www.mheducation.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium hover:underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
+                  <span>McGraw-Hill 出版社</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+
+            <div
+              className="p-3.5 rounded-lg border space-y-1.5"
+              style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
+            >
+              <div className="font-bold">
+                中文译本：《实用电子元器件与电路基础（第 4 版）》
+              </div>
+              <div style={{ color: 'var(--text-secondary)' }}>
+                [美] Paul Scherz, Simon Monk 著 · 夏建生 等译 · 电子工业出版社 · ISBN{' '}
+                <span className="font-mono-tech">978-7-121-32922-7</span> / 修订版{' '}
+                <span className="font-mono-tech">978-7-121-50226-2</span>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href="https://book.douban.com/isbn/9787121329227/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium hover:underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
+                  <span>豆瓣图书详情</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="https://www.phei.com.cn/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium hover:underline"
+                  style={{ color: 'var(--accent-cobalt)' }}
+                >
+                  <span>电子工业出版社</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span style={{ color: 'var(--text-muted)' }}>联合参考网络资源：</span>
+            {[
+              { label: 'SparkFun 读图指南', url: 'https://learn.sparkfun.com/tutorials/how-to-read-a-schematic' },
+              { label: 'All About Circuits 教材', url: 'https://www.allaboutcircuits.com/textbook/' },
+              { label: 'Electronics-Tutorials', url: 'https://www.electronics-tutorials.ws/' },
+              { label: 'Falstad 动态仿真', url: 'https://www.falstad.com/circuit/circuitjs.html' },
+              { label: '嘉立创开源广场', url: 'https://oshwhub.com/' },
+              { label: '硬禾学堂 / 电子森林', url: 'https://www.eetree.cn/' },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border hover:opacity-85 transition-opacity"
+                style={{
+                  backgroundColor: 'var(--bg-elevated)',
+                  borderColor: 'var(--border-hairline)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <span>{item.label}</span>
+                <ExternalLink className="w-2.5 h-2.5" style={{ color: 'var(--accent-cobalt)' }} />
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 4 Urgent Questions Quick-Jump */}

@@ -308,10 +308,10 @@ export const CURATED_WEB_RESOURCES: CuratedResource[] = [
     url: 'https://www.eetree.cn/',
   },
   {
-    title: '《实用电子元器件与电路基础》第 4 版 (Paul Scherz)',
+    title: '《实用电子元器件与电路基础》第 4 版 (Paul Scherz & Simon Monk)',
     desc: '本站核心理论基石，覆盖 Ch.1–Ch.16 全书：直流理论、阻容感、半导体、光电子、传感器、运放滤波、555、电源、数字接口、电机与示波器实操。',
     tag: '经典圣经教材',
-    url: '',
+    url: 'https://openlibrary.org/isbn/9781259587542',
   },
   {
     title: 'KiCad 开发者文档 / tscircuit / atopile',
