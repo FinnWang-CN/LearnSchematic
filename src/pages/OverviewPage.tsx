@@ -19,7 +19,7 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             className="font-mono-tech text-xs font-semibold px-2.5 py-1 rounded"
             style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
           >
-            1:1 对齐 Scherz PDF 书签 · 16 章 + 附录 A–C + 2 大实战专题 · 59 道手算例题 · 21 组交互电路实验室
+            1:1 对齐 Scherz PDF 书签 · 16 章 + 附录 A–C + 2 大实战专题 · 84 道手算例题 · 21 组交互电路实验室
           </span>
           <span
             className="font-mono-tech text-xs px-2.5 py-1 rounded border"

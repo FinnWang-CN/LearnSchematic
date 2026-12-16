@@ -148,12 +148,14 @@ export const Layout: React.FC<LayoutProps> = ({
     onNavigate(route);
     setMobileMenuOpen(false);
     setSearchOpen(false);
+    setQuery('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectSection = (route: RouteId, sectionId: string) => {
     setMobileMenuOpen(false);
     setSearchOpen(false);
+    setQuery('');
     setExpandedChapters((prev) => ({ ...prev, [route]: true }));
     if (route === currentRoute) {
       const el = document.getElementById(sectionId);
