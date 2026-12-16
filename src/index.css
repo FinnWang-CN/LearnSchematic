@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F0ECE3;
+  --bg-code: #F2EFE9;
+  --text-primary: #14213D;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-hairline: #DDD8CE;
+  --border-strong: #C2BBAE;
+  --accent-cobalt: #0F52BA;
+  --accent-cobalt-soft: rgba(15, 82, 186, 0.1);
+  --accent-copper: #C85A17;
+  --accent-copper-soft: rgba(200, 90, 23, 0.1);
+  --accent-emerald: #0E7C5B;
+  --accent-emerald-soft: rgba(14, 124, 91, 0.11);
+  --accent-red: #C81E1E;
+  --accent-red-soft: rgba(200, 30, 30, 0.1);
+  --accent-amber: #B45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.11);
+  --grid-dot: rgba(20, 33, 61, 0.085);
+  --svg-wire: #14213D;
+  --svg-wire-dim: #94A3B8;
+  --svg-body: #FFFFFF;
+  --svg-copper: #C85A17;
+  --svg-pcb-bg: #163A2B;
+  --svg-pcb-pad: #D99B26;
+  --shadow-card: 0 2px 10px rgba(20, 33, 61, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0B1320;
+  --bg-surface: #121E33;
+  --bg-elevated: #182742;
+  --bg-code: #0E1729;
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-hairline: #233554;
+  --border-strong: #334E7B;
+  --accent-cobalt: #38BDF8;
+  --accent-cobalt-soft: rgba(56, 189, 248, 0.13);
+  --accent-copper: #F59E0B;
+  --accent-copper-soft: rgba(245, 158, 11, 0.14);
+  --accent-emerald: #34D399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.13);
+  --accent-red: #F87171;
+  --accent-red-soft: rgba(248, 113, 113, 0.15);
+  --accent-amber: #FBBF24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.14);
+  --grid-dot: rgba(56, 189, 248, 0.11);
+  --svg-wire: #CBD5E1;
+  --svg-wire-dim: #475569;
+  --svg-body: #182742;
+  --svg-copper: #F59E0B;
+  --svg-pcb-bg: #0D2A20;
+  --svg-pcb-pad: #F59E0B;
+  --shadow-card: 0 4px 16px rgba(2, 6, 23, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-serif-display {
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+.drafting-grid {
+  background-image: radial-gradient(var(--grid-dot) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+}
+
+.technical-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+}
+
+.technical-card::before,
+.technical-card::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--border-strong);
+  opacity: 0.7;
+}
+
+.technical-card::before {
+  top: 5px;
+  left: 5px;
+  border-top: 1.5px solid var(--border-strong);
+  border-left: 1.5px solid var(--border-strong);
+}
+
+.technical-card::after {
+  bottom: 5px;
+  right: 5px;
+  border-bottom: 1.5px solid var(--border-strong);
+  border-right: 1.5px solid var(--border-strong);
+}
+
+.dev-insight-box {
+  background: var(--accent-cobalt-soft);
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--accent-cobalt);
+  border-radius: 8px;
+}
+
+.book-callout-box {
+  background: var(--accent-copper-soft);
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--accent-copper);
+  border-radius: 8px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.wire-flow-active {
+  stroke-dasharray: 6 6;
+  animation: flowDash 0.8s linear infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
