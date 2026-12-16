@@ -6,8 +6,13 @@ export const VoltageDividerLab: React.FC = () => {
   const [r1, setR1] = useState(1000);
   const [r2, setR2] = useState(1000);
   const [hasLoad, setHasLoad] = useState(false);
+  const [rLoad, setRLoad] = useState(500);
 
-  const rLoad = 500; // 500Ω chip/sensor load
+  const loadPresets = [
+    { value: 500, label: '500Ω 重载 (芯片/LED)' },
+    { value: 10000, label: '10kΩ 轻载 (传感器)' },
+    { value: 100000, label: '100kΩ 高阻 (MCU ADC)' },
+  ];
 
   const calc = useMemo(() => {
     const r2Eff = hasLoad ? (r2 * rLoad) / (r2 + rLoad) : r2;
@@ -15,11 +20,12 @@ export const VoltageDividerLab: React.FC = () => {
     const iTotalMa = (vin / totalR) * 1000;
     const vOutNoLoad = vin * (r2 / (r1 + r2));
     const vOutLoaded = vin * (r2Eff / totalR);
+    const dropPct = vOutNoLoad > 0 ? ((vOutNoLoad - vOutLoaded) / vOutNoLoad) * 100 : 0;
     const iR1 = vin / totalR;
     const pR1 = iR1 * iR1 * r1; // Watts
     const overheated = pR1 > 0.25;
-    return { iTotalMa, vOutNoLoad, vOutLoaded, pR1, overheated };
-  }, [vin, r1, r2, hasLoad]);
+    return { r2Eff, iTotalMa, vOutNoLoad, vOutLoaded, dropPct, pR1, overheated };
+  }, [vin, r1, r2, hasLoad, rLoad]);
 
   return (
     <div className="technical-card p-5 sm:p-6 my-6">
@@ -31,17 +37,41 @@ export const VoltageDividerLab: React.FC = () => {
           </p>
         </div>
 
-        <button
-          onClick={() => setHasLoad((v) => !v)}
-          className="px-3.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer transition-all self-start"
-          style={{
-            backgroundColor: hasLoad ? 'var(--accent-copper-soft)' : 'var(--bg-canvas)',
-            borderColor: hasLoad ? 'var(--accent-copper)' : 'var(--border-strong)',
-            color: hasLoad ? 'var(--accent-copper)' : 'var(--text-primary)',
-          }}
-        >
-          {hasLoad ? '✓ 已挂载 500Ω 负载 (看电压塌陷!)' : '+ 尝试挂载 500Ω 芯片负载'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setHasLoad((v) => !v)}
+            className="px-3.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer transition-all self-start"
+            style={{
+              backgroundColor: hasLoad ? 'var(--accent-copper-soft)' : 'var(--bg-canvas)',
+              borderColor: hasLoad ? 'var(--accent-copper)' : 'var(--border-strong)',
+              color: hasLoad ? 'var(--accent-copper)' : 'var(--text-primary)',
+            }}
+          >
+            {hasLoad ? `✓ 已挂载负载 (${rLoad >= 1000 ? `${rLoad / 1000}kΩ` : `${rLoad}Ω`})` : '+ 尝试挂载后级负载'}
+          </button>
+
+          {hasLoad && (
+            <div className="flex flex-wrap gap-1.5">
+              {loadPresets.map((preset) => {
+                const active = rLoad === preset.value;
+                return (
+                  <button
+                    key={preset.value}
+                    onClick={() => setRLoad(preset.value)}
+                    className="px-2.5 py-1.5 rounded-md border text-[11px] font-medium cursor-pointer transition-all"
+                    style={{
+                      backgroundColor: active ? 'var(--accent-cobalt-soft)' : 'var(--bg-canvas)',
+                      borderColor: active ? 'var(--accent-cobalt)' : 'var(--border-hairline)',
+                      color: active ? 'var(--accent-cobalt)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
@@ -103,8 +133,10 @@ export const VoltageDividerLab: React.FC = () => {
                 <circle cx="360" cy="130" r="4" fill="var(--accent-copper)" />
                 <line x1="360" y1="130" x2="360" y2="150" stroke="var(--accent-copper)" strokeWidth="2.2" />
                 <rect x="336" y="150" width="48" height="46" rx="4" fill="var(--accent-copper-soft)" stroke="var(--accent-copper)" strokeWidth="2" />
-                <text x="360" y="170" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--accent-copper)">负载芯片</text>
-                <text x="360" y="185" textAnchor="middle" fontSize="9.5" className="font-mono-tech" fill="var(--text-primary)">500Ω</text>
+                <text x="360" y="170" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--accent-copper)">负载 R_L</text>
+                <text x="360" y="185" textAnchor="middle" fontSize="9.5" className="font-mono-tech" fill="var(--text-primary)">
+                  {rLoad >= 1000 ? `${rLoad / 1000}kΩ` : `${rLoad}Ω`}
+                </text>
                 <path d="M 360 196 L 360 212 L 220 212" fill="none" stroke="var(--svg-wire)" strokeWidth="2.2" />
               </g>
             ) : (
@@ -164,11 +196,17 @@ export const VoltageDividerLab: React.FC = () => {
               总电流 I = {calc.iTotalMa.toFixed(2)} mA · 空载分压 = {calc.vOutNoLoad.toFixed(2)} V
             </div>
             {hasLoad && (
-              <div className="flex items-start gap-1.5" style={{ color: 'var(--accent-copper)' }}>
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>
-                  负载与 R2 并联拉低了下半桥电阻，电压从 <strong>{calc.vOutNoLoad.toFixed(2)}V</strong> 暴跌到 <strong>{calc.vOutLoaded.toFixed(2)}V</strong>！所以分压器只能传参考信号，供电必须用稳压器（LDO）。
-                </span>
+              <div className="space-y-1">
+                <div className="font-mono-tech text-[11px]" style={{ color: 'var(--accent-cobalt)' }}>
+                  等效下桥：R2 // R_L = {calc.r2Eff.toFixed(1)} Ω · 电压塌陷 {calc.dropPct.toFixed(1)}%
+                </div>
+                <div className="flex items-start gap-1.5" style={{ color: 'var(--accent-copper)' }}>
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>
+                    负载与 R2 并联拉低了下半桥阻值，输出从 <strong>{calc.vOutNoLoad.toFixed(2)}V</strong> 跌到{' '}
+                    <strong>{calc.vOutLoaded.toFixed(2)}V</strong>！切换上方 100kΩ 负载并对比 R2 取 1kΩ vs 10kΩ 的误差差异。
+                  </span>
+                </div>
               </div>
             )}
             {calc.overheated && (

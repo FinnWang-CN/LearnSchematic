@@ -40,12 +40,12 @@ export const MODULES: ModuleMeta[] = [
     id: 'basics',
     part: '第一篇 · 电路理论与无源元件',
     code: 'CH 01',
-    title: '直流核心理论、基尔霍夫、热阻与读图规范',
-    shortTitle: '01 · 直流理论与读图规范',
-    subtitle: '欧姆定律、分压带载塌陷、KVL/KCL、戴维南等效、散热热阻与原理图黄金制图语法',
-    readTime: '16 分钟',
+    title: '直流理论、欧姆定律、分压推导、KVL/KCL 与读图规范',
+    shortTitle: '01 · 直流理论、欧姆定律与分压',
+    subtitle: '欧姆定律与功率选型、串并联与分流、分压推导与带载塌陷、KVL/KCL 双回路、戴维南等效、热阻与读图语法',
+    readTime: '25 分钟',
     sources: ['Scherz Ch.2.1-2.19', 'Scherz 7.2.1', 'SparkFun'],
-    highlights: ['水流三视图', '分压塌陷实验', 'KVL/KCL与戴维南', '热阻与AWG线规', '4种接地辨析'],
+    highlights: ['欧姆定律与功率', '串并联与分流', '分压推导与塌陷', 'KVL/KCL与戴维南', '热阻与4种接地'],
   },
   {
     id: 'ac-passive',
@@ -217,11 +217,11 @@ export interface SearchEntry {
 export const SEARCH_ENTRIES: SearchEntry[] = [
   {
     id: 's-kvl-thevenin',
-    title: '欧姆定律、分压塌陷、基尔霍夫 (KVL/KCL) 与戴维南定理',
+    title: '欧姆定律、分压推导与带载塌陷、KVL/KCL 与戴维南定理',
     category: 'CH 01 · 直流理论',
     route: 'basics',
-    keywords: '欧姆定律 分压器 KVL KCL 基尔霍夫 戴维南 等效电阻 热阻 AWG 线径 接地',
-    summary: '交互计算分压与带载塌陷，用 KVL/KCL 与戴维南化简复杂网络并核算热阻与线径载流。',
+    keywords: '欧姆定律 功率 非欧姆器件 串联 并联 分流公式 分压公式 电位器 带载塌陷 10倍刚度 KVL KCL 基尔霍夫 叠加原理 戴维南 电池内阻 热阻 AWG 接地',
+    summary: '交互学习欧姆定律三角与 V-I 曲线，推导串并联与分压公式，动手测带载塌陷并手算 KVL/KCL 双回路与戴维南。',
   },
   {
     id: 's-ac-decoder',
