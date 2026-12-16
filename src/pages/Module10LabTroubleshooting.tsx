@@ -1,18 +1,19 @@
 import React from 'react';
 import { ExternalLink, ShieldAlert, Wrench } from 'lucide-react';
 import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
-import { ChapterToc, FaqList } from '../components/TextbookWidgets';
+import { ChapterToc, FaqList, WorkedExample } from '../components/TextbookWidgets';
 import { RealSchematicWalkthrough } from '../components/diagrams/RealSchematicWalkthrough';
 import { SpiceAndNetlistDemo } from '../components/diagrams/SpiceAndNetlistDemo';
 import { BreadboardAndProbeSvg } from '../components/diagrams/BeginnerConceptDiagrams';
+import { Ex102ScopeProbe10xSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
 
 export const Module10LabTroubleshooting: React.FC = () => {
   return (
-    <div className="space-y-9">
+    <div className="space-y-10">
       <SectionHeader
         badge="CHAPTER 10 · 实验室实测排障、完整原理图与 SPICE"
         title="安全底线、万用表/示波器探头原理、故障排查 SOP 与 SPICE"
-        subtitle="掌握人体触电安全阈与防静电、面包板寄生限制、示波器 AC/DC 耦合及 10X 探头补偿调节、五大常见硬件故障排查树，以及完整最小系统拆解与 SPICE 网表语法。"
+        subtitle="从实验室保命规则与面包板内部铜条走向起步，用例子搞懂高压电容放电、示波器 10X 探头 9:1 分压及新板短路烧机定位，最后拆解 6 区块 MCU 原理图与 SPICE。"
         sources={['Scherz Ch.7 实验室与排障', 'Scherz Ch.2.37 SPICE', '嘉立创开源广场']}
       />
 
@@ -28,7 +29,9 @@ export const Module10LabTroubleshooting: React.FC = () => {
 
       {/* 10.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.1 安全阈值、高压电容放电与面包板限制（Scherz 7.1 & 7.2.3）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          10.1 安全阈值、高压电容放电与面包板限制（Scherz 7.1 &amp; 7.2.3）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
             <div className="flex items-center gap-1.5 font-bold text-sm" style={{ color: 'var(--accent-red)' }}>
@@ -50,11 +53,27 @@ export const Module10LabTroubleshooting: React.FC = () => {
             </p>
           </div>
         </div>
+
+        <BreadboardAndProbeSvg />
+
+        <WorkedExample
+          number="10.1"
+          title="拔掉 220V 插头就安全了吗？算清 400V 大电容安全放电需要几秒！"
+          problem="你拆开一台刚拔掉 220V 插头的开关电源维修，里面的 400V / 470µF 大电解电容可能仍带着 310V 高压电！拿一颗 R = 10kΩ / 10W 水泥电阻搭在电容两脚放电（绝不能拿螺丝刀直接短接打火花！），需要等几秒才能确认放干净？"
+          steps={[
+            '算 RC 放电时间常数（复用第 2 章公式）：τ = R × C = 10kΩ × 470µF = 10,000 × 0.00047 = 4.7 秒。',
+            '经过 1τ (4.7秒) 后电容还剩 310 × 36.8% ≈ 114V（依然危险！）。',
+            '经过 5τ = 5 × 4.7 = 23.5 秒后，剩余电压跌到 310 × 0.7% ≈ 2.1V（绝对安全！）；最后务必再用万用表直流电压档实测确认低于 5V 再用手碰！',
+          ]}
+          takeaway="“拔插头 → 接大功率水泥电阻慢放 5τ → 万用表亲测电压归零”是维修高压电源必须刻进骨子里的安全规程。"
+        />
       </section>
 
       {/* 10.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.2 万用表铁律与示波器 AC/DC 耦合及 10X 探头校准（Scherz 7.3–7.5.6）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          10.2 万用表铁律与示波器 AC/DC 耦合及 10X 探头校准（Scherz 7.3–7.5.6）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
             <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>万用表三大铁律 (7.3)</div>
@@ -75,14 +94,26 @@ export const Module10LabTroubleshooting: React.FC = () => {
             </ul>
           </div>
         </div>
-        <BreadboardAndProbeSvg />
+
+        <WorkedExample
+          number="10.2"
+          title="揭秘示波器 10X 探头：一根细细的探头为什么刚好衰减 10 倍？"
+          problem="任何一台普通台式示波器的 BNC 接口内部对地输入阻抗几乎都是固定的 R_scope = 1.0 MΩ。当探头开关拨到“10X”档时，探头手柄里悄悄串联进了一颗多大的电阻？这本质上是什么电路？"
+          diagram={<Ex102ScopeProbe10xSvg />}
+          steps={[
+            '要求送到示波器端口的电压刚好缩到被测信号的 1/10：V_scope / V_test = R_scope / (R_probe + R_scope) = 1 / 10。',
+            '代入 R_scope = 1.0 MΩ 解得 R_probe = 9.0 MΩ！——探头手柄里藏着一颗精密 9MΩ 电阻并联一小颗可调电容。',
+            '这样一串联，被测电路感受到的总负载阻抗从 1MΩ 暴涨到 10MΩ（并联电容从 100pF 锐减到 12pF），彻底避免搭上去就把脆弱的晶振搞停振！',
+          ]}
+          takeaway="示波器探头 10X 档的物理本质，竟然也是第 1 章学的分压器（9MΩ : 1MΩ）！切记探头拨到 10X 时，示波器屏幕通道菜单也要同步设为 10X，否则读数会小 10 倍！"
+        />
       </section>
 
       {/* 10.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
         <h2 className="font-serif-display text-xl sm:text-2xl font-bold flex items-center gap-2">
           <Wrench className="w-5 h-5" style={{ color: 'var(--accent-cobalt)' }} />
-          <span>10.3 新板子上电排障 6 步法 & 五大故障症状排查树（Scherz 7.2.11）</span>
+          <span>10.3 新板子上电排障 6 步法 &amp; 五大故障症状排查树（Scherz 7.2.11）</span>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -100,6 +131,18 @@ export const Module10LabTroubleshooting: React.FC = () => {
             </div>
           ))}
         </div>
+
+        <WorkedExample
+          number="10.3"
+          title="实操案例：板子刚焊好，万用表测 3.3V 与 GND 对地完全短路 (0.2Ω)，怎么 3 分钟揪出元凶？"
+          problem="板子上 3.3V 网络挂了 1颗单片机、20 颗 100nF 滤波电容、3 颗钽电容，万用表蜂鸣器一碰 3.3V 和 GND 就长鸣（仅 0.2Ω），肉眼检查又没看见连锡。如果不想把 24 个零件全拆光，用什么方法一秒定位？"
+          steps={[
+            '原理分析：因为满板都是 0Ω 短路，用万用表测电阻无论点哪颗电容全是 0.2Ω 根本分不出谁坏。',
+            '安全烧机定位法（限流低压恒流法）：把可调直流电源调到 **1.0V 低压**（绝不超过芯片耐压，保护单片机不死！）、电流限流设到 **0.5A ~ 1.0A**，正极接 3.3V、负极接 GND。',
+            '手背/酒精/热成像找发热点：1A 电流全挤在那个坏掉的零件上（P = I²R），用棉签往板子上薄薄涂一层高纯度异丙醇/无水酒精——哪颗钽电容焊反或者那颗贴片瓷片电容击穿，它上面的酒精 2 秒钟就会嘶嘶蒸发干掉！',
+          ]}
+          takeaway="注意烧机法电压一定要先拧低到 ≤ 1.5V，只让坏掉短路的那颗器件微热冒出酒精白斑，绝不伤及好芯片！"
+        />
 
         <div className="technical-card p-4 overflow-x-auto">
           <h3 className="font-semibold text-sm mb-2">硬件调试台五大高频故障快速排查表</h3>
@@ -130,7 +173,9 @@ export const Module10LabTroubleshooting: React.FC = () => {
 
       {/* 10.4 */}
       <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.4 综合实战拆图：一张麻雀虽小、五脏俱全的 MCU 控制板原理图</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          10.4 综合实战拆图：一张麻雀虽小、五脏俱全的 MCU 控制板原理图
+        </h2>
         <RealSchematicWalkthrough />
 
         <div className="technical-card p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -152,7 +197,9 @@ export const Module10LabTroubleshooting: React.FC = () => {
 
       {/* 10.5 */}
       <section id="sec-5" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">10.5 电路仿真引擎原理：SPICE 节点矩阵与常用网表语句（Scherz 2.37）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          10.5 电路仿真引擎原理：SPICE 节点矩阵与常用网表语句（Scherz 2.37）
+        </h2>
         <SpiceAndNetlistDemo />
 
         <div className="technical-card p-4 overflow-x-auto">
@@ -200,6 +247,18 @@ export const Module10LabTroubleshooting: React.FC = () => {
           {
             q: '热成像仪或手摸测温发现某颗电阻特别烫，一定说明芯片坏了吗？',
             a: '不一定，先对照原理图用欧姆定律核算 P = V²/R！有时候只是前人设计选了 0603 封装却让它长期消耗 0.2W 功率，换颗大功率封装或加大阻值即可。',
+          },
+          {
+            q: '新买的万用表想测 USB 充电线到底走了几安培电流，可以直接拿表笔并到插头正负极吗？',
+            a: '绝对不行！！电流档本质是内部直接短路分流（0.01Ω），并接正负极等价于拿一根粗铜线短路电源，会当场爆表烧保险丝！测电流必须像“过收费站”一样拆开一条线把电流表串联进去，或者用专用 USB 电流计。',
+          },
+          {
+            q: '怎么用万用表电阻档测板子上某颗电阻的阻值，为什么实测往往比标称值小很多？',
+            a: '在路测量陷阱！电阻焊在板子上时，它的两端往往还通过其它芯片或电容并联着全板电路，万用表测出来的实际上是“它和整块板子的并联总阻值”（当然会偏小或慢慢充电飘数字！）。要测准单颗电阻值，必须至少焊翘一脚断开其它电路！',
+          },
+          {
+            q: '为什么不能拿着示波器的接地鳄鱼夹去直接夹 220V 市电插头或非隔离电源的负极？',
+            a: '台式示波器所有通道的金属外壳和接地鳄鱼夹都与墙壁三孔插座的 PE 大地死死连在一起！如果非隔离电路的“热地”本身带着 100V~300V 对地电位，夹上去的一瞬间直接“砰”地一声对地短路炸火花烧毁探头甚至跳总闸！测强电必须使用电池供电的手持隔离示波器或高压差分探头！',
           },
         ]}
       />

@@ -1,17 +1,18 @@
 import React from 'react';
-import { BookCallout, SectionHeader } from '../components/InfoCallouts';
+import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { Timer555AndPowerLab } from '../components/diagrams/Timer555AndPowerLab';
 import { BuckBoostTopologySvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex61LinearPowerChainSvg } from '../components/diagrams/WorkedExampleDiagrams';
+import { Ex62Lm317AdjSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
 
 export const Module6OscillatorsPower: React.FC = () => {
   return (
-    <div className="space-y-9">
+    <div className="space-y-10">
       <SectionHeader
         badge="CHAPTER 06 · 555 定时器、晶振与线性/开关电源"
         title="振荡器条件、NE555 全引脚、皮尔斯晶振与电源全链设计"
-        subtitle="看懂自激振荡的巴克豪森准则、555 占空比改造技巧、晶振 22pF 精准计算，并从零完成一次 220V→5V 线性电源和 Buck/Boost 开关电源对比。"
+        subtitle="从小白认识方波周期与占空比开始，手算 1Hz NE555 闪灯与皮尔斯晶振 22pF，对比 LDO 与 Buck 效率发热差异，从零走完 220V→5V 线性电源全链。"
         sources={['Scherz Ch.10 振荡器与定时器', 'Scherz Ch.11 稳压器与电源']}
       />
 
@@ -27,9 +28,11 @@ export const Module6OscillatorsPower: React.FC = () => {
 
       {/* 6.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.1 为什么电路能凭空产生正弦波/方波？巴克豪森准则（Scherz 10.1–10.5）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.1 为什么电路能凭空产生正弦波/方波？巴克豪森准则（Scherz 10.1–10.5）
+        </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          把麦克风对准音响就会产生刺耳的啸叫——这就是<strong>正反馈自激振荡</strong>。Scherz 第 10 章总结，任何振荡器（文氏电桥、RC 相移、LC 考毕兹、石英晶振）能够持续起振且振幅不熄灭，必须同时满足两条<strong>巴克豪森准则</strong>：
+          把麦克风对准音响就会产生刺耳的啸叫——这就是<strong>正反馈自激振荡</strong>。电路通电瞬间电源内部天生带有微伏级热噪声，其中正好某个频率的微小波动被“选频网络 + 放大器”一圈一圈助推滚雪球，最终稳稳输出连续波形。Scherz 第 10 章总结了振荡器起振必须同时满足的<strong>巴克豪森准则</strong>：
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
@@ -41,14 +44,45 @@ export const Module6OscillatorsPower: React.FC = () => {
             <p style={{ color: 'var(--text-secondary)' }}>返回来叠加在输入端的信号必须与原信号“同相助推”（比如反相放大器天生相移 180°，再加三级 RC 或晶体相移 180° 就凑够 360°）。</p>
           </div>
         </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">四大类常见振荡器精度、波形与适用场景对比</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">振荡器类型</th>
+                <th className="py-1.5 pr-3">输出波形</th>
+                <th className="py-1.5 pr-3">频率精度与温漂</th>
+                <th className="py-1.5">典型应用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['RC 弛张 / NE555', '方波 / 三角波', '一般 (±2%~5%，受电容温漂影响)', 'LED 闪烁、PWM 电机调速、蜂鸣器发声、毫秒/秒级延时'],
+                ['文氏电桥 (Wien Bridge)', '极纯净正弦波', '中等 (±1%)', '实验室音频信号发生器、电桥正弦激励源'],
+                ['LC 谐振 (哈特莱/考毕兹)', '高频正弦波', '较高 (±0.1%，数百 kHz~GHz)', '无线电射频本振、无线充电发射端、感应金属探测器'],
+                ['石英晶振 (Crystal)', '极精准方波/正弦', '惊人 (±10~50 ppm! 一天仅差1秒)', '单片机主时钟、RTC 电子表 32.768kHz、USB/串口通信同步'],
+              ].map(([t, w, acc, app]) => (
+                <tr key={t} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{t}</td>
+                  <td className="py-2 pr-3">{w}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{acc}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{app}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* 6.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.2 经典神片 NE555：8 个引脚定义与单稳态/无稳态应用（Scherz 10.2）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.2 经典神片 NE555：8 个引脚定义与单稳态/无稳态应用（Scherz 10.2）
+        </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           NE555 内部用 3 颗 5kΩ 电阻切出 <code>1/3 Vcc</code> 与 <code>2/3 Vcc</code> 门槛，支持宽至 <code>4.5V~16V</code> 供电且输出脚（Pin 3）能直接拉灌高达 <code>200mA</code> 电流！
-          <strong>先认准方波的两个核心词：</strong>方波完整闪一次的时间叫<strong>周期 T</strong>，1 秒闪几次叫<strong>频率 f = 1/T</strong>，而高电平亮起时间占整圈的比例叫<strong>占空比（Duty = t_high / T）</strong>——例如占空比 20% 就是亮 20% 时间、灭 80% 时间（用来控制 LED 亮度或电机转速）。背熟它的 8 个引脚，看到任何 555 原理图都不怵：
+          <strong>先认准方波的两个核心词：</strong>方波完整闪一次的时间叫<strong>周期 T</strong>，1 秒闪几次叫<strong>频率 f = 1/T</strong>，而高电平亮起时间占整圈的比例叫<strong>占空比（Duty = t_high / T）</strong>——例如占空比 20% 就是亮 20% 时间、灭 80% 时间。背熟它的 8 个引脚，看到任何 555 原理图都不怵：
         </p>
 
         <div className="technical-card p-4 overflow-x-auto">
@@ -81,18 +115,36 @@ export const Module6OscillatorsPower: React.FC = () => {
           </table>
         </div>
 
+        <FormulaBox
+          title="NE555 无稳态（连续方波）与单稳态（定时延时）计算公式"
+          formula="t_high = 0.693·(R1 + R2)·C  |  t_low = 0.693·R2·C  |  f = 1.44 / ((R1 + 2R2)·C)"
+          vars={[
+            '常规无稳态电路中充电走 R1+R2、放电只走 R2，因此占空比一定 > 50%',
+            '单稳态定时模式（楼道延迟灯）：T = 1.1 × R × C',
+          ]}
+        />
+
         <Timer555AndPowerLab />
 
-        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)' }}>
-          <strong>工程小妙招：</strong>
-          ① <strong>单稳态模式（楼道延迟灯）：</strong>把 Pin 6 与 Pin 7 短接连向定时电容 C，按一下 Pin 2 低脉冲，Pin 3 就亮起精准时间 <span className="font-mono-tech">T = 1.1 × R × C</span> 后自动熄灭。<br />
-          ② <strong>突破 50% 占空比下限：</strong>在无稳态模式下给 R2 并联一颗正向导通的 1N4148 二极管，充电电流直接抄二极管近道绕开 R2（只走 R1），放电才走 R2，就能调出 1%~99% 任意占空比方波！
-        </div>
+        <WorkedExample
+          number="6.1"
+          title="手算设计一颗 1Hz（每秒闪一次）的 NE555 LED 呼吸警示灯"
+          problem="手里有一颗 C = 10µF 电容和 R1 = 10kΩ 电阻，想用 NE555 做出约 1Hz（周期 1.0 秒）的闪灯频率且占空比尽量接近 50%。求 R2 的标准阻值以及真实亮灭时间！"
+          steps={[
+            '反推目标 R2：因为 f ≈ 1Hz，令 (R1 + 2·R2) × C ≈ 1.44。代入 C = 10×10⁻⁶ F 得 R1 + 2·R2 ≈ 144 kΩ。',
+            '扣掉 R1 = 10kΩ 得 2·R2 ≈ 134 kΩ ⇒ R2 ≈ 67 kΩ，选用最接近的标准 E12/E24 值 R2 = 68kΩ！',
+            '代入公式精确验算：t_high (亮) = 0.693 × (10k + 68k) × 10µF ≈ 0.54 秒；t_low (灭) = 0.693 × 68k × 10µF ≈ 0.47 秒。',
+            '总周期 T = 0.54 + 0.47 = 1.01 秒（f ≈ 0.99 Hz），占空比 0.54 / 1.01 ≈ 53.5%，几乎对称！',
+          ]}
+          takeaway="想突破 50% 占空比下限，只要给 R2 并联一颗正向导通的 1N4148 二极管，充电抄近道只走 R1、放电走 R2，就能调出 1%~99% 任意占空比！"
+        />
       </section>
 
       {/* 6.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.3 单片机的心脏：皮尔斯晶振（无源 vs 有源）与 22pF 计算（Scherz 10.6–10.7）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.3 单片机的心脏：皮尔斯晶振（无源 vs 有源）与 22pF 计算（Scherz 10.6–10.7）
+        </h2>
         <div className="technical-card p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
           <div className="md:col-span-5 rounded-lg border p-3" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}>
             <svg viewBox="0 0 280 145" className="w-full h-auto">
@@ -138,6 +190,7 @@ export const Module6OscillatorsPower: React.FC = () => {
             />
             <p>
               例：晶振标称负载电容 <code>CL = 15pF</code>，PCB 杂散约 4pF ⇒ <code>C1 = C2 ≈ 2 × (15 − 4) = 22pF</code>。
+              <strong className="ml-1">画板 3 条铁律：</strong>① 晶振与 22pF 紧贴 MCU 引脚；② 下方禁止走高频/大电流信号线；③ 外壳金属脚明确接地（4 脚 SMD 晶振常有 2 个 GND 屏蔽脚）。
             </p>
           </div>
         </div>
@@ -145,14 +198,29 @@ export const Module6OscillatorsPower: React.FC = () => {
 
       {/* 6.4 */}
       <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.4 从头设计一台 220V→5V 线性稳压电源全流程（Scherz 11.1–11.7）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.4 线性稳压器（LM317 / 7805 / LDO）与 220V→5V 电源全链设计（Scherz 11.1–11.7）
+        </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          线性稳压器家族包括固定三端（<code>7805/7812</code>）、可调三端（<code>LM317</code>：<span className="font-mono-tech">Vout = 1.25(1 + R2/R1)</span>）与低压差（<code>AMS1117</code>）。把 220V 交流电变成稳稳当当的 5V 直流，每一步都有严格的定量核算：
+          线性稳压器家族包括固定三端（<code>7805/7812</code>，压差需 &gt;2V）、可调三端（<code>LM317</code>：<span className="font-mono-tech">Vout = 1.25(1 + R2/R1)</span>）与<strong>低压差 LDO（如 AMS1117 / RT9013 / ME6211，仅需 0.2V–1.1V 压差即可工作！）</strong>。它的本质就像一颗“自动实时调阻值的智能可变电阻”：输入多出来的电压全部变成热量耗散在自己身上！
         </p>
 
         <WorkedExample
-          number="6.1"
-          title="从零设计一台输出 5.0V / 0.5A 的线性稳压电源（Scherz 11.6–11.7）"
+          number="6.2"
+          title="用可调经典神片 LM317 配出干净的 3.3V 输出"
+          problem="手头只有一颗 LM317 可调线性稳压器和一堆常用电阻，需要把 5V~12V 直流电降成接近 3.3V。已知 LM317 在 OUT 和 ADJ 脚之间死死维持 1.25V 恒定基准压差，一般固定取 R1 = 240Ω。求 R2 应该选多大的标准电阻？"
+          diagram={<Ex62Lm317AdjSvg />}
+          steps={[
+            '套用 LM317 输出公式：Vout ≈ 1.25V × (1 + R2 / R1)（忽略约 50µA 极小调整电流）。',
+            '令目标 Vout = 3.3V，R1 = 240Ω：3.3 / 1.25 = 2.64 ⇒ R2 / 240Ω = 1.64 ⇒ R2 ≈ 393.6 Ω。',
+            '选取最接近的标准 E24 电阻 R2 = 390Ω（此时实际输出 = 1.25 × (1 + 390/240) = 3.28 V，加上 ADJ 脚微弱电流刚好约 3.30V，稳稳落在 3.3V±1% 内！）。',
+          ]}
+          takeaway="LM317 最小负载电流约 5~10mA，R1 取 120Ω~240Ω 正好充当内置保底泄放电阻（如果 R1 选成 10kΩ，空载时输出电压就会飘高失控！）。"
+        />
+
+        <WorkedExample
+          number="6.3"
+          title="从零设计一台输出 5.0V / 0.5A 的 220V 线性稳压电源（Scherz 11.6–11.7）"
           problem="需要用 220V/50Hz 交流电通过“工频变压器 → 全波整流桥 → 滤波大电容 → 7805 稳压芯片”输出干净的 5V/0.5A 直流。请依次确定变压器次级电压、滤波电容最小值与 7805 散热需求！"
           diagram={<Ex61LinearPowerChainSvg />}
           steps={[
@@ -167,7 +235,9 @@ export const Module6OscillatorsPower: React.FC = () => {
 
       {/* 6.5 */}
       <section id="sec-5" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">6.5 高效开关电源三大拓扑与“Buck + LDO”黄金架构（Scherz 11.8）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          6.5 高效开关电源三大拓扑、LDO vs Buck 对比与混合架构（Scherz 11.8）
+        </h2>
         <BuckBoostTopologySvg />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
@@ -190,6 +260,44 @@ export const Module6OscillatorsPower: React.FC = () => {
           </div>
         </div>
 
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">小白终极决策表：什么时候选 LDO，什么时候必须上 Buck 开关电源？</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">对比指标</th>
+                <th className="py-1.5 pr-3">LDO 线性稳压 (如 AMS1117 / RT9013)</th>
+                <th className="py-1.5">Buck 开关降压 (如 MP1584 / TPS5430)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['外围复杂度与成本', '极简！1 颗芯片 + 2 颗小电容（¥0.2）', '较复杂：需芯片 + 功率电感 + 续流管 + 自举电容'],
+                ['输出电源纯净度', '极度纯净（几乎零高频纹波）', '存在 20~50mV 高频开关纹波与 EMI 辐射'],
+                ['大压差/大电流发热', '极烫！(Vin − Vout) × Iout 全变成热量', '极凉快！内部靠电感搬运能量，效率常达 90%+'],
+                ['选型黄金分界线', '5V→3.3V 且电流 <300mA、或给精密运放/ADC 供电', '压差 ≥3V 或电流 ≥0.5A（如 12V→3.3V 必选 Buck!）'],
+              ].map(([k, ldo, buck]) => (
+                <tr key={k} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{k}</td>
+                  <td className="py-2 pr-3" style={{ color: 'var(--text-secondary)' }}>{ldo}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{buck}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <WorkedExample
+          number="6.4"
+          title="12V 汽车电瓶降到 3.3V / 1A 给 ESP32 供电：LDO 为什么会瞬间烧烫？"
+          problem="一台带屏幕的 ESP32 模块需要 3.3V / 1.0A（输出功率 3.3W）供电，前级是 12V 车载电源。分别计算使用 AMS1117-3.3 LDO 与使用 90% 效率 Buck 开关芯片的效率与发热量！"
+          steps={[
+            '若用 LDO 线性降压：输入电流等于输出电流 1.0A，输入总功率 = 12V × 1A = 12W。有效输出仅 3.3W，效率只有 3.3 / 12 = 27.5%！剩下 (12 − 3.3) × 1A = 8.7 W 全耗在 LDO 上直接烧毁！',
+            '若用 90% 效率 Buck 降压：输出 3.3W 时输入总功率仅需 3.3W / 0.90 = 3.67W（12V 输入端仅吸取 0.31A！），芯片自身发热仅 3.67 − 3.3 = 0.37 W，温温地稳稳工作！',
+          ]}
+          takeaway="记死一条硬件铁律：12V / 24V 降 5V / 3.3V 只要电流超过 150mA，一律直接用 Buck 开关稳压，千万别拿 AMS1117 硬扛！"
+        />
+
         <BookCallout source="Scherz 11.8 · 混合供电架构">
           <p>
             开关电源虽凉快省电，但存在几十毫伏的开关纹波。精密仪器或音频板最经典的供电架构是：<strong>12V 输入 → Buck 高效降压到 4.0V/5.0V（省掉 80% 热量）→ 后级再接一颗超低噪声 LDO 稳压到 3.3V</strong>，兼顾效率与极致纯净！
@@ -207,8 +315,26 @@ export const Module6OscillatorsPower: React.FC = () => {
             q: '为什么不能用两颗串联的普通 1N4007 二极管从 5V 降压出 3.6V 当电源？',
             a: '二极管压降会随电流与温度漂移，而且 MCU 休眠时电流降到微安级，二极管几乎没有压降直接把 4.8V 怼进 3.3V 芯片导致烧毁！降压供电务必用稳压芯片。',
           },
+          {
+            q: 'LDO 芯片（比如 AMS1117）如果忘了在输出端焊接推荐的 10µF 电容会怎样？',
+            a: '很多老式或低压差 LDO 依赖输出电容的容值与 ESR 来稳定内部负反馈环路！如果漏焊或容值太小，LDO 输出电压就会变成几百 kHz 的锯齿波高频震荡，甚至把芯片烧毁。',
+          },
+          {
+            q: '为什么 Buck 开关电源里的输入/输出大电容要紧贴芯片，而且有的电路加了“自举电容 BST”？',
+            a: 'Buck 高速开关管在几十纳秒内开关大电流，若输入电容离得太远，长走线电感会产生几伏尖峰电压直接击穿开关管！至于接在 SW 和 BST 脚之间的 100nF 自举电容，是因为 Buck 上管用的是效率更高的 N-MOS，必须靠自举电容把栅极电压抬到比输入 Vin 还要高出 5V 才能彻底导通。',
+          },
+          {
+            q: '有源晶振 4 个脚和无源晶振 4 个脚外观很像，原理图里怎么区分？',
+            a: '4 脚无源贴片晶振其实只有 2 个脚真正接石英片（对角线互为振荡脚），另外 2 个脚只接金属顶盖壳接地 GND；而 4 脚有源晶振包含完整的电源体系：OE/使能、GND、OUT 频率输出、VCC 供电，通电就会独立吐出方波！',
+          },
         ]}
       />
+
+      <DevInsightCallout>
+        <p>
+          原理图检查若能内置“LDO 压差功耗估算器”（读取 <code>Vin</code> 与 <code>Vout</code> 网络名里的电压数值，例如检测到 <code>+12V</code> 接入 <code>AMS1117-3.3</code> 时发出高功耗警告），能帮新手瞬间避开最常见的高发热烧板坑。
+        </p>
+      </DevInsightCallout>
     </div>
   );
 };

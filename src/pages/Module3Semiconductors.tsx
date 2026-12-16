@@ -1,18 +1,19 @@
 import React from 'react';
-import { BookCallout, SectionHeader } from '../components/InfoCallouts';
-import { ChapterToc, FaqList, WorkedExample } from '../components/TextbookWidgets';
+import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
+import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { TransistorSwitchLab } from '../components/diagrams/TransistorSwitchLab';
 import { PmosReverseProtectSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex31ZenerRegulatorSvg, Ex32NpnSwitchSvg } from '../components/diagrams/WorkedExampleDiagrams';
+import { Ex33HighSidePmosSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
 
 export const Module3Semiconductors: React.FC = () => {
   return (
-    <div className="space-y-9">
+    <div className="space-y-10">
       <SectionHeader
         badge="CHAPTER 03 · 半导体物理、BJT 放大与 MOSFET 开关"
         title="PN 结与浪涌保护、二极管稳压、BJT 组态及 MOSFET 高低边开关"
-        subtitle="彻底打通有源器件：学会设计齐纳稳压和三极管饱和开关，分辨 MOSFET 阈值电压陷阱与 P-MOS 防反接妙招，并认识可控硅。"
-        sources={['Scherz Ch.4.1 - 4.5', 'Electronics-Tutorials']}
+        subtitle="从小白“电控水龙头”开始彻底打通有源器件：分清五大二极管家族、设计齐纳稳压和三极管饱和开关，解决 3.3V 控制 12V 高边 P-MOS 陷阱，认识可控硅。"
+        sources={['Scherz Ch.4.1–4.5', 'Electronics-Tutorials']}
       />
 
       <ChapterToc
@@ -27,28 +28,70 @@ export const Module3Semiconductors: React.FC = () => {
 
       {/* 3.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">3.1 硅掺杂、PN 结伏安曲线与瞬态浪涌保护（Scherz 4.1 & 4.5）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          3.1 硅掺杂、PN 结伏安曲线与二极管家族速选（Scherz 4.1 &amp; 4.5）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>PN 结为什么有 0.7V 开启门槛？(4.2.1)</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
+              PN 结为什么有 0.7V 开启门槛？(4.2.1)
+            </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               纯硅晶格几乎不导电。掺入微量磷原子提供多余自由电子（<strong>N 型</strong>），掺入硼原子留下带正电空穴（<strong>P 型</strong>）。两者贴合交界处扩散中和出一层无载流子的绝缘“耗尽层”。
-              正向加压约 <code>0.7V</code>（肖特基金属-半导体结仅 <code>0.2~0.35V</code>）就能推平耗尽层导通；反向加压只把耗尽层越拉越宽，唯有电压高到雪崩击穿点才会被打穿。
+              正向加压约 <code>0.7V</code>（肖特基金属-半导体结仅 <code>0.2~0.35V</code>）就能推平耗尽层导通（单向阀门打开）；反向加压只把耗尽层越拉越宽，唯有电压高到雪崩击穿点才会被打穿。
             </p>
           </div>
           <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>ESD 静电与雷击保护：TVS 管 vs 压敏电阻 (4.5.2)</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>
+              ESD 静电与雷击保护：TVS 管 vs 压敏电阻 (4.5.2)
+            </div>
             <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
-              <li><strong>TVS（瞬态抑制二极管）：</strong>响应速度达 <code>皮秒级 (10⁻¹²s)</code>！接在 USB/RS485 口，选型看三大电压：反向关断电压 <code>VRWM</code> ≥ 正常工作电压（如 5V 线选 5.5V），钳位电压 <code>VC</code> 必须低于后级芯片耐压极限。</li>
-              <li><strong>压敏电阻 MOV：</strong>接在 220V 市电入口吸收千安级大能量雷击浪涌，必须串联保险丝，因为老化短路后会跳闸保命。</li>
+              <li>
+                <strong>TVS（瞬态抑制二极管）：</strong>响应速度达 <code>皮秒级 (10⁻¹²s)</code>！接在 USB/RS485 口，选型看三大电压：反向关断电压 <code>VRWM</code> ≥ 正常工作电压（如 5V 线选 5.5V），钳位电压 <code>VC</code> 必须低于后级芯片耐压极限。
+              </li>
+              <li>
+                <strong>压敏电阻 MOV：</strong>接在 220V 市电入口吸收千安级大能量雷击浪涌，必须串联保险丝，因为老化短路后会跳闸保命。
+              </li>
             </ul>
           </div>
+        </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">五大常用二极管家族一键对照表（新手照着抄型号！）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">二极管类型</th>
+                <th className="py-1.5 pr-3">代表型号</th>
+                <th className="py-1.5 pr-3">导通压降 / 速度</th>
+                <th className="py-1.5">最经典应用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['普通整流二极管', '1N4007 (1A/1000V)', '~0.7–1.0V · 极慢(ms)', '50Hz 工频整流桥、低频防反接（绝不能用在几百 kHz 开关电源里！）'],
+                ['小信号快开关管', '1N4148 (200mA/100V)', '~0.7V · 极快(4ns)', '矩阵键盘防鬼键、数字逻辑或门、小继电器续流保护'],
+                ['肖特基二极管', '1N5819 / SS34 (3A)', '0.25–0.45V · 无反向恢复', '电源防反接低发热、Buck/Boost 开关电源续流二极管'],
+                ['齐纳稳压管', 'BZT52C3V3 / 5V1', '反向精密击穿稳压', '低功耗参考电压、信号线过压钳位'],
+                ['TVS 瞬态抑制管', 'SMBJ5.0A / USBLC6', '皮秒级泄放千瓦静电', 'USB 口、CAN/485 通信口、外部按键接口抗 ESD 静电打死'],
+              ].map(([t, mod, spec, use]) => (
+                <tr key={t} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-semibold">{t}</td>
+                  <td className="py-2 pr-3 font-mono-tech" style={{ color: 'var(--accent-cobalt)' }}>{mod}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{spec}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
       {/* 3.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">3.2 二极管四大经典原理图套路与齐纳稳压计算（Scherz 4.2）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          3.2 二极管四大经典原理图套路与齐纳稳压计算（Scherz 4.2）
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             {
@@ -133,6 +176,11 @@ export const Module3Semiconductors: React.FC = () => {
           ))}
         </div>
 
+        <div className="p-4 rounded-lg border text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
+          <strong style={{ color: 'var(--accent-cobalt)' }}>小白困惑解惑：续流二极管为什么必须“反着接”（正极朝下、负极朝电源）？</strong>
+          正常通电时我们希望电流老老实实穿过继电器线圈，<strong>绝不走二极管捷径</strong>（否则就电源短路了！），所以平时它必须反偏截止“装死”；只有当下方三极管突然断开那一微秒，线圈为了维持原本向下的电流，会把下端电压瞬间抬高到比 VCC 还高，从而正向顶开二极管形成原地下-上循环回路，把磁场能量安全消耗掉！
+        </div>
+
         <WorkedExample
           number="3.1"
           title="完整设计一个 12V → 5.1V 齐纳稳压参考源（Scherz 4.2.7）"
@@ -150,7 +198,9 @@ export const Module3Semiconductors: React.FC = () => {
 
       {/* 3.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">3.3 三极管 BJT 三大工作区、放大组态与饱和开关计算（Scherz 4.3.2）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          3.3 三极管 BJT 三大工作区、放大组态与饱和开关计算（Scherz 4.3.2）
+        </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           <strong>零基础“电控水龙头”类比：</strong>普通开关需要人手去掰，而<strong>三极管（BJT）</strong>和 <strong>MOSFET</strong> 就是“用单片机微弱电信号去拧开大电流阀门的电子水龙头”！
           很多初学者只背过 <span className="font-mono-tech">IC = β · IB</span>，却不知道这个公式只在<strong>线性放大区</strong>成立；在原理图里把三极管当开关用时，必须让它彻底进入<strong>深饱和区</strong>（CE 压降降到 ~0.2V 不怎么发热）。
@@ -198,6 +248,14 @@ export const Module3Semiconductors: React.FC = () => {
           </div>
         </div>
 
+        <FormulaBox
+          title="NPN 三极管开关基极电阻标准设计式"
+          formula="IB_sat = (2 ~ 5) × (IC / β_min)   ⟹   Rb = (V_IO − 0.7V) / IB_sat"
+          vars={[
+            '达林顿管（如 ULN2003 继电器驱动阵列）：内部两颗三极管串联放大，β 高达 1000+，但开启压降 VBE≈1.4V，饱和压降 VCE≈0.9V',
+          ]}
+        />
+
         <WorkedExample
           number="3.2"
           title="计算 MCU 3.3V 引脚驱动 NPN 三极管彻底饱和导通的基极电阻 Rb"
@@ -215,22 +273,53 @@ export const Module3Semiconductors: React.FC = () => {
 
       {/* 3.4 */}
       <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">3.4 MOSFET 深入避坑、无损 P-MOS 防反接与开关实验（Scherz 4.3.4）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          3.4 MOSFET 深入避坑、高低边驱动与无损防反接（Scherz 4.3.4）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>避坑 1：VGS(th) 不是“完全导通电压”！</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>
+              避坑 1：VGS(th) 不是“完全导通电压”！
+            </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               很多新手看到某颗 MOSFET 写着 <code>VGS(th) = 2.0V</code>，就拿 3.3V MCU 去直接驱动几安培电机，结果板子烫得冒烟！
               <strong>VGS(th) 只是管子刚冒出微安级电流的“临界起跳门槛”</strong>，要让内阻降到标称的十几毫欧，必须看手册里的 <code>RDS(on) 测试条件</code>（普通管往往需要 10V，务必挑选明确标注 <strong>Logic-Level 逻辑电平 2.5V/4.5V 满导通</strong>的管子，如 AO3400）。
             </p>
           </div>
           <div className="technical-card p-4 space-y-2">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>妙招：用 P-MOSFET 做几乎零发热的防反接电路！</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-emerald)' }}>
+              避坑 2：发热只看导通内阻公式 P = I² · RDS(on)！
+            </div>
             <p style={{ color: 'var(--text-secondary)' }}>
-              传统肖特基防反接在 3A 电流下要白白发热 <code>0.4V×3A=1.2W</code>！把一颗内阻仅 20mΩ 的 <strong>P-MOS 反向串在正极入口（漏极 D 接输入，源极 S 接后级，栅极 G 接地）</strong>：电源正插时电流先借寄生体二极管流向 S 极把电压抬起，瞬间满足 VGS &lt; -4V 让 P-MOS 彻底导通，压降只有 <code>0.02Ω×3A = 60mV</code> 几乎冰凉；一旦反接则体二极管和沟道双双截止，完美防反！
+              千万别被芯片首页宣传的“最大电流 30A”忽悠了！只要电流超过 1A，立刻查手册在对应栅极电压下的 <code>RDS(on)</code>，用 <strong>P = I_D² × R_DS(on)</strong> 算一下功耗——普通 SOT-23 贴片封装只能扛 0.3W，超过 0.5W 就得换大焊盘 DPAK/PDFN5x6 封装了！
             </p>
           </div>
         </div>
+
+        <WorkedExample
+          number="3.3"
+          title="高边开关陷阱：为什么 3.3V 单片机绝对不能直接控制 12V P-MOSFET？"
+          problem="你用一颗 P-MOSFET 在正极（高边）控制 12V LED 灯带的通断，源极 S 接 +12V。如果直接把单片机 3.3V GPIO 连到 P-MOS 的栅极 G，会发生什么？怎么改才正确？"
+          diagram={<Ex33HighSidePmosSvg />}
+          steps={[
+            '记住 P-MOS 的导通条件是“栅极 G 比源极 S 低 4V 以上”（即 VGS = VG - VS < -4V 导通，VGS ≈ 0V 才关断）。',
+            '这里源极 VS 固定在 +12V：当 MCU 输出 3.3V 高电平时，VGS = 3.3V - 12V = -8.7V！P-MOS 不仅完全关不断，12V 还会通过内部隐形风险倒灌烧毁 3.3V IO 口！',
+            '正确解法（NPN 电平转换）：在 P-MOS 的 G 与 S(12V) 之间接一颗 10kΩ 上拉电阻，再用一颗小 NPN 三极管（如 2N2222 / S8050）把 G 拉到地。',
+            '控制逻辑：MCU=0V → NPN 断开 → 10kΩ 上拉把 G 拉到 12V → VGS=0V 彻底关断；MCU=3.3V → NPN 导通 → G 被拉到 0V → VGS=-12V 彻底打开！',
+          ]}
+          takeaway="低边开关用 N-MOS（直接接地，3.3V 即可控任何高压负载）；高边电源开关用 P-MOS 时，只要负载电压高于 MCU 供电，必须多加一颗小 NPN 三极管帮栅极抬升电压！"
+        />
+
+        <WorkedExample
+          number="3.4"
+          title="选错 MOSFET 内阻的代价：4A 电机驱动发热差了 25 倍！"
+          problem="需要控制一台工作电流 I_D = 4A 的 12V 直流水泵。对比两颗管子：方案 A 是老古董 IRF540（在 3.3V 驱动下未充分导通，实测内阻 RDS(on) ≈ 0.5Ω）；方案 B 是逻辑电平 MOSFET（在 3.3V 下 RDS(on) = 0.02Ω / 20mΩ）。分别算它们的发热量！"
+          steps={[
+            '方案 A 发热功率：P_A = I² × R = 4² × 0.5Ω = 16 × 0.5 = 8.0 W！如果不装巨大散热片，几秒钟内结温冲破 200°C 直接炸裂！',
+            '方案 B 发热功率：P_B = I² × R = 4² × 0.02Ω = 16 × 0.02 = 0.32 W！甚至不需要散热片，只靠 PCB 铜皮敷铜就能温温地稳定长期工作！',
+          ]}
+          takeaway="选 MOSFET 千万别只看耐压和最大电流——一定要核对“在你的实际栅极电压（3.3V 或 5V）下”对应的 RDS(on) 曲线！"
+        />
 
         <PmosReverseProtectSvg />
 
@@ -239,10 +328,13 @@ export const Module3Semiconductors: React.FC = () => {
 
       {/* 3.5 */}
       <section id="sec-5" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">3.5 晶闸管（SCR 与 TRIAC）控制 220V 交流电（Scherz 4.4）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          3.5 晶闸管（SCR 与 TRIAC）控制 220V 交流电（Scherz 4.4）
+        </h2>
         <BookCallout source="Scherz 4.4 · Silicon-Controlled Rectifiers & Triacs">
           <p>
-            面对 220V 家用白炽灯调光、风扇调速或加热棒温控时，原理图常采用 <strong>双向可控硅（TRIAC）</strong>：它只要门极（Gate）收到一个几毫秒的微弱触发脉冲就会立即锁死导通，一直保持到交流正弦波经过 0V 时自动关闭。通过光耦过零检测配合延迟触发角（相位斩波），就能在每个半波里精准控制释放多少能量给负载。
+            面对 220V 家用白炽灯调光、风扇调速或加热棒温控时，常规三极管/MOSFET 只能走单向直流，原理图常采用 <strong>双向可控硅（TRIAC）</strong>：它像一个“带棘轮锁扣的双向闸门”，只要门极（Gate）收到一个几毫秒的微弱触发脉冲就会立即锁死导通，一直保持到交流正弦波经过 0V 时自动关闭。
+            通过过零光耦（如 <code>MOC3063</code>）或随机相移光耦（<code>MOC3021</code>）控制延迟触发角（相位斩波：每个半波里前半段关、后半段开），就能安全隔离强弱电并无极调节交流功率！
           </p>
         </BookCallout>
       </section>
@@ -257,8 +349,26 @@ export const Module3Semiconductors: React.FC = () => {
             q: '为什么 MOSFET 门极除了 10kΩ 下拉电阻，还经常串联一颗 22Ω~100Ω 小电阻？',
             a: '栅极本身是个几百 pF 的电容，与 PCB 走线电感构成了高频谐振回路。串联几十欧姆的阻尼电阻 Rg，能有效抑制方波上升沿产生的几百兆赫兹振铃尖峰（Ringing），降低电磁辐射（EMI）并保护 MCU 引脚不被栅极瞬时充电大电流拉伤。',
           },
+          {
+            q: '为什么 N-MOS 最适合做“低边开关（接在负载与地之间）”，而不是高边开关？',
+            a: '因为 N-MOS 导通看的是栅极电压减去源极电压（VGS = VG - VS > 3V）。放低边时源极 S 直接接地（VS = 0V），单片机只要给 3.3V/5V 就能稳稳导通；如果把 N-MOS 放在 12V 高边，导通后 S 极升到 12V，那么栅极 G 必须升到 15V~22V（需要专用自举驱动芯片）才行，远不如直接用 P-MOS 方便！',
+          },
+          {
+            q: '三极管和 MOSFET 焊在板子上，如果不小心把 C/E 或 D/S 脚画反了会怎样？',
+            a: 'BJT 三极管 C/E 反接放大倍数会暴跌十倍以上发热严重；而 MOSFET 内部带有一颗从 S 指向 D（N-MOS）的体二极管，如果 D/S 画反，就算你把栅极彻底关断，电流依然会毫无阻碍地顺着体二极管直接导通，开关彻底失控！',
+          },
+          {
+            q: '怎么判断电路里该选 1N4007 还是 SS34 肖特基二极管？',
+            a: '看速度和压降！50Hz 交流电进变压器整流桥用便宜耐高压的 1N4007；而开关电源续流、电池防反接怕发热、或高于几十 kHz 的脉冲电路，必须选用低压降（0.3V）且零反向恢复时间的肖特基二极管（如 1N5819 / SS34）！',
+          },
         ]}
       />
+
+      <DevInsightCallout>
+        <p>
+          原理图符号库里，MOSFET 与三极管是封装引脚映射出错的重灾区（G-D-S 与 1-2-3 顺序不同厂家都可能变）。软件层若能在放置器件时直观展示 3D 封装管脚预览与 <code>VGS(th) / RDS(on)</code> 标注提示，能消灭大量“一上电就直通冒烟”的翻车事故。
+        </p>
+      </DevInsightCallout>
     </div>
   );
 };

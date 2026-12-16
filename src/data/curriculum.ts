@@ -64,7 +64,7 @@ export const MODULES: ModuleMeta[] = [
     title: '交流阻抗、阻容感解码、去耦与符号封装',
     shortTitle: '02 · 交流阻抗与阻容感解码',
     subtitle: 'RMS 有效值与 dB 分贝、RLC 谐振、色环/贴片丝印解码、电容介质选型、100nF 去耦与封装解耦',
-    readTime: '18 分钟',
+    readTime: '25 分钟',
     sources: ['Scherz Ch.2.20-2.33', 'Scherz Ch.3 & 4.6'],
     highlights: ['RMS/分贝/RLC谐振', 'RC充放与波特图', '色环/贴片码解码器', '100nF去耦与ESL', '18种符号与封装'],
     sections: [
@@ -83,7 +83,7 @@ export const MODULES: ModuleMeta[] = [
     title: '半导体物理、BJT 放大组态、MOSFET 与晶闸管',
     shortTitle: '03 · 半导体与晶体管驱动',
     subtitle: 'PN 结与 TVS 防浪涌、二极管 4 大电路、BJT 共射/共集组态、N/P-MOS 高低边开关、可控硅',
-    readTime: '16 分钟',
+    readTime: '24 分钟',
     sources: ['Scherz Ch.4', 'Electronics-Tutorials'],
     highlights: ['PN结与TVS保护', '二极管4大套路', 'BJT三种组态', 'MOSFET与续流实验', 'SCR/TRIAC调光'],
     sections: [
@@ -101,7 +101,7 @@ export const MODULES: ModuleMeta[] = [
     title: '光电子、光耦强弱电隔离与传感器惠斯通电桥',
     shortTitle: '04 · 光耦隔离与传感器电桥',
     subtitle: 'LED 限流与颜色压降、PC817 光耦电气隔离、观察者效应、热敏/霍尔/超声波与惠斯通电桥实验',
-    readTime: '14 分钟',
+    readTime: '22 分钟',
     sources: ['Scherz Ch.5 光电子', 'Scherz Ch.6 传感器'],
     highlights: ['LED压降与限流', 'PC817光耦隔离图', '精度/精密度/分辨率', '惠斯通电桥实验室'],
     sections: [
@@ -118,7 +118,7 @@ export const MODULES: ModuleMeta[] = [
     title: '运算放大器、仪表放大、迟滞比较器与有源滤波',
     shortTitle: '05 · 运放、比较器与滤波器',
     subtitle: '水流杠杆与虚短虚断、非理想参数(GBW/压摆率)、施密特迟滞防抖、二阶 Sallen-Key 滤波器',
-    readTime: '18 分钟',
+    readTime: '25 分钟',
     sources: ['Scherz Ch.8 运放', 'Scherz Ch.9 滤波器'],
     highlights: ['同相/反相/跟随器实验', '仪表放大器与非理想坑', '施密特迟滞防抖实验', '巴特沃斯/切比雪夫/贝塞尔'],
     sections: [
@@ -136,7 +136,7 @@ export const MODULES: ModuleMeta[] = [
     title: '555 定时器、晶振电路与线性/开关稳压电源',
     shortTitle: '06 · 555、晶振与电源全解',
     subtitle: '555 内部结构与无稳态实验、皮尔斯晶振负载电容计算、LDO 散热结温、Buck/Boost 开关拓扑',
-    readTime: '18 分钟',
+    readTime: '25 分钟',
     sources: ['Scherz Ch.10 振荡器', 'Scherz Ch.11 电源'],
     highlights: ['555方波交互实验', '晶振22pF计算公式', 'LDO结温与纹波计算', 'Buck/Boost/Buck-Boost'],
     sections: [
@@ -154,7 +154,7 @@ export const MODULES: ModuleMeta[] = [
     title: '数字逻辑门、74HC595 移位寄存器与 ADC/DAC',
     shortTitle: '07 · 逻辑门、时序与ADC/DAC',
     subtitle: '布尔逻辑真值沙盒、D 触发器与 74HC595 扩展 IO、ADC 量化位数可视化、R-2R 与 PWM DAC',
-    readTime: '16 分钟',
+    readTime: '24 分钟',
     sources: ['Scherz Ch.12.1-12.12', 'All About Circuits'],
     highlights: ['逻辑门交互真值表', '74HC595串转并原理图', 'ADC量化阶梯实验', '奈奎斯特采样与R-2R DAC'],
     sections: [
@@ -172,7 +172,7 @@ export const MODULES: ModuleMeta[] = [
     title: '数字接口底层物理、电平容限与四大「致命坑」',
     shortTitle: '08 · 数字接口四大坑全解',
     subtitle: 'TTL/CMOS 电平噪声容限、三态门，以及推挽短接、开漏 I²C 上拉、悬空与 5V 烧 3.3V 深度图解',
-    readTime: '16 分钟',
+    readTime: '24 分钟',
     sources: ['Scherz Ch.12.4-12.9', 'Ch.2.10 & 2.16'],
     highlights: ['VIH/VIL噪声容限图', '双输出短接内部流向', '开漏与I²C上拉实验', 'ESD二极管倒灌烧片'],
     sections: [
@@ -189,7 +189,7 @@ export const MODULES: ModuleMeta[] = [
     title: 'UART/SPI/I²C 总线、H 桥电机驱动与音频电路',
     shortTitle: '09 · 通信总线、电机与音频',
     subtitle: '三大总线原理图连线对比、矩阵键盘防鬼键、H 桥正反转与死区、舵机/步进电机及音频分频器',
-    readTime: '16 分钟',
+    readTime: '24 分钟',
     sources: ['Scherz Ch.13 微控制器接口', 'Ch.14 电机', 'Ch.15 音频'],
     highlights: ['UART/SPI/I²C连线对比', '按键硬件消抖与防鬼键', 'H桥电机与防直通实验', '麦克风偏置与分频器'],
     sections: [
@@ -206,7 +206,7 @@ export const MODULES: ModuleMeta[] = [
     title: '示波器/万用表实测排障、完整原理图与 SPICE',
     shortTitle: '10 · 实测排障、拆图与SPICE',
     subtitle: '面包板内部连通、示波器 10X 探头原理、上电排障 6 步法、6 区块 MCU 最小系统拆解与 SPICE',
-    readTime: '18 分钟',
+    readTime: '25 分钟',
     sources: ['Scherz Ch.7 实验室与排障', 'Scherz Ch.2.37 SPICE', 'OSHWHub'],
     highlights: ['万用表与10X探头秘诀', '上电排障黄金6步', '6区块完整原理图拆解', 'SPICE矩阵仿真实验'],
     sections: [

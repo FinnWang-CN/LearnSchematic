@@ -1,23 +1,24 @@
 import React from 'react';
-import { BookCallout, SectionHeader } from '../components/InfoCallouts';
+import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
 import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { OpAmpLab } from '../components/diagrams/OpAmpLab';
 import { SchmittComparatorLab } from '../components/diagrams/SchmittComparatorLab';
 import { Ex51OpAmpNonInvSvg, Ex52SchmittTriggerSvg } from '../components/diagrams/WorkedExampleDiagrams';
+import { Ex52VirtualGndAmpSvg } from '../components/diagrams/ExtraWorkedExampleDiagrams';
 
 export const Module5AnalogFilters: React.FC = () => {
   return (
-    <div className="space-y-9">
+    <div className="space-y-10">
       <SectionHeader
         badge="CHAPTER 05 · 运算放大器、比较器与有源滤波器"
         title="运放五大拓扑、非理想避坑、施密特迟滞与滤波器设计"
-        subtitle="从水流杠杆推导出虚短虚断，学会计算传感器放大与施密特双门限电阻，看懂失调/GBW/压摆率坑以及二阶 Sallen-Key 有源滤波。"
+        subtitle="从水流杠杆手推虚短虚断，学会单电源虚拟地放大交流、对比常用运放选型、计算施密特双门限抗抖电阻，以及设计二阶 Sallen-Key 巴特沃斯低通滤波器。"
         sources={['Scherz Ch.8 运算放大器', 'Scherz Ch.9 滤波器', 'Electronics-Tutorials']}
       />
 
       <ChapterToc
         items={[
-          { id: 'sec-1', label: '5.1 运放杠杆类比与交互实验' },
+          { id: 'sec-1', label: '5.1 运放杠杆类比与公式推导' },
           { id: 'sec-2', label: '5.2 五大运放电路公式与例题' },
           { id: 'sec-3', label: '5.3 非理想参数避坑与虚拟地' },
           { id: 'sec-4', label: '5.4 比较器与施密特迟滞例题' },
@@ -27,7 +28,9 @@ export const Module5AnalogFilters: React.FC = () => {
 
       {/* 5.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">5.1 运放物理直觉：水流杠杆与虚短/虚断双法则（Scherz 8.1–8.4）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          5.1 运放物理直觉：水流杠杆与虚短/虚断双法则（Scherz 8.1–8.4）
+        </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           Scherz 把运放内部看作三级结构：前级高阻差分放大（比较 <code>+</code> 和 <code>-</code> 压力差）、中间级超高增益电压放大（开环增益往往 ≥ 100,000 倍）、输出级低阻推挽驱动。
           当外部把输出端接电阻连回反相端 <code>-</code> 构成<strong>负反馈</strong>时，运放就会自动调节输出直到两输入脚几乎相等（<strong>虚短 V+ ≈ V−</strong>），且两个输入脚自身高阻几乎不进出电流（<strong>虚断 I+ = I− ≈ 0</strong>）。
@@ -35,21 +38,36 @@ export const Module5AnalogFilters: React.FC = () => {
 
         <OpAmpLab />
 
-        <div className="technical-card p-4 space-y-2 text-xs leading-relaxed" style={{ borderLeft: '4px solid var(--accent-cobalt)' }}>
-          <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
-            小白手推一遍：同相放大公式 <span className="font-mono-tech">Vout = (1 + Rf / Rin) · Vin</span> 怎么来的？
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div className="technical-card p-4 space-y-2" style={{ borderLeft: '4px solid var(--accent-cobalt)' }}>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>
+              手推①：同相放大器 <span className="font-mono-tech">Vout = (1 + Rf / Rin) · Vin</span>
+            </div>
+            <ol className="list-decimal list-inside space-y-1" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>虚短：</strong>负反馈时，运放拼命把反相脚 <code>−</code> 维持到等于同相脚 <code>+</code>，所以 <code>V− = V+ = Vin</code>。</li>
+              <li><strong>虚断 + 分压：</strong><code>−</code> 脚不吃电流（<code>I− = 0</code>），<code>Rf</code> 与 <code>Rin</code> 组成标准<strong>第 1 章分压器</strong>：<code>V− = Vout × Rin / (Rf + Rin)</code>。</li>
+              <li><strong>移项即得：</strong><code>Vout = Vin × (Rf + Rin) / Rin = (1 + Rf / Rin) · Vin</code>！</li>
+            </ol>
           </div>
-          <ol className="list-decimal list-inside space-y-1" style={{ color: 'var(--text-secondary)' }}>
-            <li><strong>虚短：</strong>负反馈工作正常时，运放拼命把反相脚 <code>−</code> 维持到和同相脚 <code>+</code> 相等，所以 <code>V− = V+ = Vin</code>。</li>
-            <li><strong>虚断 + 分压：</strong>因为 <code>−</code> 引脚内部高阻不吃电流（<code>I− = 0</code>），反馈电阻 <code>Rf</code> 和接地电阻 <code>Rin</code> 恰好组成了一个标准<strong>第 1 章分压器</strong>：<code>V− = Vout × Rin / (Rf + Rin)</code>。</li>
-            <li><strong>合并整理：</strong>把 <code>V− = Vin</code> 代入即可得 <code>Vout = Vin × (Rf + Rin) / Rin = (1 + Rf / Rin) · Vin</code>！是不是一瞬间就不再需要死记硬背了？</li>
-          </ol>
+
+          <div className="technical-card p-4 space-y-2" style={{ borderLeft: '4px solid var(--accent-copper)' }}>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-copper)' }}>
+              手推②：反相放大器 <span className="font-mono-tech">Vout = −(Rf / Rin) · Vin</span>
+            </div>
+            <ol className="list-decimal list-inside space-y-1" style={{ color: 'var(--text-secondary)' }}>
+              <li><strong>虚地：</strong>同相脚 <code>+</code> 直接接地（<code>V+ = 0V</code>），由虚短可得 <code>V− = 0V</code>（反相脚像接地一样，但并不直接连地线，称“虚地”）。</li>
+              <li><strong>电流流向：</strong>输入电流 <code>I_in = (Vin − 0) / Rin</code> 来到节点 <code>−</code>。</li>
+              <li><strong>虚断拐弯：</strong>因为 <code>I− = 0</code> 进不去运放，这股电流只能全部拐弯穿过 <code>Rf</code> 流向输出端，所以 <code>Vout = 0 − I_in × Rf = −(Rf / Rin) · Vin</code>！</li>
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* 5.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">5.2 五大运放模拟运算电路公式与传感器放大实战（Scherz 8.4 & 8.17–8.18）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          5.2 五大运放模拟运算电路与传感器/音频放大实战（Scherz 8.4 &amp; 8.17–8.18）
+        </h2>
         <div className="technical-card p-4 overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead>
@@ -90,17 +108,33 @@ export const Module5AnalogFilters: React.FC = () => {
           ]}
           takeaway="做单电源 3.3V/5V 电路时，第一眼去翻手册查两件事：最低工作电压是否支持 3.3V，以及输入/输出摆幅是不是 Rail-to-Rail（轨到轨）！"
         />
+
+        <WorkedExample
+          number="5.2"
+          title="单电源 5V 下用“2.5V 虚拟地”放大正负交替的 ±50mV 音频信号"
+          problem="板子上只有 +5V 和 0V GND 单电源（没有 -5V），如果直接拿普通反相放大器放大 ±50mV 交流音频，负半周会被直接切掉（削底失真）！如何用两颗 10kΩ 电阻建立 2.5V 虚拟地来放大 20 倍？"
+          diagram={<Ex52VirtualGndAmpSvg />}
+          steps={[
+            '造出 2.5V 中点偏置：用两颗 10kΩ 分压把 +5V 切出 2.5V（并一颗 10µF 电容对地稳压），直接连进运放的同相端 +（此时 V+ = 2.5V）。',
+            '配置 20 倍反相放大：选 Rin = 1.0kΩ，Rf = 20kΩ（放大倍数 -20）。',
+            '在输入端串联一颗 1µF 隔直电容：挡住 2.5V 直流不倒灌进前级麦克风，只放行交流 ±50mV！',
+            '看输出波形范围：静态无声音时，输出稳稳停在 2.5V；声音来了之后，输出在 2.5V ± (20 × 50mV) = 2.5V ± 1.0V，即在 1.5V ~ 3.5V 之间完整丝滑地上下摆动，正好还能直接送进单片机 ADC 采样！',
+          ]}
+          takeaway="“同相端架设 VCC/2 虚拟地 + 输入输出加隔直电容”是单电源系统处理正负交流音频/震动传感器的绝对通用模板！"
+        />
       </section>
 
       {/* 5.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">5.3 真实运放非理想参数完全避坑手册（Scherz 8.7–8.11）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          5.3 真实运放非理想参数避坑与小白选型清单（Scherz 8.7–8.11）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>直流误差与单电源虚拟地偏置</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-red)' }}>直流误差：失调电压 Vos 与输入偏置电流</div>
             <ul className="space-y-1.5 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
               <li><strong>输入失调电压 Vos：</strong>真实晶体管不完全对称，如 LM358 的 Vos 约 <code>2mV</code>，放大 100 倍后无信号时输出直接漂移 <code>0.2V</code>！精密微弱测量选零漂移运放（Vos &lt; 50µV）。</li>
-              <li><strong>单电源放大交流信号（虚拟地 VCC/2）：</strong>只有 +5V 单电源却要放大正负摆动的音频怎么办？用两颗 10kΩ 分压造出一个 <code>2.5V</code> 偏置中点（外加 10µF 电容稳压），再通过隔直电容把交流信号耦合进去！</li>
+              <li><strong>输入偏置电流 Ib：</strong>BJT 输入级运放（如 LM358）需要几十 nA 电流，反馈电阻别选到几 MΩ；JFET/CMOS 输入级运放（TL072 / MCP6002）输入电流低至 pA 级。</li>
             </ul>
           </div>
 
@@ -115,19 +149,50 @@ export const Module5AnalogFilters: React.FC = () => {
             </p>
           </div>
         </div>
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">新手常用运放 &amp; 比较器黄金选型表（记住这 6 颗够用 90% 项目）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">推荐型号</th>
+                <th className="py-1.5 pr-3">供电与特性</th>
+                <th className="py-1.5">最佳出场位置</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['LM358 (双运放)', '3V–32V · 极便宜 · 非轨到轨输出', '5V/12V 宽电压粗糙跟随器或低频信号放大（输出最高到 VCC−1.5V）'],
+                ['MCP6002 / TLV2372', '1.8V–6V · 真正单电源轨到轨 I/O', '3.3V / 5V 单片机系统 ADC 前端放大与电压跟随器首选！'],
+                ['OPA333 / INA180', '1.8V–5.5V · 超低失调 (<10µV)', '精密毫伏级电流采样电阻（如 10mΩ）差分放大或零漂移测量'],
+                ['NE5532 / TL072', '±5V~±15V · 低噪声高带宽音频级', '音频前级放大、调音台混音器与发烧级有源滤波器'],
+                ['INA128 / AD620', '单芯片 3 运放仪表放大器', '只需接 1 颗增益电阻 RG 即可精准放大第 4 章惠斯通电桥！'],
+                ['LM393 (双比较器)', '专用开漏输出比较器（极快切换）', '把缓慢模拟电压干脆转成方波（切记输出脚必接上拉电阻！）'],
+              ].map(([mod, spec, use]) => (
+                <tr key={mod} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-mono-tech font-bold" style={{ color: 'var(--accent-cobalt)' }}>{mod}</td>
+                  <td className="py-2 pr-3">{spec}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* 5.4 */}
       <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">5.4 比较器与施密特迟滞窗口计算（Scherz 8.12–8.15）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          5.4 比较器与施密特迟滞窗口计算（Scherz 8.12–8.15）
+        </h2>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          将微弱模拟信号与参考电压对比输出方波高低电平时，务必选用<strong>专用比较器（如 LM393 / TLV3501）</strong>。注意 LM393 是<strong>开漏输出</strong>，原理图里千万别忘了在输出脚接一颗上拉电阻（如 4.7kΩ）到 VCC，否则输出永远变不了高电平！
+          <strong>为什么不要拿普通运放临时当比较器用？</strong>运放内部带有防止负反馈自激的频率补偿电容，导致它从饱和贴边猛地翻到另一边极慢（压摆率限制，可能要十几微秒且功耗暴增），有些运放输入脚拉开大压差还会损坏！将模拟信号转成干脆利落的高低电平脉冲时，务必选用<strong>专用比较器（如 LM393 / TLV3501）</strong>。注意 LM393 是<strong>开漏输出</strong>，原理图里千万别忘了在输出脚接一颗上拉电阻（如 4.7kΩ）到 VCC，否则输出永远变不了高电平！
         </p>
 
         <SchmittComparatorLab />
 
         <WorkedExample
-          number="5.2"
+          number="5.3"
           title="用三电阻设计同相施密特迟滞比较器（5V 供电，翻转窗口 2.0V ↔ 3.0V）"
           problem="推挽输出比较器供电为 0V~5V，反相输入端固定接 Vref = 2.5V。在输入端通过 R1 接到同相端 +，并在输出端与同相端 + 之间接入正反馈电阻 R2，希望输入上升到 V_TH = 3.0V 翻高，下降到 V_TL = 2.0V 翻低。求 R2 / R1 比值！"
           diagram={<Ex52SchmittTriggerSvg />}
@@ -142,7 +207,9 @@ export const Module5AnalogFilters: React.FC = () => {
 
       {/* 5.5 */}
       <section id="sec-5" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">5.5 滤波器图谱与二阶 Sallen-Key 设计步骤（Scherz Ch.9）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          5.5 滤波器图谱与二阶 Sallen-Key 设计步骤（Scherz Ch.9）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="technical-card p-4 overflow-x-auto">
             <h3 className="font-semibold text-sm mb-2">三种经典数学逼近响应曲线对比</h3>
@@ -212,6 +279,18 @@ export const Module5AnalogFilters: React.FC = () => {
           </div>
         </div>
 
+        <WorkedExample
+          number="5.4"
+          title="30 秒手算出一台 1kHz 巴特沃斯二阶 Sallen-Key 低通滤波器"
+          problem="参考上方 Sallen-Key 原理图，取好买的标准聚酯薄膜或 C0G 电容 C2 = C = 10nF、C1 = 2C = 20nF（由两颗 10nF 并联得到），想把截止频率准确设在 fc = 1000Hz，两颗等值电阻 R 该选多大？"
+          steps={[
+            '套用等电阻巴特沃斯绝招公式：fc = 1 / (2π · R · C · √2) ⇒ R = 1 / (2π · fc · C · √2)。',
+            '代入数值：R = 1 / (2 × 3.1416 × 1000 × 10×10⁻⁹ × 1.4142) ≈ 1 / (8.886 × 10⁻⁵) ≈ 11,254 Ω。',
+            '选取最接近的 E24 标准值 R = 11.0 kΩ（实测 fc ≈ 1023 Hz），对 10kHz 以上的噪声可瞬间提供 -40dB（缩小 100 倍！）的强力衰减，且通带 500Hz 内极其平坦。',
+          ]}
+          takeaway="这就是 Sallen-Key 等电阻法的优雅之处：无需解复杂的二阶微分方程，用两颗相同电阻 + 两倍比例电容就能稳稳做出教科书级的巴特沃斯曲线！"
+        />
+
         <BookCallout source="Scherz 9.1 · 级联滤波器为什么必须用有源隔离？">
           <p>
             不要简单把两级无源 RC 直接串在一起：第二级会抽走第一级的电流造成严重负载效应。加入运放缓冲后即可逐级无痛累加到四阶（-80dB/十倍频）、六阶！
@@ -229,8 +308,26 @@ export const Module5AnalogFilters: React.FC = () => {
             q: '为什么很多原理图里的运放和数字逻辑芯片会把电源去耦电容（100nF）单独画在图纸角落里？',
             a: '对于双运放（LM358）或四运放（LM324），A/B/C/D 四个三角形经常画在不同的信号路径页面上，而它们共用同一对第 8 脚 VCC 和第 4 脚 GND 供电！因此常把电源子单元连同 100nF 去耦电容放在电源统一管理区。',
           },
+          {
+            q: '四运放 LM324 我只用了其中 3 个，第 4 个闲置不用的运放脚能直接全部悬空吗？',
+            a: '绝对不要全部悬空！悬空的输入脚会拾取空间干扰让内部输出乱震荡，拉高整颗芯片功耗甚至把噪声串扰进另外 3 个通道。正确接法：接成“电压跟随器”（把输出直接连回反相端 −），并把同相端 + 接到干净的稳定电压（如 VCC/2，或有负电源时接 GND）。',
+          },
+          {
+            q: '怎么把上面设计的 Sallen-Key“低通滤波器”一秒改造成“高通滤波器”？',
+            a: '只需把电路图里的“两颗水平电阻 R”和“两颗电容 C1/C2”位置全部对调！让电容串联在信号主路上（隔直流放高频），两颗电阻分别接在输出和反馈地端，就立刻变成二阶有源高通滤波器了。',
+          },
+          {
+            q: '如果放大倍数太大，用一颗运放直接放大 1000 倍好，还是分两级各放大 32 倍好？',
+            a: '必须分两级！单级放大 1000 倍时，1MHz 运放的带宽会直接缩水到可怜的 1kHz（GBW=Av×f），且运放自身 2mV 失调电压会被放大成 2.0V 误差彻底淹没信号。分成两级各 31.6 倍（中间加隔直电容去掉前级直流失调），带宽足有 31kHz 且极稳定！',
+          },
         ]}
       />
+
+      <DevInsightCallout>
+        <p>
+          原理图软件里，如果遇到多子单元（Multi-Unit）芯片（如 LM324 的 A/B/C/D 四个运放及隐藏电源单元），自动 ERC 必须检查“是否漏放了某个 Unused Unit 导致电源未连或输入悬空”。
+        </p>
+      </DevInsightCallout>
     </div>
   );
 };

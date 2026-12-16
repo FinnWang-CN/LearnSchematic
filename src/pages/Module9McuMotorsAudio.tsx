@@ -1,17 +1,17 @@
 import React from 'react';
 import { BookCallout, DevInsightCallout, SectionHeader } from '../components/InfoCallouts';
-import { ChapterToc, FaqList, WorkedExample } from '../components/TextbookWidgets';
+import { ChapterToc, FaqList, FormulaBox, WorkedExample } from '../components/TextbookWidgets';
 import { HBridgeMotorLab } from '../components/diagrams/HBridgeMotorLab';
 import { ButtonClampAndMicSvg } from '../components/diagrams/BeginnerConceptDiagrams';
 import { Ex91SpeakerCrossoverSvg } from '../components/diagrams/WorkedExampleDiagrams';
 
 export const Module9McuMotorsAudio: React.FC = () => {
   return (
-    <div className="space-y-9">
+    <div className="space-y-10">
       <SectionHeader
         badge="CHAPTER 09 · 通信总线、电机驱动与音频电路"
         title="UART / SPI / I²C 与 RS-485 差分总线、H 桥电机及音频分频"
-        subtitle="对比五大常见通信接口、学懂按键/编码器与端口钳位保护、掌握直流/舵机/步进电机驱动原理，以及麦克风偏置、A/B/AB/D 类功放与扬声器分频计算。"
+        subtitle="一站式对比五大通信总线并避开 TX-TX 短接坑，学会按键消抖与端口钳位、对比 L298N 与 TB6612 电机驱动发热量，掌握麦克风偏置与音箱分频计算。"
         sources={['Scherz Ch.13 微控制器接口', 'Scherz Ch.14 电机', 'Scherz Ch.15 音频']}
       />
 
@@ -26,7 +26,9 @@ export const Module9McuMotorsAudio: React.FC = () => {
 
       {/* 9.1 */}
       <section id="sec-1" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">9.1 板内三大串行总线（UART / SPI / I²C）与远距离差分总线（Scherz 13.5.5）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.1 板内三大串行总线（UART / SPI / I²C）与远距离差分总线（Scherz 13.5.5）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="technical-card p-4 space-y-2">
             <div className="font-mono-tech font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>UART (串口 · 2 根线)</div>
@@ -84,6 +86,36 @@ export const Module9McuMotorsAudio: React.FC = () => {
           </div>
         </div>
 
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">五大硬件通信总线一站式选型对照表</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">总线名</th>
+                <th className="py-1.5 pr-3">信号线数量</th>
+                <th className="py-1.5 pr-3">典型距离 &amp; 速度</th>
+                <th className="py-1.5">最大挂接数 &amp; 首选用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['UART (TTL)', '2 根 (TX/RX+GND)', '板内/短线 <1m · ≤3Mbps', '仅点对点 (1对1) · 调试打印、GPS、蓝牙/Wi-Fi 透传模块'],
+                ['I²C', '2 根 (SDA/SCL+上拉)', '板内 <30cm · 100k~400kHz', '理论上百个 (靠 7位地址区分) · 温湿度、陀螺仪、OLED 小屏'],
+                ['SPI', '4+N 根 (每多1从机+1 CS)', '板内 <30cm · 10~80MHz', '多个 (靠独立 CS 线) · 彩屏刷新、Flash 字库、高速 ADC'],
+                ['RS-485', '2 根差分双绞线 (A/B)', '室外工业 1200 米 · ≤10Mbps', '32~256 个节点 · 工厂 Modbus 传感器、楼宇电表、远程控制'],
+                ['CAN 总线', '2 根差分 (CANH/CANL)', '车载/抗扰 40m~1km · 1Mbps', '多主机仲裁防撞 · 汽车电控、无人机电调、机械臂关节通信'],
+              ].map(([bus, wires, dist, app]) => (
+                <tr key={bus} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-mono-tech font-bold" style={{ color: 'var(--accent-cobalt)' }}>{bus}</td>
+                  <td className="py-2 pr-3">{wires}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{dist}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{app}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         <div className="technical-card p-4 space-y-2 text-xs leading-relaxed">
           <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>延伸到板外长距离工业通信：为什么 RS-485 / CAN 能跑 1000 米不出错？</div>
           <p style={{ color: 'var(--text-secondary)' }}>
@@ -96,10 +128,12 @@ export const Module9McuMotorsAudio: React.FC = () => {
 
       {/* 9.2 */}
       <section id="sec-2" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">9.2 人机交互与端口保护：按键消抖、旋转编码器与钳位保护（Scherz 13.5）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.2 人机交互与端口保护：按键消抖、旋转编码器与钳位保护（Scherz 13.5）
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
-            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>机械按键硬件消抖 & 编码器</div>
+            <div className="font-bold text-sm" style={{ color: 'var(--accent-cobalt)' }}>机械按键硬件消抖 &amp; 编码器</div>
             <p style={{ color: 'var(--text-secondary)' }}>
               机械弹片按下弹跳持续 5–15ms：硬件并联 <code>100nF</code> 电容配合 <code>10kΩ</code> 上拉可滤平抖动；旋钮式正交编码器输出相位差 <code>90°</code> 的 A/B 两路方波，根据谁先翻边判断顺/逆时针旋转。
             </p>
@@ -117,13 +151,72 @@ export const Module9McuMotorsAudio: React.FC = () => {
             </p>
           </div>
         </div>
+
         <ButtonClampAndMicSvg />
+
+        <FormulaBox
+          title="按键硬件消抖 RC 时间常数核算公式"
+          formula="τ = R_pullup × C_debounce   (一般应使 2τ ~ 3τ 大于机械弹片抖动时长 5~15ms)"
+        />
+
+        <WorkedExample
+          number="9.1"
+          title="对比按键消抖用 10kΩ + 100nF 还是 10kΩ + 1µF？"
+          problem="常见微动开关按下瞬间弹片会物理弹跳 10ms 左右。如果用 10kΩ 上拉电阻配 100nF 电容，时间常数够不够滤干净？如果手速很快连击按键，换 1µF 又有什么副作用？"
+          steps={[
+            '使用 10kΩ + 100nF 时：τ = 10kΩ × 0.1µF = 1.0 ms（完全回弹充至 95% 仅需 3τ = 3 ms）。对于极其破旧、弹跳长达 10ms 的劣质按钮，100nF 略显偏小，往往需要配合软件延时再滤一次。',
+            '使用 10kΩ + 1µF 时：τ = 10kΩ × 1µF = 10 ms（稳稳盖住 10ms 以上抖动！），且每次按下通过按钮对地瞬间放电时，建议给按钮串联一颗 100Ω 小电阻，防止 1µF 电容放电电流冲击按钮触点火花！',
+          ]}
+          takeaway="极度省料场景：硬件只保留 10kΩ 上拉 + 100nF 滤高频静电干扰，具体 15ms 消抖交给单片机定时器软件完成最划算！"
+        />
       </section>
 
       {/* 9.3 */}
       <section id="sec-3" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">9.3 电机控制全家桶：H 桥、PWM 啸叫、舵机与步进电机（Scherz Ch.14）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.3 电机控制全家桶：H 桥、主流驱动对比、舵机与步进电机（Scherz Ch.14）
+        </h2>
         <HBridgeMotorLab />
+
+        <div className="technical-card p-4 overflow-x-auto">
+          <h3 className="font-semibold text-sm mb-2">新手电机驱动芯片选型对比（别再盲目抄 20 年前的 L298N ！）</h3>
+          <table className="w-full text-xs text-left">
+            <thead>
+              <tr className="border-b" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
+                <th className="py-1.5 pr-3">驱动芯片</th>
+                <th className="py-1.5 pr-3">内部管类型 &amp; 压降/内阻</th>
+                <th className="py-1.5 pr-3">单路持续电流</th>
+                <th className="py-1.5">实战评价与建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['L298N (老式 BJT 桥)', '双极型 BJT · 固定吃掉 2~3.5V!', '2A (需巨大散热片)', '体积大、效率极低、电池供电狂发热掉压！只适合学习原理不建议新项目用'],
+                ['TB6612FNG (MOS 桥)', 'MOSFET · 内阻约 0.5Ω', '1.2A (峰值 3.2A)', '便宜小巧不怎么发热！智能小车双轮直流电机首选'],
+                ['DRV8833 / DRV8871', '低内阻 MOSFET · 0.2~0.56Ω', '1.5A / 3.6A', '自带过流/过热/欠压全面保护，现代消费品与机器人主力'],
+                ['TMC2209 (步进驱动)', '256 微步静音 MOSFET 驱动', '2A RMS', '3D 打印机与精密云台步进电机绝对神器，丝滑运行彻底听不到噪音！'],
+              ].map(([chip, tech, amp, note]) => (
+                <tr key={chip} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <td className="py-2 pr-3 font-mono-tech font-bold" style={{ color: 'var(--accent-cobalt)' }}>{chip}</td>
+                  <td className="py-2 pr-3">{tech}</td>
+                  <td className="py-2 pr-3 font-mono-tech">{amp}</td>
+                  <td className="py-2" style={{ color: 'var(--text-secondary)' }}>{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <WorkedExample
+          number="9.2"
+          title="为什么同样跑 2.0A 直流电机，L298N 烫到冒烟，而 MOSFET H 桥几乎不烫？"
+          problem="一台 12V 直流减速电机满载吸取 I = 2.0A 电流。对比老式 BJT H 桥（L298N：上下两颗三极管共吃掉约 V_drop = 2.5V）与一颗低内阻 MOSFET H 桥（上下两管总导通内阻仅 R_total = 0.04Ω）。各自损失多大功率与电压？"
+          steps={[
+            'L298N 损失：电机实际只拿到 12V − 2.5V = 9.5V（慢了不少！），芯片自身发热 P = V_drop × I = 2.5V × 2.0A = 5.0 W，必须拧超大铝散热片！',
+            'MOSFET 桥损失：压降仅 I × R_total = 2.0A × 0.04Ω = 0.08V（电机几乎吃满 11.92V！），驱动板总发热仅 P = 2.0² × 0.04Ω = 0.16 W（比 L298N 省热 31 倍！）。',
+          ]}
+          takeaway="如果电池做小车续航，把 L298N 换成 TB6612FNG 或 MOSFET 驱动板，小车不仅跑得更有劲，续航也能直接拉长一大截！"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
           <div className="technical-card p-4 space-y-1.5">
@@ -149,7 +242,9 @@ export const Module9McuMotorsAudio: React.FC = () => {
 
       {/* 9.4 */}
       <section id="sec-4" className="space-y-4 scroll-mt-20">
-        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">9.4 音频电子学：麦克风偏置、四大功放分类与音箱分频计算（Scherz Ch.15）</h2>
+        <h2 className="font-serif-display text-xl sm:text-2xl font-bold">
+          9.4 音频电子学：麦克风偏置、四大功放分类与音箱分频计算（Scherz Ch.15）
+        </h2>
         <div className="technical-card p-4 overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead>
@@ -184,7 +279,7 @@ export const Module9McuMotorsAudio: React.FC = () => {
         </BookCallout>
 
         <WorkedExample
-          number="9.1"
+          number="9.3"
           title="为 8Ω 高音扬声器设计 2kHz 一阶电容高通分频器（Scherz 15.9）"
           problem="高音喇叭如果直接接到全频功放上，低频大能量声波会烧毁脆弱的高音音圈。已知高音喇叭等效阻抗 R_spk = 8Ω，需要串联一颗无极性薄膜电容把 2kHz 以下的低音挡在外面。求电容容值！"
           diagram={<Ex91SpeakerCrossoverSvg />}
@@ -207,12 +302,24 @@ export const Module9McuMotorsAudio: React.FC = () => {
             q: '电机一启动，旁边的单片机就莫名其妙重启复位，怎么排查？',
             a: '两大常见原因：① 电机启动瞬间浪涌电流极大，把电池或公用电源拉垮掉电，MCU 触发欠压复位（BOR）；② 电机碳刷火花干扰窜入复位脚或地线。解决办法：电机用大电容/独立电池支路供电，MCU 电源用肖特基二极管 + 大电容做单向隔离开，复位脚加 100nF 电容就近滤波。',
           },
+          {
+            q: '什么是有源蜂鸣器和无源蜂鸣器，原理图驱动一样吗？',
+            a: '外观几乎一模一样，但有源蜂鸣器内部自带振荡源，通直流电（如三极管接 5V）就固定“嘀——”响；无源蜂鸣器本质是个小喇叭，通直流电只会“咔”一声不响，必须给它 2kHz~5kHz 方波才能唱出不同音调的音乐！注意两者都是感性线圈，一定要并续流二极管！',
+          },
+          {
+            q: 'D 类数字功放（如 PAM8403）接普通 8Ω 喇叭时，能把两个输出负极直接并在一起接地吗？',
+            a: '绝对不行！！D 类功放和 BTL 桥式音频芯片输出的两个端子（OUT+ 和 OUT−）都是互补交替的高频开关推挽输出（类似 H 桥），直接把其中一个脚接到 GND 会立刻造成内部开关管对地死短路烧毁芯片！',
+          },
+          {
+            q: '为什么我在原理图里看到一个很小的“磁珠”或者“104 瓷片电容”焊在直流有刷电机的两个铜脚上？',
+            a: '直流有刷电机碳刷高速摩擦换向器时会不停产生微小的电弧火花（产生几 MHz~几十 MHz 的猛烈无线电电磁噪声），直接把周围单片机和无线模块搞死机！在电机两端子之间直接焊一颗 100nF (104) 电容，能当场就地吃掉大部分电刷高频火花干扰。',
+          },
         ]}
       />
 
       <DevInsightCallout>
         <p>
-          对于未来原理图软件：若能给网络标号增加语义命名识别（如检测到 <code>UART1_TX</code> 与另一个模块的 <code>BT_TX</code> 直连，主动提示“是否忘记 TX↔RX 交叉？”），将拯救无数新手的第一次画板！
+          对于未来原理图软件：若能给网络标号增加语义命名识别（如检测到 <code>UART1_TX</code> 与另一个模块的 <code>BT_TX</code> 直连，主动提示“是否忘记 TX↔RX 交叉？”，或发现 RS-485 A/B 之间缺少终端匹配电阻位置），将拯救无数新手的第一次画板！
         </p>
       </DevInsightCallout>
     </div>
