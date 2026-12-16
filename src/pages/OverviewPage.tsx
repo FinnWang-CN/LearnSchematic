@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, Code2, Compass, Layers, ShieldAlert } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Cpu, ExternalLink, HelpCircle, Zap } from 'lucide-react';
 import { MENTAL_MODEL_MAPPINGS, MODULES, RouteId } from '../data/curriculum';
 
 interface Props {
@@ -19,26 +19,26 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             className="font-mono-tech text-xs font-semibold px-2.5 py-1 rounded"
             style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}
           >
-            OPEN HANDBOOK · 原理图认知与 EDA 研发基础
+            电路物理优先 · ZERO-TO-SCHEMATIC HANDBOOK
           </span>
           <span
             className="font-mono-tech text-xs px-2.5 py-1 rounded border"
             style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
           >
-            Scherz 教材 × 真实用户痛点调研
+            Scherz 第4版 × SparkFun × Falstad × 嘉立创/硬禾
           </span>
         </div>
 
         <h1 className="font-serif-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
-          从零吃透电子原理图，
+          从底层电路物理出发，
           <br className="hidden sm:inline" />
-          打造下一代更好用的 EDA 软件
+          真正读懂并画出规范的电子原理图
         </h1>
 
         <p className="text-base sm:text-lg leading-relaxed max-w-3xl mb-6" style={{ color: 'var(--text-secondary)' }}>
-          如果你想开发原理图相关软件，光看软件架构是不够的——你必须先理解硬件工程师每天在画布上真正表达什么、
-          他们为何对着 Altium / KiCad / 嘉立创EDA / OrCAD 抓狂。本站结合经典电子圣经
-          <strong>《实用电子元器件与电路基础》(第4版)</strong> 与一线工程痛点调研，用程序员听得懂的语言与交互式图解带你一次通关。
+          想开发好用的原理图软件，前提是先真正理解电路本身！本站以电子圣经
+          <strong>《实用电子元器件与电路基础》</strong> 为骨架，融汇 SparkFun 读图指南、All About Circuits 与国内一线开源社区精华——
+          <strong>前 6 章从零讲透电阻分压、去耦电容、继电器续流、运放虚短虚断以及数字接口四大坑</strong>，第 7 章再带你把电路知识无缝连接到 EDA 软件架构。
         </p>
 
         <div className="flex flex-wrap gap-3">
@@ -47,105 +47,102 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
             className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white cursor-pointer transition-opacity hover:opacity-90"
             style={{ backgroundColor: 'var(--accent-cobalt)' }}
           >
-            <span>从第 1 章开始学习</span>
+            <span>从 MOD 01 电路基础开始</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
-            onClick={() => onNavigate('pain-points')}
+            onClick={() => onNavigate('digital-pitfalls')}
             className="flex items-center gap-2 px-5 py-2.5 rounded-lg border text-sm font-semibold cursor-pointer transition-colors"
+            style={{
+              backgroundColor: 'var(--bg-canvas)',
+              borderColor: 'var(--accent-copper)',
+              color: 'var(--accent-copper)',
+            }}
+          >
+            <Zap className="w-4 h-4" />
+            <span>直达四大数字电路坑图解</span>
+          </button>
+          <a
+            href="https://www.falstad.com/circuit/circuitjs.html"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors"
             style={{
               backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-strong)',
               color: 'var(--text-primary)',
             }}
           >
-            <ShieldAlert className="w-4 h-4" style={{ color: 'var(--accent-copper)' }} />
-            <span>直奔行业痛点调研</span>
-          </button>
-          <button
-            onClick={() => onNavigate('architecture')}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg border text-sm font-semibold cursor-pointer transition-colors"
-            style={{
-              backgroundColor: 'var(--bg-canvas)',
-              borderColor: 'var(--border-strong)',
-              color: 'var(--text-primary)',
-            }}
-          >
-            <Code2 className="w-4 h-4" style={{ color: 'var(--accent-emerald)' }} />
-            <span>体验 Mini-ERC 沙盒</span>
-          </button>
-        </div>
-
-        {/* 3 Pillar Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-          <div className="flex items-start gap-3">
-            <BookOpen className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--accent-copper)' }} />
-            <div>
-              <div className="font-semibold text-sm">原著体系化拆解</div>
-              <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                提炼 Paul Scherz 第 2/3/4/7 章核心：水流类比、接地辨析、制图规范与 SPICE 矩阵。
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Compass className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--accent-cobalt)' }} />
-            <div>
-              <div className="font-semibold text-sm">7 大痛点全景定位</div>
-              <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                建库地狱、Git Diff 噪音、ERC 盲区、ECO 同步崩溃——找准软件差异化切入点。
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Layers className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--accent-emerald)' }} />
-            <div>
-              <div className="font-semibold text-sm">全矢量交互实验室</div>
-              <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                9 组手写矢量 SVG 互动沙盒，亲手调节节点矩阵、注入 ERC 故障并查看网表结构。
-              </p>
-            </div>
-          </div>
+            <span>打开 Falstad 在线仿真</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
         </div>
       </section>
 
-      {/* Software-to-Hardware Mental Model Map */}
+      {/* 4 Urgent Questions Quick-Jump */}
       <section>
         <div className="mb-4">
-          <h2 className="font-serif-display text-2xl font-bold">前置心智模型：软件工程 ⇄ 硬件原理图对照表</h2>
+          <h2 className="font-serif-display text-2xl font-bold flex items-center gap-2">
+            <HelpCircle className="w-6 h-6" style={{ color: 'var(--accent-copper)' }} />
+            <span>零基础高频疑问直通车（点击直达图解原理）</span>
+          </h2>
           <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            如果你有软件开发背景，下面这张“翻译表”能帮你在 2 分钟内秒懂硬件世界的核心术语：
+            很多初学原理图的人看到这些工程术语会一头雾水——它们背后其实是非常朴素的物理电路问题：
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {MENTAL_MODEL_MAPPINGS.map((m) => (
-            <div key={m.hardwareTerm} className="technical-card p-4 flex flex-col justify-between gap-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-sm" style={{ color: 'var(--accent-copper)' }}>
-                  {m.hardwareTerm}
-                </span>
-                <span className="font-mono-tech text-xs px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}>
-                  ⇄ {m.softwareTerm}
-                </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {[
+            {
+              title: '「双输出短接」到底是什么意思？',
+              answer: '推挽芯片内部有上管(接3.3V)和下管(接GND)。两个输出连在一起，一旦一个输出高、一个输出低，电流就直接从电源穿过两颗管子直通地线，瞬间烧毁！',
+              route: 'digital-pitfalls' as RouteId,
+            },
+            {
+              title: '「漏掉 I²C 上拉电阻」为什么会瘫痪？',
+              answer: 'I²C 为了多设备共用一根线不打架，拆掉了上管（叫开漏输出）。芯片只能把线拉低或松手，如果不外接一颗 4.7kΩ 上拉电阻，松手时线路根本回不到高电平。',
+              route: 'digital-pitfalls' as RouteId,
+            },
+            {
+              title: '「电源悬空」与「输入悬空」会怎样？',
+              answer: '电源脚断了没构成回路，芯片不工作或从信号脚诡异偷电；而输入引脚悬空没接参考电平，就像微型天线疯狂吸收空气中 50Hz 噪声导致 0/1 乱跳。',
+              route: 'digital-pitfalls' as RouteId,
+            },
+            {
+              title: '「5V 直连 3.3V IO」为什么会烧芯片？',
+              answer: '3.3V 引脚内部都有一颗指向 3.3V 电源的 ESD 静电保护二极管。5V 硬怼进来时压差 1.7V 超过 0.7V 导通门槛，电流疯狂倒灌烧穿引脚甚至顶高电源轨。',
+              route: 'digital-pitfalls' as RouteId,
+            },
+          ].map((q) => (
+            <button
+              key={q.title}
+              onClick={() => onNavigate(q.route)}
+              className="technical-card p-4 text-left cursor-pointer hover:border-amber-500/60 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div className="font-bold text-sm mb-1.5" style={{ color: 'var(--accent-copper)' }}>
+                  {q.title}
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {q.answer}
+                </p>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {m.analogy}
-              </p>
-              <div className="text-[11px] pt-2 border-t font-medium" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-primary)' }}>
-                💻 软件视角：{m.devNote}
+              <div className="text-[11px] font-semibold mt-3 flex items-center gap-1" style={{ color: 'var(--accent-cobalt)' }}>
+                <span>去 MOD 05 亲手拨动开关演示</span>
+                <ArrowRight className="w-3 h-3" />
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
 
-      {/* 6 Learning Modules Roadmap */}
+      {/* 7 Learning Modules Roadmap */}
       <section>
         <div className="mb-4">
-          <h2 className="font-serif-display text-2xl font-bold">6 步系统学习路线图</h2>
-          <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            建议按顺序由浅入深阅读；已完成章节会自动记录在浏览器本地。
-          </p>
+          <h2 className="font-serif-display text-2xl font-bold flex items-center gap-2">
+            <BookOpen className="w-6 h-6" style={{ color: 'var(--accent-cobalt)' }} />
+            <span>7 步系统学习路线图（约 85% 电路基础 + 15% EDA 软件延伸）</span>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -192,6 +189,32 @@ export const OverviewPage: React.FC<Props> = ({ onNavigate, completedModules }) 
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* Compact Software <-> Hardware Mental Map */}
+      <section>
+        <div className="mb-3">
+          <h2 className="font-serif-display text-xl font-bold flex items-center gap-2">
+            <Cpu className="w-5 h-5" style={{ color: 'var(--accent-emerald)' }} />
+            <span>附：如果你有编程背景，这样快速对应原理图概念</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {MENTAL_MODEL_MAPPINGS.map((m) => (
+            <div key={m.hardwareTerm} className="technical-card p-3.5 space-y-1.5">
+              <div className="font-semibold text-xs" style={{ color: 'var(--accent-copper)' }}>
+                {m.hardwareTerm}
+              </div>
+              <div className="font-mono-tech text-[11px] px-2 py-0.5 rounded inline-block" style={{ backgroundColor: 'var(--accent-cobalt-soft)', color: 'var(--accent-cobalt)' }}>
+                ⇄ {m.softwareTerm}
+              </div>
+              <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {m.analogy}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

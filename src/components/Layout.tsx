@@ -102,7 +102,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div>
             <div className="font-mono-tech font-bold text-sm tracking-tight">LearnSchematic</div>
             <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              原理图知识 × EDA 架构
+              电路物理 × 原理图实战 × EDA
             </div>
           </div>
         </button>
@@ -178,7 +178,7 @@ export const Layout: React.FC<LayoutProps> = ({
         className="px-5 py-3 border-t text-[11px] leading-relaxed"
         style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
       >
-        <div>参考《实用电子元器件与电路基础》第4版</div>
+        <div>《实用电子元器件与电路基础》× 网络开源精读</div>
         <div className="font-mono-tech mt-0.5">LearnSchematic.onepeak.cn</div>
       </div>
     </div>
@@ -372,7 +372,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="输入关键词，例如：接地、SPICE、MOSFET、Git Diff、ERC..."
+                placeholder="输入关键词，例如：分压、去耦电容、I2C上拉、5V直连、运放..."
                 className="w-full bg-transparent outline-none text-sm"
                 style={{ color: 'var(--text-primary)' }}
               />

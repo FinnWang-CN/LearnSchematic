@@ -3,14 +3,15 @@ import { RouteId, MODULES } from './data/curriculum';
 import { Layout } from './components/Layout';
 import { OverviewPage } from './pages/OverviewPage';
 import { Module1Basics } from './pages/Module1Basics';
-import { Module2Symbols } from './pages/Module2Symbols';
-import { Module3Workflow } from './pages/Module3Workflow';
-import { Module4PainPoints } from './pages/Module4PainPoints';
-import { Module5Architecture } from './pages/Module5Architecture';
-import { Module6Practice } from './pages/Module6Practice';
+import { Module2Passive } from './pages/Module2Passive';
+import { Module3Semiconductors } from './pages/Module3Semiconductors';
+import { Module4AnalogPower } from './pages/Module4AnalogPower';
+import { Module5DigitalPitfalls } from './pages/Module5DigitalPitfalls';
+import { Module6RealSchematic } from './pages/Module6RealSchematic';
+import { Module7EdaBridge } from './pages/Module7EdaBridge';
 
 const VALID_ROUTES = new Set<RouteId>(MODULES.map((m) => m.id));
-const PROGRESS_KEY = 'learnschematic_completed_modules_v1';
+const PROGRESS_KEY = 'learnschematic_completed_modules_v2';
 const THEME_KEY = 'learnschematic_theme_v1';
 
 function parseHashRoute(): RouteId {
@@ -84,11 +85,12 @@ export function App() {
         <OverviewPage onNavigate={navigate} completedModules={completedModules} />
       )}
       {route === 'basics' && <Module1Basics />}
-      {route === 'symbols' && <Module2Symbols />}
-      {route === 'workflow' && <Module3Workflow />}
-      {route === 'pain-points' && <Module4PainPoints />}
-      {route === 'architecture' && <Module5Architecture />}
-      {route === 'quiz' && <Module6Practice />}
+      {route === 'passive' && <Module2Passive />}
+      {route === 'semiconductors' && <Module3Semiconductors />}
+      {route === 'analog-power' && <Module4AnalogPower />}
+      {route === 'digital-pitfalls' && <Module5DigitalPitfalls />}
+      {route === 'real-schematic' && <Module6RealSchematic />}
+      {route === 'eda-bridge' && <Module7EdaBridge />}
     </Layout>
   );
 }
